@@ -144,7 +144,7 @@ PyTorchの `nn.Linear(in_features, out_features)` は重みを `(out_features, i
 | 圧縮 | `x @ self.A.T` | `(2, 896) @ (896, 8) → (2, 8)` | 細いボトルネック（ランク8）へギュッと圧縮 |
 | 展開 | `(x @ self.A.T) @ self.B.T` | `(2, 8) @ (8, 896) → (2, 896)` | 出力896次元へ戻して `self.base(x)` に足す |
 
-`B @ A` を先に計算して `(896, 896)` の巨大行列を作らず、左から `(x @ A.T) @ B.T` と細い `(2, 8)` を経由するのが省メモリ＆高速のコツです！
+`B @ A` を先に計算して `(896, 896)` の巨大行列を作らず、左から `(x @ A.T) @ B.T` と細い `(2, 8)` を経由するのが省メモリ＆高速のコツです！（※ 前のランク実験セルでは形の例として `A @ B`（`6×2 @ 2×6`）と掛けましたが、LoRA論文の記号では `B @ A`（`d_out×r @ r×d_in`）の順になります。また入力が3次元 `[B, T, d_in]` になっても末尾2軸で同じ計算がバッチ化されます。さらに「両方0だと止まる」理由は1変数 $y = b \cdot a \cdot x$ の連鎖律で $\frac{\partial y}{\partial b} = a x,\; \frac{\partial y}{\partial a} = b x$ となり、$a=b=0$ だと両方0になることからすぐ分かります！）
 :::
 
 :::exercise ch19-q05 ch19-q06 ch19-q07
@@ -353,7 +353,7 @@ $$s = \frac{\max_i |w_i|}{Q_{\max}}, \qquad q_i = \operatorname{round}\!\left(\f
 | 記号 | 意味 | Pythonでの対応 |
 |---|---|---|
 | $w_i$ | 元のfloat32の重み | `w` |
-| $Q_{\max}$ | 整数表現の最大値（8bitなら `127`、4bitなら `7`） | `(1 << (bits - 1)) - 1` |
+| $Q_{\max}$ | 整数表現の最大値（8bitなら `127`、4bitなら `7`） | `2 ** (bits - 1) - 1` |
 | $s$ | 縮尺（scale：1目盛りあたりの幅） | `max(abs(x) for x in w) / qmax` |
 | $q_i$ | 量子化された整数（保存する値） | `round(x / scale)` |
 | $\hat{w}_i$ | 逆量子化で元に戻した重み | `q * scale` |
@@ -465,6 +465,16 @@ GPUメモリ使用量：1.20 GB
 学習中の最大GPUメモリ：3.85 GB
 ```
 
+:::python `BitsAndBytesConfig` の4設定と `prepare_model_for_kbit_training`
+| 設定 | 意味 |
+|---|---|
+| `load_in_4bit=True` | 凍結する本体重みを4ビット形式で読み込む |
+| `bnb_4bit_quant_type="nf4"` | 正規分布に最適化した4ビット形式（NF4）を使う |
+| `bnb_4bit_compute_dtype=torch.float16` | 行列計算の瞬間だけ一時的に fp16 に戻して高速計算（T4向け） |
+| `bnb_4bit_use_double_quant=True` | 縮尺（scale）自体もさらに8ビット化して追加圧縮 |
+| `prepare_model_for_kbit_training(big)` | 量子化モデルで勾配チェックポイントや LayerNorm 精度（fp32化）を安全に整えるお決まり1行 |
+:::
+
 1.5Bのモデルを、4GB以下のメモリで学習できました。同じ方法で、7Bのモデル（4ビットで約4〜5GB）もT4で鍛えられます（時間はかかりますが）。
 
 | 方法 | 1.5Bの学習メモリの目安 | 7Bの学習メモリの目安 |
@@ -481,6 +491,19 @@ GPUメモリ使用量：1.20 GB
 3. 学習したアダプタだけをドライブやHugging Faceに保存する（数十MB）
 
 いきなり7Bで試すと、1回の失敗で何十分も失います。研究でも「小さく試してから大きく」が鉄則です。
+:::
+
+:::paper LoRA（Hu et al., 2021）と QLoRA（Dettmers et al., 2023）の論文表記
+- **LoRA の正式な初期化・スケーリング記法**：
+  $$h = W_0 x + \frac{\alpha}{r} B A x, \qquad A \sim \mathcal{N}(0, \sigma^2), \quad B = 0$$
+  ここで $W_0$ は凍結した事前学習重み、$\mathcal{N}(0, \sigma^2)$ は正規分布です。
+  - **なぜ $\frac{\alpha}{r}$ を掛けるのか**：ランク $r$ を 8 → 16 → 64 と変えるたびに学習率をやり直さなくて済むよう、変化の大きさを平らに保つためです。近年は大きな $r$ でも安定させる **rsLoRA**（$\alpha / \sqrt{r}$）もよく使われます。
+  - **SVD（特異値分解）とのつながり**：論文で「低ランク」の理論的根拠として出てくる $\Delta W \approx U_r \Sigma_r V_r^\top$ は、「重要な成分上位 $r$ 個だけ残して行列を近似する」最良の分解です。
+- **QLoRA の3つの技術要素**：
+  1. **NF4（NormalFloat 4-bit）**：重みが正規分布 $\mathcal{N}(0, \sigma^2)$ に近いことを活かし、0付近を細かく・端を粗く刻んだ **16個の分位点**（$-1.0, \dots, 0.0, \dots, +1.0$）を使う4ビット形式です。
+  2. **Double Quantization（二重量子化）**：64個ごとのブロック縮尺 `scale`（fp32）自体をさらに8ビット量子化して、1パラメータあたり約 0.37 ビット追加節約します。
+  3. **Paged Optimizers**：長い文章で瞬間的に VRAM があふれたとき、オプティマイザ状態を自動で CPU RAM へ退避させます。
+- **非対称（zero-point）量子化**：正負の偏った値向けに $q = \operatorname{round}(x / s) + z$ と原点ずらし $z$（zero-point）を加える方式も論文ではよく使われます（復元は $\hat{x} = s(q - z)$）。
 :::
 
 :::warn よくあるつまずき

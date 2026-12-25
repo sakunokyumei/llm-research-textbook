@@ -1037,8 +1037,8 @@
     {
       "id": "ch03-q15",
       "chapter": "03-next-token",
-      "section": "なぜ素朴な割り算ではダメなのか？指数関数とsoftmaxの理由",
-      "sectionAnchor": "#s4",
+      "section": "温度：LLMの「はっちゃけ度」",
+      "sectionAnchor": "#s6",
       "concept": "impl-safe-softmax",
       "conceptLabel": "【自力実装】オーバーフロー安全な温度つきsoftmax関数",
       "level": 4,

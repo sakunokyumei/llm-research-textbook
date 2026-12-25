@@ -277,6 +277,93 @@ safe = xt.reshape(6)                  # .reshape() は必要時だけ自動コ�
 # - 損失マスク:   F.cross_entropy(..., ignore_index=-100) で質問部分など -100 の位置を損失から除外（第18章）
 ```
 
+## 論文の公式コードで出る中級Python・PyTorch早見表
+
+基礎構文から一歩進んで、この教科書や `nanoGPT`・Hugging Face の実装を読むための逆引きです。
+
+### 中級Python
+
+```python no-run
+# assert / raise ... from e（条件チェックと原因を残す例外）
+assert len(xs) > 0, "空はダメ"
+try:
+    n = int("abc")
+except ValueError as e:
+    raise RuntimeError("読み込み失敗") from e
+
+# lambda（1行の使い捨て関数）と key=
+best_key = max(stats, key=lambda k: stats[k])
+
+# isinstance と bool の罠（bool は int の仲間！）
+def is_number(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+# 型ヒント（動作は変えない読みやすさメモ）
+def add(a: int, b: int = 1) -> int:
+    return a + b
+
+# 正規表現（r"..." で生文字列、*? で最短一致、re.S で改行も . に含める）
+import re
+re.sub(r"《.*?》", "", "猫《ねこ》", flags=re.S)
+
+# json.loads（文字列1件） vs json.load（ファイル） / JSONL は1行ずつ loads
+import json
+rec = json.loads('{"q": "hi"}')
+
+# 集合内包表記と積集合 &
+common = {w for w in ["a", "b"]} & {"b", "c"}   # {'b'}
+
+# バイト列：bytes([65]) は b'A'、bytes(65) はゼロ65個！
+raw = b"".join([bytes([65]), bytes([66])])       # b'AB'
+```
+
+### PyTorch 実践イディオム
+
+```python no-run
+# nn.ModuleList（順番に回す部品リスト） / nn.ModuleDict（名前つき部品辞書）
+# 普通の Python list に入れるとパラメータが学習対象に登録されない！
+self.blocks = nn.ModuleList([Block() for _ in range(4)])
+self.parts = nn.ModuleDict({"ln": nn.LayerNorm(64)})
+
+# register_buffer：学習しないが .to(device) に付いてくる固定テンソル
+self.register_buffer("tril", torch.tril(torch.ones(T, T)), persistent=False)
+
+# contiguous()：transpose 後に .view() する前にメモリ並びを整える
+y = y.transpose(1, 2).contiguous().view(B, T, C)
+
+# gather / masked_fill / 軸追加（[:, None] と unsqueeze）
+p_y = probs.gather(dim=-1, index=y.unsqueeze(-1)).squeeze(-1)
+att = att.masked_fill(mask == 0, float("-inf"))
+col = vec[:, None]                 # shape [N] -> [N, 1]（vec.unsqueeze(1) と同じ）
+
+# 真偽値マスク（MoE のルーター振り分け等）
+mask = (idx == expert_id)
+out[mask] = w[mask, None] * expert(x[mask])
+
+# 結合・分割・変形：split / cat / stack / flatten / expand
+q, k, v = qkv.split(C, dim=2)      # 軸2を C 個ずつ3分割
+z = torch.cat([a, b], dim=-1)      # 既存の軸に沿ってつなぐ
+s = torch.stack([a, b], dim=0)     # 新しい軸を作って重ねる
+f = s.flatten(start_dim=1)         # 軸1以降を1次元にまとめる
+e = k[:, :, None, :].expand(B, n_kv, n_rep, T, hs)  # コピー風に見せる（省メモリ）
+
+# @torch.no_grad() デコレータ（関数全体を推論モードにする）
+@torch.no_grad()
+def predict(x):
+    return model(x)
+
+# 混合精度（AMP）：fp16 では GradScaler を使う（bf16 では不要）
+with torch.amp.autocast("cuda", dtype=torch.float16):
+    loss = compute_loss()
+scaler.scale(loss).backward()
+scaler.step(opt)
+scaler.update()
+
+# torch.einsum：添字の名前で行列計算を書く短縮記法
+# "bhtd,bhsd->bhts" は q @ k.transpose(-2, -1) と同じ（出力に消えた d について足し算！）
+scores = torch.einsum("bhtd,bhsd->bhts", q, k)
+```
+
 ## エラーへの備え try / except
 
 ```python no-run

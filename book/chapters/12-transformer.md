@@ -138,8 +138,8 @@ torch.Size([2, 8, 64])
 会議で、全員が同じ資料の同じ行を見ていたら意味がありませんよね。分担して違うところを読み、最後に持ち寄る。それがマルチヘッドです。第13章で、学習したヘッドたちが実際に役割分担している様子を見ます。
 :::
 
-:::python ModuleList
-`nn.ModuleList([...])` は、部品のリストをPyTorchに「これも全部モデルの部品だよ」と教えるための入れ物です。普通のPythonのリスト `[...]` に入れただけだと、PyTorchがパラメータを見つけられず、学習されません（`model.parameters()` に入らない）。気づきにくい落とし穴です。
+:::python ModuleList と Sequential の違い
+`nn.ModuleList([...])` は、部品のリストをPyTorchに「これも全部モデルの部品だよ」と教えるための入れ物です。普通のPythonのリスト `[...]` に入れただけだと、PyTorchがパラメータを見つけられず、学習されません（`model.parameters()` に入らない）。気づきにくい落とし穴です。次の部品の `nn.Sequential` が「自動で上から順に通す（`forward` を書かずに済む）」のに対し、`nn.ModuleList` は「部品を登録するだけなので、`for h in self.heads:` のように**自分で好きな順番・並列処理を書く**」ときに使います。
 :::
 
 :::scaffold マルチヘッドAttentionの形トレースと「なぜ分業が得なのか？」
@@ -256,6 +256,8 @@ $$\frac{\partial y}{\partial x} = 1 + \frac{\partial F(x)}{\partial x}$$
 |---|---|---|
 | **Pre-Norm（GPT-2以降の主流）** | `x = x + sublayer(ln(x))` | 幹線道路 `x` に LayerNorm が挟まらず純粋な足し算を保てる。深い層でも学習が安定（最後に `ln_f` を1回入れる） |
 | **Post-Norm（2017年元祖Transformer）** | `x = ln(x + sublayer(x))` | 毎層、幹線道路 `x` 自体が正規化を通るため、層を深くすると勾配が不安定になりやすい |
+
+2層連続（$x_2 = x_1 + F_2(x_1),\; x_1 = x_0 + F_1(x_0)$）で連鎖律をかけると $\frac{\partial x_2}{\partial x_0} = (1 + F_2')(1 + F_1') = 1 + F_1' + F_2' + F_2'F_1'$ となり、何層重ねても先頭の **`1`** が必ず無傷で生き残ります。また Pre-Norm では幹線道路 `x` が一度も正規化されないまま値が足し算で膨らみやすいため、出力層 `lm_head` の直前に **`self.ln_f`** を1回だけ挟んでスケールをそろえます。
 :::
 
 :::exercise ch12-q07 ch12-q08
@@ -314,9 +316,17 @@ class GPT(nn.Module):
 
 :::python 新しく出てきた書き方
 - `nn.Sequential(*[Block(…) for _ in range(n_layer)])`：Blockを `n_layer` 個作ってリストにし、`*` でばらして `Sequential` に渡しています。Blockを何層も積み重ねる、の1行版です。
-- `self.apply(self._init_weights)`：モデルの中の**すべての部品**に対して `_init_weights` を実行します。GPT-2と同じく、重みを標準偏差0.02の正規分布で初期化します（第10章の初期化の話）。
+- `self.apply(self._init_weights)`：モデルの中の**すべてのサブモジュール（子・孫まで再帰的に）**に対して `_init_weights` を1回ずつ自動実行します。GPT-2と同じく、重みを標準偏差0.02の正規分布で初期化します（第10章の初期化の話）。
 - `isinstance(module, nn.Linear)`：「`module` は `nn.Linear` の仲間（インスタンス）か？」を `True` / `False` で答える関数です。`(nn.Linear, nn.Embedding)` のように並べると「どちらかの仲間か？」になります。部品の種類ごとに、初期化の仕方を変えるために使っています。
-- `generate` は、第3章で自作した生成ループと同じです。違いは、入力を最後の `block_size` 文字に切り詰めること（位置の埋め込みは `block_size` 個しかないので）と、上位 `top_k` 個以外を候補から外せること（考え方は第16章で詳しく）。`v, _ = torch.topk(logits, k)` で上位k個の点数 `v` を大きい順に取り出し、`v[:, [-1]]`（その一番最後＝k位の点数。`[-1]` を `[ ]` で囲むと、形が `[B, 1]` のまま残ります）より小さい点数を、`-inf`（softmaxで確率0になる）に置き換えています。
+- `generate` の top-k 絞り込み（`logits[logits < v[:, [-1]]] = -float("inf")`）を4要素の例で追ってみましょう。
+  ```python no-run
+  # logits = [[2.0, 5.0, 1.0, 4.0]]（形 [1, 4]）、top_k = 2 のとき
+  # ① v, _ = torch.topk(logits, 2)  → v = [[5.0, 4.0]]（大きい順に2個）
+  # ② v[:, [-1]]                    → [[4.0]]（[-1] を [] で囲むと形 [1, 1] を維持！）
+  # ③ logits < v[:, [-1]]           → [[True, False, True, False]]（4.0未満の場所が True）
+  # ④ True の位置だけ -inf で上書き  → logits = [[-inf, 5.0, -inf, 4.0]]
+  ```
+  これで上位2位（5.0と4.0）以外は softmax 後に確率 0 になります！
 :::
 
 :::exercise ch12-q09 ch12-q10
@@ -488,6 +498,26 @@ print("".join(itos[i] for i in out[0].tolist()))
 - GPT-2は、出力層の重みを文字の埋め込みの表と**共有**している（weight tying。パラメータの節約）
 
 大きさは、GPT-2の一番小さい版で12層・12ヘッド・768次元、約1億2400万パラメータです。
+:::
+
+:::paper MultiHead・Transformerの3系統・FFN・ResNet・GPT-2の初期化
+論文のアーキテクチャ節でそのまま登場する公式と分類表を整理します。
+
+- **Multi-Head Attention の公式**：$h$ 個のヘッドを連結（Concat）し、出力射影 $W^O$ を掛けます。
+  $$\mathrm{MultiHead}(Q, K, V) = \mathrm{Concat}(\mathrm{head}_1, \dots, \mathrm{head}_h)\, W^O$$
+  ここで $\mathrm{head}_i = \mathrm{Attention}(QW_i^Q, KW_i^K, VW_i^V)$ です。
+- **FFN（位置ごとのMLP）の公式**（元論文は ReLU、GPT-2 は GELU）：
+  $$\mathrm{FFN}(x) = \mathrm{GELU}(x W_1 + b_1)\, W_2 + b_2$$
+- **ResNet の残差接続**：原論文（He et al., 2016）では「目標の写像を $\mathcal{H}(x) = \mathcal{F}(x) + x$ と書く」と表記します。$\mathcal{F}(x)$ が各層の差分（`attn` や `ffwd`）です。
+- **GPT-2 の出力射影スケーリング**：$N$ 層のブロックを通ると残差ストリームに $2N$ 回足し算が積もるため（各層 Attention + FFN）、GPT-2 論文では残差へ足す直前の重み（`c_proj`）を標準偏差 $0.02 / \sqrt{2N}$ で初期化して分散の膨張を防ぎます（第10章の分散のルール！）。
+
+**Transformer 論文の3大ファミリー**
+
+| 系統 | 構造 | Attention マスク | 代表例・得意分野 |
+|---|---|---|---|
+| **Encoder-Decoder** | 双方向エンコーダ＋自己回帰デコーダ | 片方は双方向＋Cross、片方は因果 | 元祖Transformer / T5（翻訳・要約） |
+| **Encoder-Only** | エンコーダのみ | 双方向（全文を見る） | BERT / DeBERTa（分類・検索埋め込み） |
+| **Decoder-Only** | デコーダのみ（**この教科書のGPT**） | 因果マスクのみ | GPT / Llama / Qwen（文章生成・汎用チャット） |
 :::
 
 :::warn よくあるつまずき

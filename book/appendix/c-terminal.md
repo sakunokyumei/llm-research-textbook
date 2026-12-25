@@ -84,6 +84,28 @@ git push -u origin main
 うっかり上げてしまったトークンは、ファイルを消すだけでは不十分です（歴史に残るため）。すぐにそのトークンを無効にしましょう。
 :::
 
+## 論文の公式リポジトリを落として読む
+
+arXiv論文のGitHubリポジトリを手元（またはColab）で調べるときに使う3ステップです。
+
+```bash
+git clone https://github.com/karpathy/nanoGPT.git   # リポジトリを丸ごと手元に取得
+cd nanoGPT
+ls -la                                              # ファイル一覧（model.py, train.py を確認）
+find . -maxdepth 2 -name "*.py"                     # Pythonファイルを探す
+rg -n "class .*Attention"                           # 定義を検索（無ければ grep -rn）
+```
+
+### 学習スクリプトの `argparse` を読む
+
+公式コードの `train.py` では、コマンドライン引数で設定を切り替えることがよくあります。
+
+```bash
+python train.py --batch_size 8 --lr 3e-4 --compile False
+```
+
+コード内に `parser.add_argument("--batch_size", type=int, default=32)` と書いてあれば、「何も指定しないと `32`、`--batch_size 8` と付ければ `8` に上書きされる」という意味です。まず `python train.py --help` を実行すると、切り替えられる設定の一覧が表示されます。
+
 :::quiz パス
 今 `/content/tsukuru-llm` にいるとき、`../data/a.txt` はどこを指す？
 :::answer

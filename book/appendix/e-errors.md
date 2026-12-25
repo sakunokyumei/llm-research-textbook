@@ -99,6 +99,16 @@
 | 自作のWebページでモデルが読み込めない | `file://` で開いている | `python -m http.server` で開く（第24章） |
 | GitHub Pagesが404 | 公開の設定がまだ／待ち時間 | Settings → Pages でブランチを選び、1〜2分待つ |
 
+## 論文の公式リポジトリを再現するとき
+
+| エラー・症状 | 原因 | 直し方 |
+|---|---|---|
+| `Missing key(s) / Unexpected key(s) / size mismatch in state_dict` | 重みファイルの層名・形（または `Conv1D` 転置）が自作モデルと不一致 | モデルの `config.json`（層数・幅・ヘッド数）を確認。`GPT-2` 系の4つの重みは転置する（第15章） |
+| `ModuleNotFoundError: No module named 'einops'` / `'flash_attn'` | 公式コードが追加ライブラリを使用 | `einops` は `!pip install einops`。`flash_attn` はコンパイル失敗しやすいので、標準の `F.scaled_dot_product_attention` へ切替（`--attn_implementation sdpa` 等） |
+| `RuntimeError: expected scalar type Half/BFloat16 but found Float` | `float16`・`bfloat16`・`float32` が混在 | `x.to(dtype)` または `with torch.amp.autocast(...)` で型をそろえる（第13章） |
+| `RuntimeError: einsum(): subscript ... has size ...` / broadcast mismatch | 軸の順番や長さが式と不一致 | 入力テンソルの `.shape` を `print` し、文字1つずつと対応づける（[付録B](b-python.html)） |
+| `RuntimeError: "addmm_impl_cpu_" not implemented for 'Half'` / T4で `bf16` 非対応 | CPUで `float16`、またはT4 GPUで `bfloat16` を指定 | CPUは `float32`、T4は `float16`（`bf16=False, fp16=True`）に切り替える（第13・18章） |
+
 ## それでも解決しないときの質問テンプレート
 
 ```text

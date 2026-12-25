@@ -12,7 +12,7 @@
 <button id="theme" class="icon-btn" type="button" aria-label="明るさを切り替える" title="明るさを切り替える"><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></button><div class="read-progress" aria-hidden="true"></div></header>
 <div class="layout"><aside id="sidebar" class="sidebar" aria-label="目次"><div class="search"><label for="search">教科書の中を探す</label><div class="search-field"><svg class="search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="例：softmax、LoRA、GPU" autocomplete="off"></div><div id="results" aria-live="polite"></div></div>
 <div class="course-switch" role="group" aria-label="学習コースの切り替え"><span class="cs-label">学習コース</span><div class="cs-btns"><button type="button" data-set-course="thorough" aria-pressed="true">じっくり理解</button><button type="button" data-set-course="standard" aria-pressed="false">標準</button></div><a class="sidebar-review-link" href="review.html"><span class="srl-label"><svg class="nav-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4m5 4V8m5 8v-6"/></svg>学習状況・今日の復習</span><span class="due-badge" data-due-badge hidden>0</span></a></div>
-<div class="progress-box" data-progress hidden><span class="bar"><span></span></span><small></small></div><nav class="chapters" aria-label="全章の目次"><details class="nav-part" ><summary>ようこそ</summary><ol><li><a href="00-welcome.html" data-slug="00-welcome"><span class="num">0</span>この教室の歩き方</a></li></ol></details><details class="nav-part" ><summary>第1部 まず動かす</summary><ol><li><a href="01-first-llm.html" data-slug="01-first-llm"><span class="num">1</span>5分でLLMと話す</a></li><li><a href="02-tokens.html" data-slug="02-tokens"><span class="num">2</span>トークン</a></li><li><a href="03-next-token.html" data-slug="03-next-token"><span class="num">3</span>確率と温度</a></li></ol></details><details class="nav-part" ><summary>第2部 ゼロから作る</summary><ol><li><a href="04-bigram.html" data-slug="04-bigram"><span class="num">4</span>bigramモデル</a></li><li><a href="05-loss.html" data-slug="05-loss"><span class="num">5</span>損失とパープレキシティ</a></li><li><a href="06-tensors.html" data-slug="06-tensors"><span class="num">6</span>テンソル</a></li><li><a href="07-gradient.html" data-slug="07-gradient"><span class="num">7</span>微分と勾配降下法</a></li><li><a href="08-neural-bigram.html" data-slug="08-neural-bigram"><span class="num">8</span>ニューラルbigram</a></li><li><a href="09-mlp.html" data-slug="09-mlp"><span class="num">9</span>埋め込みとMLP</a></li><li><a href="10-training-tips.html" data-slug="10-training-tips"><span class="num">10</span>学習のお医者さん</a></li></ol></details><details class="nav-part" open><summary>第3部 Transformerを組み立てる</summary><ol><li><a href="11-attention.html" data-slug="11-attention"><span class="num">11</span>Self-Attention</a></li><li><a href="12-transformer.html" data-slug="12-transformer"><span class="num">12</span>Transformer</a></li><li><a href="13-train-gpt.html" aria-current="page" data-slug="13-train-gpt"><span class="num">13</span>ミニGPTを鍛える</a></li></ol></details><details class="nav-part" ><summary>第4部 本物に近づける</summary><ol><li><a href="14-bpe.html" data-slug="14-bpe"><span class="num">14</span>BPE</a></li><li><a href="15-gpt2.html" data-slug="15-gpt2"><span class="num">15</span>本物のGPT-2を入れる</a></li><li><a href="16-scale.html" data-slug="16-scale"><span class="num">16</span>推論と学習の工学</a></li></ol></details><details class="nav-part" ><summary>第5部 既製モデルを鍛える</summary><ol><li><a href="17-hf-models.html" data-slug="17-hf-models"><span class="num">17</span>事前学習済みモデル</a></li><li><a href="18-sft.html" data-slug="18-sft"><span class="num">18</span>SFT</a></li><li><a href="19-lora.html" data-slug="19-lora"><span class="num">19</span>LoRAと量子化</a></li><li><a href="20-evaluation.html" data-slug="20-evaluation"><span class="num">20</span>評価と統計</a></li></ol></details><details class="nav-part" ><summary>第6部 LLMをシステムにする</summary><ol><li><a href="21-rag.html" data-slug="21-rag"><span class="num">21</span>RAG</a></li><li><a href="22-alignment.html" data-slug="22-alignment"><span class="num">22</span>RLHFとDPO</a></li><li><a href="23-agents.html" data-slug="23-agents"><span class="num">23</span>エージェント</a></li><li><a href="24-deploy.html" data-slug="24-deploy"><span class="num">24</span>世界に公開する</a></li></ol></details><details class="nav-part" ><summary>第7部 研究の入口へ</summary><ol><li><a href="25-modern.html" data-slug="25-modern"><span class="num">25</span>最新の部品を移植</a></li><li><a href="26-capstone.html" data-slug="26-capstone"><span class="num">26</span>卒業制作と2030年への地図</a></li></ol></details><details class="nav-part" open><summary>付録</summary><ol><li><a href="a-setup.html"><span class="num">A</span>環境構築大全</a></li><li><a href="b-python.html"><span class="num">B</span>Python最短ルート</a></li><li><a href="c-terminal.html"><span class="num">C</span>ターミナル・Linux・Git</a></li><li><a href="d-math.html"><span class="num">D</span>数学の地図</a></li><li><a href="e-errors.html"><span class="num">E</span>エラー辞典</a></li><li><a href="f-glossary.html"><span class="num">F</span>用語集</a></li><li><a href="g-coverage.html"><span class="num">G</span>カバレッジ表</a></li><li><a href="h-plan.html"><span class="num">H</span>挫折しない作戦帳</a></li><li><a href="i-simulation.html"><span class="num">I</span>シミュレーション報告</a></li><li><a href="j-references.html"><span class="num">J</span>参考文献</a></li></ol></details></nav></aside>
+<div class="progress-box" data-progress hidden><span class="bar"><span></span></span><small></small></div><nav class="chapters" aria-label="全章の目次"><details class="nav-part" ><summary>ようこそ</summary><ol><li><a href="00-welcome.html" data-slug="00-welcome"><span class="num">0</span>この教室の歩き方</a></li></ol></details><details class="nav-part" ><summary>第1部 まず動かす</summary><ol><li><a href="01-first-llm.html" data-slug="01-first-llm"><span class="num">1</span>5分でLLMと話す</a></li><li><a href="02-tokens.html" data-slug="02-tokens"><span class="num">2</span>トークン</a></li><li><a href="03-next-token.html" data-slug="03-next-token"><span class="num">3</span>確率と温度</a></li></ol></details><details class="nav-part" ><summary>第2部 ゼロから作る</summary><ol><li><a href="04-bigram.html" data-slug="04-bigram"><span class="num">4</span>bigramモデル</a></li><li><a href="05-loss.html" data-slug="05-loss"><span class="num">5</span>損失とパープレキシティ</a></li><li><a href="06-tensors.html" data-slug="06-tensors"><span class="num">6</span>テンソル</a></li><li><a href="07-gradient.html" data-slug="07-gradient"><span class="num">7</span>微分と勾配降下法</a></li><li><a href="08-neural-bigram.html" data-slug="08-neural-bigram"><span class="num">8</span>ニューラルbigram</a></li><li><a href="09-mlp.html" data-slug="09-mlp"><span class="num">9</span>埋め込みとMLP</a></li><li><a href="10-training-tips.html" data-slug="10-training-tips"><span class="num">10</span>学習のお医者さん</a></li></ol></details><details class="nav-part" open><summary>第3部 Transformerを組み立てる</summary><ol><li><a href="11-attention.html" data-slug="11-attention"><span class="num">11</span>Self-Attention</a></li><li><a href="12-transformer.html" data-slug="12-transformer"><span class="num">12</span>Transformer</a></li><li><a href="13-train-gpt.html" aria-current="page" data-slug="13-train-gpt"><span class="num">13</span>ミニGPTを鍛える</a></li></ol></details><details class="nav-part" ><summary>第4部 本物に近づける</summary><ol><li><a href="14-bpe.html" data-slug="14-bpe"><span class="num">14</span>BPE</a></li><li><a href="15-gpt2.html" data-slug="15-gpt2"><span class="num">15</span>本物のGPT-2を入れる</a></li><li><a href="16-scale.html" data-slug="16-scale"><span class="num">16</span>推論と学習の工学</a></li></ol></details><details class="nav-part" ><summary>第5部 既製モデルを鍛える</summary><ol><li><a href="17-hf-models.html" data-slug="17-hf-models"><span class="num">17</span>事前学習済みモデル</a></li><li><a href="18-sft.html" data-slug="18-sft"><span class="num">18</span>SFT</a></li><li><a href="19-lora.html" data-slug="19-lora"><span class="num">19</span>LoRAと量子化</a></li><li><a href="20-evaluation.html" data-slug="20-evaluation"><span class="num">20</span>評価と統計</a></li></ol></details><details class="nav-part" ><summary>第6部 LLMをシステムにする</summary><ol><li><a href="21-rag.html" data-slug="21-rag"><span class="num">21</span>RAG</a></li><li><a href="22-alignment.html" data-slug="22-alignment"><span class="num">22</span>RLHFとDPO</a></li><li><a href="23-agents.html" data-slug="23-agents"><span class="num">23</span>エージェント</a></li><li><a href="24-deploy.html" data-slug="24-deploy"><span class="num">24</span>世界に公開する</a></li></ol></details><details class="nav-part" ><summary>第7部 研究の入口へ</summary><ol><li><a href="25-modern.html" data-slug="25-modern"><span class="num">25</span>最新の部品を移植</a></li><li><a href="26-capstone.html" data-slug="26-capstone"><span class="num">26</span>卒業制作と2030年への地図</a></li></ol></details><details class="nav-part" ><summary>第8部 原論文を自力で読む</summary><ol><li><a href="27-paper-reading.html" data-slug="27-paper-reading"><span class="num">27</span>原論文を丸ごと解剖する</a></li></ol></details><details class="nav-part" open><summary>付録</summary><ol><li><a href="a-setup.html"><span class="num">A</span>環境構築大全</a></li><li><a href="b-python.html"><span class="num">B</span>Python最短ルート</a></li><li><a href="c-terminal.html"><span class="num">C</span>ターミナル・Linux・Git</a></li><li><a href="d-math.html"><span class="num">D</span>数学の地図</a></li><li><a href="e-errors.html"><span class="num">E</span>エラー辞典</a></li><li><a href="f-glossary.html"><span class="num">F</span>用語集</a></li><li><a href="g-coverage.html"><span class="num">G</span>カバレッジ表</a></li><li><a href="h-plan.html"><span class="num">H</span>挫折しない作戦帳</a></li><li><a href="i-simulation.html"><span class="num">I</span>シミュレーション報告</a></li><li><a href="j-references.html"><span class="num">J</span>参考文献</a></li><li><a href="k-paper-guide.html"><span class="num">K</span>論文読解ハンドブック</a></li></ol></details></nav></aside>
 <main id="main" tabindex="-1"><article class="chapter"><header class="chapter-hero"><p class="kicker">第3部 Transformerを組み立てる · 第13章</p><h1>ミニGPTを鍛える：GPUで本格学習</h1><p class="sub">漱石の小説7冊、100万字で、自分のGPTを育てる</p><dl class="meta"><div><dt>目安</dt><dd>2〜3時間（学習の待ち時間を含む）</dd></div><div><dt>環境</dt><dd>Google Colab（GPU：T4）</dd></div><div><dt>難しさ</dt><dd aria-label="5段階中4">★★★★☆</dd></div><div><dt>確認問題</dt><dd>15問</dd></div></dl><div class="chapter-actions"><a class="btn primary" href="https://colab.research.google.com/github/sakunokyumei/llm-research-textbook/blob/main/notebooks/13-train-gpt.ipynb" target="_blank" rel="noopener">Colabで開く（完成ノート）</a><a class="btn" href="notebooks/13-train-gpt.ipynb" download>ノートブックをダウンロード</a></div><p class="hint">おすすめは「ページを読みながら、コードを自分のノートブックに1セルずつ貼って実行」。完成ノートは困ったときの答え合わせ用です。</p></header><section class="learn-grid" aria-label="この章の目標"><div><h2 class="learn-head">つくるもの</h2><p>夏目漱石の7作品（約100万字）で学習した、あなただけの「漱石GPT」。トップページで動いているのと同じ設定です</p></div><div><h2 class="learn-head">身につく数学・理論</h2><ul><li>データを増やすと過学習が減る（データの大切さ）</li><li>GPUへの転送と混合精度（float16・autocast）</li><li>チェックポイント（学習途中の保存）</li><li>学習曲線で2つの実験を比べる</li><li>マルチヘッドAttentionの役割分担</li></ul></div><div><h2 class="learn-head">新しく使うPython・PyTorch</h2><ul><li><code>!wget</code> でファイルを取ってくる</li><li>自作モジュールの <code>import</code></li><li><code>torch.autocast</code> と <code>GradScaler</code></li><li>辞書で設定をまとめて保存</li></ul></div></section><section class="mastery-strip" data-mastery-chapter="13-train-gpt" data-exercise-count="15" aria-label="この章の学習状況"><div class="ms-row"><span class="ms-stage" data-ms-stage>未学習</span><span class="ms-detail" data-ms-detail>演習 15 問 · 途中の確認問題と復習で定着を確かめられます</span><a class="ms-link" href="review.html">学習状況・復習へ →</a></div></section><div class="box box-goal" role="note" aria-label="この章でつくるもの"><p class="box-title">この章でつくるもの</p><p>いよいよ、第12章で組み立てたGPTを本格的に学習させます。データは『こころ』だけでなく、漱石の7作品・約100万字。無料の<a class="term" href="f-glossary.html#t-a6a63185" data-tip="単純な計算を大量に同時にこなすのが得意な部品。行列の計算が速い。">GPU</a>（T4）なら数分で学習が終わり、あなたのGPTが「吾輩は」に続けて、漱石風の文章を書き始めます。記録表の検証損失も、ここで大きく更新されます。</p>
 </div>
 
@@ -160,27 +160,15 @@ batch_size = <span class="nu">32</span>     <span class="cm"># 1回に何個の�
         <span class="kw">return</span> max_lr * step / warmup
     progress = (step - warmup) / (total - warmup)
     <span class="kw">return</span> max_lr * <span class="nu">0.5</span> * (<span class="nu">1</span> + math.cos(math.pi * progress))</code></pre></div>
-<p><code>.to(device)</code> で、データをGPUのメモリに送っています。GPUで計算するには、<strong>モデルとデータの両方</strong>がGPUにいる必要があります。</p>
+<p><code>.to(device)</code> で、データをGPUのメモリに送っています。GPUで計算するには、<strong>モデルとデータの両方</strong>がGPUにいる必要があります。また、<code>val_loss</code> の中で <code>total += loss.item() * len(xs[j:j + 64])</code> と掛けて最後に <code>len(xs)</code> で割っているのは、最後の塊（端数）だけ件数が少ないときでも、全サンプルを同じ重みで正確に平均する（<strong>加重平均</strong>）ためです。</p>
 <details class="scaffold" open><summary><span class="sc-badge">基礎の補足</span>model.train() / model.eval() と torch.no_grad() の違い（なぜ両方必要？）</summary><div class="scaffold-body"><p><code>val_loss</code> 関数には <strong><code>@torch.no_grad()</code></strong>・<strong><code>model.eval()</code></strong>・<strong><code>model.train()</code></strong> の3つが登場します。初学者が最も混同しやすい2つのスイッチを整理しておきましょう。</p>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>スイッチ</th>
-<th>何を切り替えるか</th>
-<th>忘れると何が起きるか</th>
-</tr>
+<tr><th>スイッチ</th><th>何を切り替えるか</th><th>忘れると何が起きるか</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>model.eval()</code> / <code>model.train()</code></td>
-<td><strong>Dropout などの層の挙動</strong>（評価中はランダムな遮断をオフにして全ユニットを使う）</td>
-<td><code>eval()</code> 忘れ → 検証損失がブレて悪化。末尾の <code>train()</code> 忘れ → 以後の訓練で Dropout が永遠にオフになり過学習！</td>
-</tr>
-<tr>
-<td><code>@torch.no_grad()</code> / <code>with torch.no_grad():</code></td>
-<td><strong>微分用の計算グラフ記録</strong>（逆伝播のための途中メモを保存しない）</td>
-<td>忘れ → 評価中も不要なメモがGPUメモリ（VRAM）を圧迫して遅くなる・メモリ不足の原因に</td>
-</tr>
+<tr><td><code>model.eval()</code> / <code>model.train()</code></td><td><strong>Dropout などの層の挙動</strong>（評価中はランダムな遮断をオフにして全ユニットを使う）</td><td><code>eval()</code> 忘れ → 検証損失がブレて悪化。末尾の <code>train()</code> 忘れ → 以後の訓練で Dropout が永遠にオフになり過学習！</td></tr>
+<tr><td><code>@torch.no_grad()</code> / <code>with torch.no_grad():</code></td><td><strong>微分用の計算グラフ記録</strong>（逆伝播のための途中メモを保存しない）</td><td>忘れ → 評価中も不要なメモがGPUメモリ（VRAM）を圧迫して遅くなる・メモリ不足の原因に</td></tr>
 </tbody>
 </table></div>
 <p>この2つはまったく別のスイッチなので、検証や文章生成のときは<strong>必ず両方セット</strong>で使い、学習ループに戻る前に <code>model.train()</code> へ戻します。</p>
@@ -220,32 +208,12 @@ batch_size = <span class="nu">32</span>     <span class="cm"># 1回に何個の�
 <div class="box box-theory" role="note" aria-label="理論の小部屋：混合精度：数の細かさを半分にして速くする"><p class="box-title">理論の小部屋：混合精度：数の細かさを半分にして速くする</p><p>コンピュータの小数（浮動小数点数）には、使うビット数によって種類があります。</p>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>形式</th>
-<th>ビット数</th>
-<th>1個のバイト数</th>
-<th>特徴</th>
-</tr>
+<tr><th>形式</th><th>ビット数</th><th>1個のバイト数</th><th>特徴</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>float32（単精度）</td>
-<td>32</td>
-<td>4</td>
-<td>PyTorchの標準。正確</td>
-</tr>
-<tr>
-<td>float16（半精度）</td>
-<td>16</td>
-<td>2</td>
-<td>メモリ半分。T4などのGPUで特に速い。表せる範囲が狭い</td>
-</tr>
-<tr>
-<td>bfloat16</td>
-<td>16</td>
-<td>2</td>
-<td>表せる範囲はfloat32並み、細かさは粗い。新しいGPU向け</td>
-</tr>
+<tr><td>float32（単精度）</td><td>32</td><td>4</td><td>PyTorchの標準。正確</td></tr>
+<tr><td>float16（半精度）</td><td>16</td><td>2</td><td>メモリ半分。T4などのGPUで特に速い。表せる範囲が狭い</td></tr>
+<tr><td>bfloat16</td><td>16</td><td>2</td><td>表せる範囲はfloat32並み、細かさは粗い。新しいGPU向け</td></tr>
 </tbody>
 </table></div>
 <p><code>torch.autocast(…, dtype=torch.float16)</code> の中では、行列の掛け算などの重い計算を、自動的にfloat16で行います。パラメータそのもの（マスターウェイト）や、細かさが大事な計算（損失の合計など）はfloat32のまま。2つの精度を混ぜて使うので <strong>混合精度</strong>（mixed precision）と呼びます。T4ではfloat32の何倍も速く計算できます。</p>
@@ -260,8 +228,7 @@ batch_size = <span class="nu">32</span>     <span class="cm"># 1回に何個の�
 <details class="scaffold" open><summary><span class="sc-badge">基礎の補足</span>勾配クリッピング（clip_grad_norm_）はなぜ必要？ unscale_ との順番も確認</summary><div class="scaffold-body"><p>学習ループの後半にある次の2行は、大規模LLMの学習で欠かさず入れられる「安全ベルト」です。</p>
 <div class="codeblock code lang-python"><div class="code-head"><span>Python（読むだけ・実行しなくてOK）</span><button type="button" class="copy" aria-label="コードをコピー">コピー</button></div><pre><code>scaler.unscale_(opt)                                      <span class="cm"># ① 先に拡大を元に戻す</span>
 torch.nn.utils.clip_grad_norm_(model.parameters(), <span class="nu">1.0</span>)   <span class="cm"># ② 元の大きさの勾配を上限 1.0 で切る</span></code></pre></div>
-<p><strong>なぜ勾配爆発が起きるのか？</strong>
-深いネットワークの逆伝播では、たまたま難しいミニバッチに当たった瞬間などに勾配が極端に大きくなる（<strong>勾配爆発</strong>）ことがあります。そのまま更新すると1ステップで重みが吹き飛び、損失が急上昇したり <code>NaN</code> になったりします。</p>
+<p><strong>なぜ勾配爆発が起きるのか？</strong> 深いネットワークの逆伝播では、たまたま難しいミニバッチに当たった瞬間などに勾配が極端に大きくなる（<strong>勾配爆発</strong>）ことがあります。そのまま更新すると1ステップで重みが吹き飛び、損失が急上昇したり <code>NaN</code> になったりします。</p>
 <p><strong>L2 ノルムクリッピングの仕組み</strong>：全パラメータの勾配を1本のベクトル <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">g</mi></mrow><annotation encoding="application/x-tex">\boldsymbol{g}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.03704em;">g</span></span></span></span></span></span> とみなし、長さ（L2 ノルム）<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi mathvariant="bold-italic">g</mi><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub><mo>=</mo><msqrt><mrow><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>g</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\|\boldsymbol{g}\|_2 = \sqrt{\sum_i g_i^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∥</span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.03704em;">g</span></span></span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.3069em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9331em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4231em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2769em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.8931em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
 c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
 c340,-704.7,510.7,-1060.3,512,-1067
@@ -289,6 +256,20 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi mathvariant="bold-italic">g</mi><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub><mo>≤</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">\|\boldsymbol{g}\|_2 \le 1.0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∥</span><span class="mord"><span class="mord"><span class="mord boldsymbol" style="margin-right:0.03704em;">g</span></span></span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.0</span></span></span></span> なら何もしません。</li>
 </ul>
 <p>なお、<code>scaler.scale(loss).backward()</code> の直後は勾配が数千倍に拡大されたままなので、<strong>必ず先に <code>scaler.unscale_(opt)</code> で元の大きさに戻してから</strong> <code>clip_grad_norm_</code> を呼ぶのが鉄則です。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>AMP の6行</th><th>何をしているか</th></tr>
+</thead>
+<tbody>
+<tr><td><code>scaler = torch.amp.GradScaler(...)</code></td><td>勾配の拡大倍率を自動管理する係を用意</td></tr>
+<tr><td><code>with torch.autocast(..., dtype=torch.float16):</code></td><td>行列積など重い計算だけ自動で <code>fp16</code> 化</td></tr>
+<tr><td><code>scaler.scale(loss).backward()</code></td><td><code>loss</code> を数千倍に拡大してから逆伝播（アンダーフロー防止）</td></tr>
+<tr><td><code>scaler.unscale_(opt)</code></td><td>拡大されていた全勾配を元の倍率に戻す</td></tr>
+<tr><td><code>scaler.step(opt)</code></td><td><code>inf</code>/<code>nan</code> がないか検査し、正常なときだけ重みを更新</td></tr>
+<tr><td><code>scaler.update()</code></td><td><code>inf</code> が出たら倍率を半分にし、安定していれば徐々に上げる</td></tr>
+</tbody>
+</table></div>
+<p>※ <strong><code>bfloat16</code> では <code>GradScaler</code> が不要</strong>：指数部が <code>fp32</code> と同じ8ビット（最大約 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.4</mn><mo>×</mo><msup><mn>10</mn><mn>38</mn></msup></mrow><annotation encoding="application/x-tex">3.4 \times 10^{38}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">38</span></span></span></span></span></span></span></span></span></span></span></span>）でアンダーフローしにくいため、近年のA100/H100などでは <code>dtype=torch.bfloat16</code> を使い <code>GradScaler</code> を省くコードが論文・公式実装の標準です。なお、この章の記録にある <code>log(3665) ≈ 8.21</code> は語彙3,665文字の初期損失、<code>e^2.635 ≈ 14</code> はパープレキシティ（約14択）の検算です。</p>
 </div></details>
 
 <section class="exercise" id="ex-ch13-q06" data-exercise-id="ch13-q06" data-chapter="13-train-gpt" data-concept="mixed-precision-and-gradscaler" data-level="2" data-type="choice" data-course="all"><script type="application/json" class="ex-data">{"id": "ch13-q06", "chapter": "13-train-gpt", "section": "学習ループ（GPU対応版）", "sectionAnchor": "#s5", "concept": "mixed-precision-and-gradscaler", "conceptLabel": "混合精度（autocast + float32原本）と GradScaler の役割", "level": 2, "type": "choice", "course": "all", "reviewOf": ["第5章：アンダーフロー"], "variants": [{"prompt": "GPU 学習で float16 の混合精度を使うとき、<code>torch.amp.GradScaler<\/code> が必要な理由はどれですか？", "hint": "float16 で表現できる最小の正の数は約 <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6<\/mn><mo>×<\/mo><msup><mn>10<\/mn><mrow><mo>−<\/mo><mn>5<\/mn><\/mrow><\/msup><\/mrow><annotation encoding=\"application/x-tex\">6 \\times 10^{-5}<\/annotation><\/semantics><\/math><\/span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"><\/span><span class=\"mord\">6<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mbin\">×<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:0.8141em;\"><\/span><span class=\"mord\">1<\/span><span class=\"mord\"><span class=\"mord\">0<\/span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">−<\/span><span class=\"mord mtight\">5<\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span> です。それより小さな勾配が発生すると何が起きてしまうでしょうか？", "hints": ["float16 で表現できる最小の正の数は約 <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6<\/mn><mo>×<\/mo><msup><mn>10<\/mn><mrow><mo>−<\/mo><mn>5<\/mn><\/mrow><\/msup><\/mrow><annotation encoding=\"application/x-tex\">6 \\times 10^{-5}<\/annotation><\/semantics><\/math><\/span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"><\/span><span class=\"mord\">6<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><span class=\"mbin\">×<\/span><span class=\"mspace\" style=\"margin-right:0.2222em;\"><\/span><\/span><span class=\"base\"><span class=\"strut\" style=\"height:0.8141em;\"><\/span><span class=\"mord\">1<\/span><span class=\"mord\"><span class=\"mord\">0<\/span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"><\/span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">−<\/span><span class=\"mord mtight\">5<\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span><\/span> です。それより小さな勾配が発生すると何が起きてしまうでしょうか？", "小さな勾配が 0 に潰れる（アンダーフロー）のを防ぐため、<code>GradScaler<\/code> が損失を拡大鏡のように数千倍して逆伝播し、更新前に <code>unscale_<\/code> で割り戻します。"], "reasoning": "小さな勾配が float16 の表現限界を下回って 0 になる（アンダーフロー）のを防ぐため、<code>GradScaler<\/code> は「損失を数千倍して勾配を大きく保ったまま <code>backward()<\/code> し、更新前に <code>unscale_<\/code> で割り戻す」拡大鏡の役目を果たします。", "steps": ["<code>scaler.scale(loss).backward()<\/code>：損失を定数倍して勾配のアンダーフローを防ぐ。", "<code>scaler.unscale_(opt)<\/code>：拡大した勾配を元のスケールへ割り戻す。", "<code>scaler.step(opt)<\/code> / <code>scaler.update()<\/code>：もし <code>inf/nan<\/code> が出たら更新を飛ばして倍率を自動調整する。"], "altExample": "float32 と同じ指数部8ビットを持つ <strong>bfloat16<\/strong>（A100/H100など新しいGPU）ではアンダーフローが起きにくいため、通常 <code>GradScaler<\/code> は不要になります。", "options": [{"id": "a", "text": "テキストデータの語彙数 <code>V<\/code> を float16 のビット幅に収まるよう 16 語彙単位に丸め込み、埋め込み層のメモリ転送量を削減するため", "wrongReason": "float16 は16ビット浮動小数点数であり、語彙数とは無関係です。"}, {"id": "b", "text": "CPU だけで計算するときに起きる丸め誤差を補正するための機能であり、GPU（<code>cuda<\/code>）環境では <code>enabled=False<\/code> として自動的に無効化される", "wrongReason": "逆です！ <code>enabled=(device == &quot;cuda&quot;)<\/code> の通り、float16 を使う GPU のときだけ有効になります。"}, {"id": "c", "text": "GPU の計算能力を引き出すために学習率を毎ステップ自動的に 2 倍ずつ拡大していき、通常より短いステップ数で最良の検証損失へ収束させるため", "wrongReason": "拡大した倍率は <code>unscale_<\/code> で元に戻すため、実効的な学習率や更新幅は変わりません。"}, {"id": "d", "text": "float16 は非常に小さな数を表せず勾配が 0 に潰れる（アンダーフロー）ことがあるため、損失を一時的に大きく拡大してから逆伝播し、更新前に元の大きさに戻すため", "wrongReason": ""}], "answer": "d"}, {"prompt": "混合精度（mixed precision）で「重い行列積は float16 で計算する一方、モデルの重み原本（マスターウェイト）は float32 のまま保持する」のはなぜですか？", "hint": "大きな数（例：<code>1.0<\/code>）に非常に小さな更新量（例：<code>0.00001<\/code>）を足すとき、有効桁数が粗い float16 で計算すると何が起きるでしょうか？", "hints": ["大きな数（例：<code>1.0<\/code>）に非常に小さな更新量（例：<code>0.00001<\/code>）を足すとき、有効桁数が粗い float16 で計算すると何が起きるでしょうか？", "仮数部が 10 ビットしかない float16 では微小な更新量が丸め落ちして重みが動かなくなるため、原本（マスターウェイト）は float32 で正確に保持します。"], "reasoning": "「計算が重い行列積は速い float16、微小な更新を積み上げる重みの原本は正確な float32」という役割分担により、速度と精度を両立しています。", "steps": ["順伝播の行列積：<code>autocast<\/code> により自動で float16 を使って高速化。", "パラメータ更新：float32 のマスターウェイトに微小な更新量を正確に足し込む。"], "altExample": "大きな数字 <code>1.0<\/code> に小さな更新 <code>1e-5<\/code> を 1000 回足しても、float16 だと毎回丸められてずっと <code>1.0<\/code> のままになりますが、float32 なら正しく <code>1.01<\/code> まで動きます。", "options": [{"id": "a", "text": "パラメータ更新量（学習率 × 勾配）はとても小さいため、float16 の重みにそのまま足すと桁落ちして更新が無視されてしまうから", "wrongReason": ""}, {"id": "b", "text": "PyTorch の文法仕様上、float16 のテンソルをモデルのパラメータやチェックポイントとしてメモリに保持すること自体が禁止されているから", "wrongReason": "推論時（第1章・第3章）のように float16 で重みを持つこと自体は可能です。学習時の微小な更新を失わないために原本を float32 にしています。"}, {"id": "c", "text": "float16 は整数演算しかサポートしておらず小数点以下の値を一切表せないため、重みだけは小数を扱える float32 にする必要があるから", "wrongReason": "float16 も小数（浮動小数点数）ですが、仮数部が10ビットと粗いため微小な更新の足し算で丸め落ちが起きます。"}, {"id": "d", "text": "float32 のほうが 1 要素あたりのメモリ消費量が float16 の半分で済むため、重み原本は float32 で持つほうが VRAM を節約できるから", "wrongReason": "メモリが半分なのは float16（2バイト）の方で、float32 は4バイトです。"}], "answer": "a"}], "num": 6}</script><noscript><div class="ex-noscript"><p><b>確認問題 6</b>：GPU 学習で float16 の混合精度を使うとき、<code>torch.amp.GradScaler</code> が必要な理由はどれですか？</p><p>自動採点・ヒント・解説の表示にはJavaScriptを有効にしてください。</p></div></noscript></section>
@@ -388,7 +369,7 @@ plt.xlabel(<span class="st">&quot;ステップ&quot;</span>); plt.ylabel(<span c
 plt.ylim(<span class="nu">2.4</span>, <span class="nu">4.5</span>)
 plt.legend(); plt.title(<span class="st">&quot;データを増やすと、同じモデルがもっと賢くなる&quot;</span>)
 plt.show()</code></pre></div>
-<p><img src="img/figs/13-train-gpt/cell12_0.png" alt="2つの実験の検証損失の比較。7作品で学習したほうが、最後まで検証損失が下がり続ける" /></p>
+<p><img src="img/figs/13-train-gpt/cell12_0.png" alt="2つの実験の検証損失の比較。7作品で学習したほうが、最後まで検証損失が下がり続ける"></p>
 <div class="box box-theory" role="note" aria-label="理論の小部屋：結局、データがいちばん効く"><p class="box-title">理論の小部屋：結局、データがいちばん効く</p><p>第10章では、過学習を抑えるためにドロップアウトや重み減衰を使いました。でも、最も強力な治療法は <strong>データを増やすこと</strong> です。</p>
 <ul>
 <li>『こころ』だけ：14.6万字を何十周もするので、途中から丸暗記が始まる</li>
@@ -401,48 +382,13 @@ plt.show()</code></pre></div>
 <details class="scaffold" open><summary><span class="sc-badge">基礎の補足</span>訓練損失と検証損失の「ギャップ」で読み解くデータスケーリング効果</summary><div class="scaffold-body"><p>2つの実験のログを「訓練損失」と「検証損失（こころ）」の差（ギャップ）で並べてみると、データ量の威力が一目で分かります。</p>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>実験</th>
-<th>訓練データ量</th>
-<th>ステップ</th>
-<th>訓練損失</th>
-<th>検証損失（こころ）</th>
-<th>状態</th>
-</tr>
+<tr><th>実験</th><th>訓練データ量</th><th>ステップ</th><th>訓練損失</th><th>検証損失（こころ）</th><th>状態</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>実験1（『こころ』のみ）</td>
-<td>14.6万字</td>
-<td>1500</td>
-<td>2.303</td>
-<td>3.075</td>
-<td>ギャップ +0.77（過学習の始まり）</td>
-</tr>
-<tr>
-<td>実験1（『こころ』のみ）</td>
-<td>14.6万字</td>
-<td>3000</td>
-<td>2.091</td>
-<td><strong>3.091</strong>（悪化）</td>
-<td>ギャップ <strong>+1.00</strong>（丸暗記が進行）</td>
-</tr>
-<tr>
-<td>実験2（漱石7作品）</td>
-<td>91.9万字（6.3倍）</td>
-<td>3000</td>
-<td>2.972</td>
-<td>2.710</td>
-<td>過学習せず着実に汎化</td>
-</tr>
-<tr>
-<td>実験2（漱石7作品）</td>
-<td>91.9万字（6.3倍）</td>
-<td>5000</td>
-<td>2.876</td>
-<td><strong>2.635</strong>（大幅更新）</td>
-<td>最後まで検証損失が下がり続けた</td>
-</tr>
+<tr><td>実験1（『こころ』のみ）</td><td>14.6万字</td><td>1500</td><td>2.303</td><td>3.075</td><td>ギャップ +0.77（過学習の始まり）</td></tr>
+<tr><td>実験1（『こころ』のみ）</td><td>14.6万字</td><td>3000</td><td>2.091</td><td><strong>3.091</strong>（悪化）</td><td>ギャップ <strong>+1.00</strong>（丸暗記が進行）</td></tr>
+<tr><td>実験2（漱石7作品）</td><td>91.9万字（6.3倍）</td><td>3000</td><td>2.972</td><td>2.710</td><td>過学習せず着実に汎化</td></tr>
+<tr><td>実験2（漱石7作品）</td><td>91.9万字（6.3倍）</td><td>5000</td><td>2.876</td><td><strong>2.635</strong>（大幅更新）</td><td>最後まで検証損失が下がり続けた</td></tr>
 </tbody>
 </table></div>
 <p>注目すべきは、<strong>訓練損失だけ見れば実験1（2.091）の方が実験2（2.876）より低い</strong>ことです。しかしそれは『こころ』を丸暗記した見せかけの点数にすぎません。未知の検証データでは実験2（2.635）が圧勝しており、「訓練損失の低さ＝賢さではない」ことが実測データで分かります。</p>
@@ -490,57 +436,15 @@ plt.show()</code></pre></div>
 <h2 id="s11">記録表</h2>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>モデル</th>
-<th>章</th>
-<th>パラメータ</th>
-<th>学習データ</th>
-<th>検証データの損失</th>
-</tr>
+<tr><th>モデル</th><th>章</th><th>パラメータ</th><th>学習データ</th><th>検証データの損失</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>でたらめ</td>
-<td>5</td>
-<td>—</td>
-<td>—</td>
-<td>7.631</td>
-</tr>
-<tr>
-<td>bigram（数える）</td>
-<td>5</td>
-<td>—</td>
-<td>こころ</td>
-<td>3.581</td>
-</tr>
-<tr>
-<td>MLP（全部の治療）</td>
-<td>10</td>
-<td>66万</td>
-<td>こころ</td>
-<td>3.177</td>
-</tr>
-<tr>
-<td>Attention 1ヘッド</td>
-<td>11</td>
-<td>28万</td>
-<td>こころ</td>
-<td>3.31</td>
-</tr>
-<tr>
-<td><strong>ミニGPT（4層・4ヘッド）</strong></td>
-<td><strong>13</strong></td>
-<td><strong>約175万</strong></td>
-<td><strong>こころ</strong></td>
-<td><strong>3.075</strong>（1500〜2000ステップ）</td>
-</tr>
-<tr>
-<td><strong>ミニGPT（4層・4ヘッド）</strong></td>
-<td><strong>13</strong></td>
-<td><strong>約175万</strong></td>
-<td><strong>漱石7作品</strong></td>
-<td><strong>2.635</strong>（5000ステップ）</td>
-</tr>
+<tr><td>でたらめ</td><td>5</td><td>—</td><td>—</td><td>7.631</td></tr>
+<tr><td>bigram（数える）</td><td>5</td><td>—</td><td>こころ</td><td>3.581</td></tr>
+<tr><td>MLP（全部の治療）</td><td>10</td><td>66万</td><td>こころ</td><td>3.177</td></tr>
+<tr><td>Attention 1ヘッド</td><td>11</td><td>28万</td><td>こころ</td><td>3.31</td></tr>
+<tr><td><strong>ミニGPT（4層・4ヘッド）</strong></td><td><strong>13</strong></td><td><strong>約175万</strong></td><td><strong>こころ</strong></td><td><strong>3.075</strong>（1500〜2000ステップ）</td></tr>
+<tr><td><strong>ミニGPT（4層・4ヘッド）</strong></td><td><strong>13</strong></td><td><strong>約175万</strong></td><td><strong>漱石7作品</strong></td><td><strong>2.635</strong>（5000ステップ）</td></tr>
 </tbody>
 </table></div>
 <p>※ 第13章のモデルは語彙が3,665文字に増えているので、厳密には少しだけ不利な条件での比較です。数値は教科書の検証環境（CPU）での実測値です。GPUで実行したあなたの数値も、ぜひ表に書き足してください。</p>
@@ -567,7 +471,7 @@ heads = model_all.blocks[-<span class="nu">1</span>].attn.heads          <span c
     ax.set_title(<span class="st">f&quot;ヘッド {h}&quot;</span>)
 plt.tight_layout()
 plt.show()</code></pre></div>
-<p><img src="img/figs/13-train-gpt/cell14_0.png" alt="最後の層の4つのヘッドの注目の仕方。ヘッド0は文の頭の「先」を、ヘッド1と2は「先生は」の「は」をよく見て、ヘッド3は自分の近くの文字に広く注目している" /></p>
+<p><img src="img/figs/13-train-gpt/cell14_0.png" alt="最後の層の4つのヘッドの注目の仕方。ヘッド0は文の頭の「先」を、ヘッド1と2は「先生は」の「は」をよく見て、ヘッド3は自分の近くの文字に広く注目している"></p>
 <p>ヘッドによって、注目の仕方が違います。上の図では、ヘッド0は文の頭の「先」を、ヘッド1と2は「先生は」の「は」（主語の区切り）をよく見ています。ヘッド3は、自分の近くの文字に広く注目しています。誰も役割を割り振っていないのに、学習の中で<strong>自然に分業</strong>が生まれているのです。あなたのモデルの図は、これとは違う分業になっているかもしれません。どのヘッドがどこを見ているか、観察してみましょう。</p>
 <div class="box box-try" role="note" aria-label="やってみよう：GPUがあるなら、もっと大きく"><p class="box-title">やってみよう：GPUがあるなら、もっと大きく</p><p>GPUが使えるなら、モデルを大きくしてみましょう。<code>train</code> 関数はそのままで、次のセルを実行するだけです（大きなモデル用の <code>train_big</code> を新しく作ります）。このセルは <code>block_size</code> と <code>batch_size</code> を書き換えるので、必ず<strong>上の保存が終わってから</strong>試しましょう。後で保存のセルを実行し直すと、設定の記録がずれて、第24章で読み込めなくなります。</p>
 <div class="codeblock code lang-python"><div class="code-head"><span>Python（GPUのランタイムで実行）</span><button type="button" class="copy" aria-label="コードをコピー">コピー</button></div><pre><code>block_size = <span class="nu">256</span>
@@ -600,10 +504,19 @@ model_big = train_big(all_train, max_iters=<span class="nu">5000</span>)</code><
 <p>パラメータは約1300万個。T4で20〜30分ほどかかります（<code>nvidia-smi</code> で、GPUが働いている様子も見てみましょう）。検証損失は、さらに下がるでしょうか？ それとも、データに対してモデルが大きすぎて、過学習するでしょうか？ 予想してから試してみてください。結果は、あなただけの研究データです。</p>
 </div>
 
+<div class="box box-paper" role="note" aria-label="論文ではこう書く：事前学習論文の必須指標（tokens/step・1エポック・最小LR）"><p class="box-title">論文ではこう書く：事前学習論文の必須指標（tokens/step・1エポック・最小LR）</p><p>LLMの事前学習論文を読むときは、実験設定（Training Setup）で次の3つを真っ先に確認します。</p>
+<ul>
+<li><strong>1ステップあたりのトークン数（tokens/step）</strong>：<code>batch_size × block_size</code>（勾配累積や並列GPUがあればさらに掛け算）。この章は <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo><mn>128</mn><mo>=</mo><mn>4,096</mn></mrow><annotation encoding="application/x-tex">32 \times 128 = 4{,}096</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">32</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">128</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">4</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">096</span></span></span></span> トークン/step、GPT-3 論文では約 320 万トークン/step です。</li>
+<li><strong>1エポック原則（single-epoch pretraining）</strong>：『こころ』のような小データでは何十周もしますが、巨大コーパスを使う本番の事前学習では過学習を避けるため <strong>各データを基本1回しか見ない（1エポック）</strong> のが定石です。</li>
+<li><strong>コサイン減衰の下限 <code>0.1 × max_lr</code></strong>：この章の <code>lr_at</code> は最後に <code>0</code> まで落としますが、多くの事前学習論文（Chinchilla / Llama 等）では <code>min_lr = 0.1 * max_lr</code>（ピークの10%）で下げ止めます。</li>
+</ul>
+<p>※ 上の可視化コードの <code>.float().cpu()</code> は、混合精度で <code>float16</code>・GPU上のテンソルになっている <code>wei</code> を、<code>matplotlib</code> が扱える「32ビット小数・CPU上」へ戻してから描画するための定型句です。</p>
+</div>
+
 <div class="box box-warn" role="note" aria-label="つまずき注意：よくあるつまずき"><p class="box-title">つまずき注意：よくあるつまずき</p><ul>
 <li><strong><code>RuntimeError: Expected all tensors to be on the same device</code></strong>：モデルとデータの片方だけがGPUにいます。<code>model.to(device)</code> と、<code>get_batch</code> の中の <code>.to(device)</code> を確認しましょう。</li>
 <li><strong><code>CUDA out of memory</code></strong>：GPUのメモリが足りません。<code>batch_size</code> や <code>block_size</code> を半分にしてみましょう。それでもダメなら、「ランタイム」→「セッションを再起動する」でメモリを空にしてから、上から実行し直します。</li>
-<li><strong><code>No such file or directory: 'minigpt.py'</code></strong> / <strong><code>AssertionError: minigpt.py の取得に失敗しました</code></strong> / <strong><code>ModuleNotFoundError: No module named 'minigpt'</code></strong>：<code>wget</code> のセルを実行し忘れているか、ダウンロードに失敗しています。表示されたエラー内容（<code>ERROR 404</code> など）を確認して再実行してください。どうしてもダウンロードできないときは、第12章の5つのクラス（<code>Head</code> から <code>GPT</code> まで）のセルをこのノートブックに貼って実行し、<code>from minigpt import GPT</code> の行を消せば、同じように動きます。</li>
+<li><strong><code>No such file or directory: &#x27;minigpt.py&#x27;</code></strong> / <strong><code>AssertionError: minigpt.py の取得に失敗しました</code></strong> / <strong><code>ModuleNotFoundError: No module named &#x27;minigpt&#x27;</code></strong>：<code>wget</code> のセルを実行し忘れているか、ダウンロードに失敗しています。表示されたエラー内容（<code>ERROR 404</code> など）を確認して再実行してください。どうしてもダウンロードできないときは、第12章の5つのクラス（<code>Head</code> から <code>GPT</code> まで）のセルをこのノートブックに貼って実行し、<code>from minigpt import GPT</code> の行を消せば、同じように動きます。</li>
 <li><strong>学習の途中で切断された</strong>：無料のColabではよくあります。チェックポイントの節を参考に、途中経過を保存するようにしましょう。</li>
 </ul>
 </div>

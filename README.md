@@ -4,7 +4,7 @@
 
 公開サイト：https://sakunokyumei.github.io/llm-research-textbook/
 
-- 全27章と付録10本。各章に、Google Colabでそのまま開けるノートブックがあります
+- 全28章と付録11本。各章に、Google Colabでそのまま開けるノートブックがあります（この教材だけでarXiv原論文を自力で読めるよう、第27章と付録K「論文読解ハンドブック」を備えています）
 - 基本的に0円で始められます。Google Colabの無料GPU（T4）で動き、混雑や無料枠の変動で使えない日はKaggle（電話番号確認が必要）やCPU短縮手順で進められます（無料枠の上限・仕様はサービス側の変更で変動するため、最新条件は各公式案内を確認してください）
 - 第1章の45〜60分で本物のLLMと会話し、第4章で自分の言語モデルが夏目漱石風の文章を書きます
 - 第13章で学習させた漱石GPTは、サイトのトップページでブラウザだけで動きます
@@ -52,7 +52,7 @@ python tools/test_exercises.py               # 全章の演習JSON・自動採�
 python tools/test_notebooks_and_code.py      # 全章コード構文・純Python実行・ノートブック整合性・nbformat 4.5検証
 python tools/verify.py --links-only --check  # リンク切れ・未展開数式/Markdown・minigpt整合性の読み取り専用検証
 python tools/persona.py --check              # 学習者シミュレーション（読み取り専用チェック）
-python tools/test_site_e2e.py                # Playwrightによる全40ページPC/スマホ・自動採点・検索・復習・互換性E2E検証
+python tools/test_site_e2e.py                # Playwrightによる全42ページPC/スマホ・自動採点・検索・復習・互換性E2E検証
 # （PyTorch/Transformers導入環境での全コード実行検証：pip install -r requirements-book.txt）
 python tools/testkit/make_fakes.py           # 小さな模擬モデルを .cache/fakes/ に作成
 python tools/verify.py                       # 全章のコードを実行し、リンクも確認
@@ -68,6 +68,7 @@ python tools/verify.py                       # 全章のコードを実行し、
 :::sensei / :::minato        ボンゴ先生とミナトの会話
 :::scaffold 見出し           基礎の補足（じっくり理解コースでは展開、標準コースでは折りたたみ）
 :::review-bridge 見出し      前章までの知識とのつながり・復習ブリッジ
+:::paper 見出し              論文ではこう書く（arXiv表記・原論文の式・表の読み方）
 :::theory 見出し             理論の小部屋
 :::try / :::warn / :::tip    やってみよう・つまずき注意・ヒント
 :::exercise ch01-q01 ...     インタラクティブ確認問題・類題・自力実装（book/exercises/*.jsonから読込）

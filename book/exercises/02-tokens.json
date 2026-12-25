@@ -818,7 +818,7 @@
       "variants": [
         {
           "prompt": "自作トークナイザーの `stoi`（文字→番号）と `itos`（番号→文字）を追跡しましょう。次のコードの出力を予測してください。",
-          "code": "chars = ['あ', 'い', 'う']\nstoi = {ch: i for i, ch in enumerate(chars)}\nitos = {i: ch for ch, i in stoi.items()}\nprint([stoi[c] for c in \"うあう\"])\nprint(\"\".join(itos[i] for i in [1, 0, 2]))",
+          "code": "chars = ['あ', 'い', 'う']\nstoi = {}\nfor i, ch in enumerate(chars):\n    stoi[ch] = i\nitos = {}\nfor ch, i in stoi.items():\n    itos[i] = ch\nprint([stoi[c] for c in \"うあう\"])\nprint(\"\".join(itos[i] for i in [1, 0, 2]))",
           "accept": [
             "[2, 0, 2]\nいあう"
           ],
@@ -838,7 +838,7 @@
         },
         {
           "prompt": "次のコードの出力を予測してください。",
-          "code": "chars = ['a', 'b', 'c']\nstoi = {ch: i for i, ch in enumerate(chars)}\nitos = {i: ch for ch, i in stoi.items()}\nids = [stoi[c] for c in \"cab\"]\nprint(ids)\nprint(\"\".join(itos[i] for i in ids))",
+          "code": "chars = ['a', 'b', 'c']\nstoi = {}\nfor i, ch in enumerate(chars):\n    stoi[ch] = i\nitos = {}\nfor ch, i in stoi.items():\n    itos[i] = ch\nids = [stoi[c] for c in \"cab\"]\nprint(ids)\nprint(\"\".join(itos[i] for i in ids))",
           "accept": [
             "[2, 0, 1]\ncab"
           ],
@@ -1053,7 +1053,7 @@
         {
           "prompt": "文字列 `corpus` から文字トークナイザー（`stoi`, `itos`, `encode`, `decode`）を作る関数 `build_tokenizer(corpus)` を自力実装しましょう。語彙の0番目に未知文字用の `\"<unk>\"` を入れ、辞書にない文字が来たら `0` に変換する仕様にします。",
           "starterCode": "def build_tokenizer(corpus):\n    # 1. 0番目に \"<unk>\"、1番目以降に sorted(set(corpus)) を並べた vocab を作る\n    # 2. stoi, itos 辞書を作る\n    # 3. encode(s): 辞書になければ 0 (\"<unk>\" のID) を使う\n    # 4. decode(ids): itos を使って1つの文字列につなげる\n    # 5. (stoi, itos, encode, decode) を返す\n    pass",
-          "solutionCode": "def build_tokenizer(corpus):\n    vocab = [\"<unk>\"] + sorted(set(corpus))\n    stoi = {ch: i for i, ch in enumerate(vocab)}\n    itos = {i: ch for ch, i in stoi.items()}\n    def encode(s):\n        return [stoi.get(c, 0) for c in s]\n    def decode(ids):\n        return \"\".join(itos[i] for i in ids)\n    return stoi, itos, encode, decode",
+          "solutionCode": "def build_tokenizer(corpus):\n    vocab = [\"<unk>\"] + sorted(set(corpus))\n    stoi = {}\n    for i, ch in enumerate(vocab):\n        stoi[ch] = i\n    itos = {}\n    for ch, i in stoi.items():\n        itos[i] = ch\n    def encode(s):\n        return [stoi.get(c, 0) for c in s]\n    def decode(ids):\n        return \"\".join(itos[i] for i in ids)\n    return stoi, itos, encode, decode",
           "colabCheck": "stoi, itos, encode, decode = build_tokenizer(\"猫である\")\nassert stoi[\"<unk>\"] == 0\nassert len(stoi) == 5\nids = encode(\"猫である\")\nassert decode(ids) == \"猫である\"\nunk_ids = encode(\"犬である\")\nassert unk_ids[0] == 0\nassert decode(unk_ids) == \"<unk>である\"\nprint(\"ALL PASSED\")",
           "hint": "まず語彙リスト `vocab` の先頭（0番目）に `\"<unk>\"` を置き、残りを `sorted(set(corpus))` で並べます。",
           "reasoning": "未知文字対策として `<unk>` を0番目に予約し、`dict.get(key, default)` で安全に変換するのは自然言語処理の定番パターンです。",

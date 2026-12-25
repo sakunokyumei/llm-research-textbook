@@ -183,7 +183,7 @@ HTMLとCSSは見慣れた姿だと思います。新しいのは最後の `<scri
 
 ### minigpt.js の中身を読む
 
-`minigpt.js` は約150行です。中で何をしているか、Pythonの対応する部分と比べてみましょう。第12章のコードと、ほぼ1対1で対応しています。
+`minigpt.js` は約300行です（2026年時点の教材版は296行）。中で何をしているか、Pythonの対応する部分と比べてみましょう。第12章のコードと、ほぼ1対1で対応しています。
 
 | JavaScript（minigpt.js） | Python（minigpt.py・第12章） | やっていること |
 |---|---|---|
@@ -196,15 +196,14 @@ HTMLとCSSは見慣れた姿だと思います。新しいのは最後の `<scri
 | `x[i] += a[i]` | `x = x + self.attn(...)` | 残差接続（第12章） |
 | `sample(logits, temperature)` | `torch.multinomial` | 温度つきのサイコロ（第3章） |
 
-:::python JavaScriptをPythonの目で読む
+:::python JavaScriptをPythonの目で読む（＋手順1の `[:, None]` / `.tobytes()`）
 - `const` / `let`：変数を作る（`const` は後で入れ替えない変数）
-- `function f(x) { … return y; }`：`def f(x): … return y`
+- `const { load } = await import("./minigpt.js")`：Pythonの `from minigpt import load`（読み込み完了を待つ版）
+- `function f(x) { … return y; }` / `(v) => v * 2`：`def f(x):` / `lambda v: v * 2`（アロー関数）
 - `for (let i = 0; i < n; i++) { … }`：`for i in range(n):`
-- `arr.map((v) => v * 2)`：`[v * 2 for v in arr]`
-- `Float32Array`：float32の数だけが並んだ配列（PyTorchのテンソルの、とても素朴な版）
-- `async` / `await`：「時間のかかる処理（ファイルの読み込みなど）を待つ」書き方
-
-インデント（字下げ）の代わりに `{ }` で範囲を表す、行の最後に `;` を付ける、くらいの違いで、考え方はPythonと同じです。
+- `try { ... } catch (e) { ... } finally { ... }`：Pythonの `try / except / finally`（成功・失敗どちらでも最後に実行）
+- `Float32Array`：float32の数だけが並んだ配列（PyTorchのテンソルの素朴な版）
+- 手順1の `scale[:, None]`：形 `[out]` の各行スケールを `[out, 1]` の縦列に直してブロードキャスト割り算する書き方。`.tobytes()` はテンソルの数値を生のバイト列に変換し、`base64` に渡すためのメソッドです。
 :::
 
 :::theory 推論だけなら、どこでも動く（オンデバイス推論の魅力）
@@ -354,6 +353,14 @@ ollama run qwen2.5:0.5b
 OllamaやLM Studioなどのアプリは、**GGUF** という形式のモデルファイルを使います。llama.cpp というC++で書かれた高速な推論プログラムのための形式で、量子化した重みをまとめて1つのファイルにしたものです。
 
 ファイル名についている `Q4_K_M` や `Q8_0` は、量子化の方法の名前です。`Q4` は約4ビット、`Q8` は約8ビット。数字が小さいほどファイルは小さく、性能は少し下がります。迷ったら `Q4_K_M` がよく使われる、バランスの良い選択です。第19章で手計算した量子化が、ここで使われているわけです。
+:::
+
+:::paper 推論高速化・配信の頻出論文（PagedAttention / vLLM・投機的デコーディング）
+サーバー側の推論システムや量子化の論文で必ず見かける3つの技術を押さえておきましょう。
+
+- **GGUF の `Q4_K_M` の意味**：`Q4` は重みを平均約4ビットに圧縮、`K` はブロックごとに異なるスケールを持たせる k-quant 方式、`M`（Medium）は重要度の高い層に少し多めのビット（6ビット等）を割り振るバランス設定です。
+- **PagedAttention / vLLM（Kwon et al., 2023）**：従来のサーバーはユーザーごとに最大の長さぶんの KV キャッシュを連続確保して VRAM を無駄遣いしていました。OS の仮想メモリのように KV キャッシュを小さな固定ブロック（ページ）に分けて管理することで、同時処理できるユーザー数を数倍に伸ばした技術です。
+- **Speculative Decoding（投機的デコーディング）**：小さな高速モデル（draft）が先に 4〜5 トークンをまとめて予測し、大きな本命モデル（target）が**1回の並列計算で全部まとめて検証**します。出力の確率分布は本命モデル単体と数学的に完全一致しつつ、生成を約2〜3倍速くできます。
 :::
 
 ### Hugging Faceで共有する

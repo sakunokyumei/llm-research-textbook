@@ -136,6 +136,36 @@ $$L = -\log \sigma\big(\beta[(\log\pi(y_c) - \log\pi_{\text{ref}}(y_c)) - (\log\
 | $\nabla$ | ナブラ | 勾配 |
 | $\partial$ | デル、ラウンドディー | 偏微分 |
 
+## 論文でよく出る追加の記号・公式（第10〜27章）
+
+[第27章 原論文を丸ごと解剖する](27-paper-reading.html) と [付録K 論文読解ハンドブック](k-paper-guide.html) に合わせた逆引き表です。
+
+| 記号・式 | 意味・読み方 | 登場する章 |
+|---|---|---|
+| $\mathbb{R}^{B \times T \times d}$ | $B \times T \times d$ の実数テンソル | 第3・6・27章 |
+| $\mathbb{E}_{x \sim P}[f(x)]$ | 分布 $P$ のもとでの期待値（平均） | 第5・10・22・27章 |
+| $\arg\max / \arg\min$ | 最大値・最小値をとる**位置・引数** | 第3・7・27章 |
+| $\|x\|_2,\; \|W\|_F$ | ベクトルの長さ（L2）／行列の全要素2乗和の平方根（フロベニウス） | 第8・19・27章 |
+| $A \odot B$ | アダマール積（要素ごとの積） | 第6・10・27章 |
+| $\mathbb{I}[\text{条件}]$ | 指示関数（真なら1、偽なら0） | 第20・27章 |
+| $O(T^2 d)$ | 計算量の伸び方（Big-O記法） | 第11・16・27章 |
+| $e^{im\theta} = \cos m\theta + i\sin m\theta$ | オイラーの公式（RoPEの回転表現） | 第25章 |
+
+### 追加の主要公式
+
+- **AdamW（第10章）**：$m_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t,\; v_t = \beta_2 v_{t-1} + (1 - \beta_2) g_t^2$、バイアス補正 $\hat{m}_t = m_t / (1 - \beta_1^t),\; \hat{v}_t = v_t / (1 - \beta_2^t)$、更新 $\theta_t = \theta_{t-1} - \eta\lambda\theta_{t-1} - \eta \hat{m}_t / (\sqrt{\hat{v}_t} + \epsilon)$
+- **BPB（第14章）**：$\mathrm{BPB} = \dfrac{\sum_i \text{NLL}_i}{(\text{バイト数}) \cdot \ln 2}$（異なるトークナイザー同士を公平に比較）
+- **Chinchilla スケーリング則（第15章）**：$L(N, D) = E + \dfrac{A}{N^\alpha} + \dfrac{B}{D^\beta}$（予算 $C \approx 6ND$ 固定で $D \approx 20N$ が目安）
+- **FlashAttention オンライン safe softmax（第16・27章）**：$m_{\text{new}} = \max(m_1, m_2),\; \ell_{\text{new}} = e^{m_1 - m_{\text{new}}}\ell_1 + e^{m_2 - m_{\text{new}}}\ell_2$
+- **ZeRO Stages 1–3（第16章）**：1GPUメモリは DP $16\Psi$ → ZeRO-1 $4\Psi + 12\Psi/N_d$ → ZeRO-2 $2\Psi + 14\Psi/N_d$ → ZeRO-3 $16\Psi/N_d$
+- **`pass@k`（第20・27章）**：$1 - \dfrac{\binom{n-c}{k}}{\binom{n}{k}}$（$n$ 個中 $c$ 個正解で $k$ 個引いて1回以上当たる確率）
+- **Elo 期待勝率（第20・27章）**：$P(A \succ B) = \dfrac{1}{1 + 10^{(R_B - R_A)/400}}$
+- **InfoNCE（第21章）**：$\mathcal{L} = -\log \dfrac{\exp(\mathrm{sim}(q, d^+) / \tau)}{\sum_j \exp(\mathrm{sim}(q, d_j) / \tau)}$
+- **RRF（第21章）**：$\mathrm{RRF}(d) = \sum_m \dfrac{1}{k + r_m(d)}$（定番 $k = 60$）
+- **PPO / GRPO クリップ目的関数（第22・25・27章）**：$\mathcal{L}^{\text{CLIP}} = \mathbb{E}\big[\min(r_t A_t,\; \mathrm{clip}(r_t, 1-\epsilon, 1+\epsilon) A_t)\big]$
+- **DPO 勾配（第22・27章）**：$\nabla_\theta \mathcal{L}_{\text{DPO}} = -\beta\,\mathbb{E}\big[\sigma(\hat{r}_l - \hat{r}_w)(\nabla_\theta\log\pi_\theta(y_w\mid x) - \nabla_\theta\log\pi_\theta(y_l\mid x))\big]$
+- **MoE 負荷分散補助損失（第25章）**：$\mathcal{L}_{\text{aux}} = \alpha \cdot N \sum_{i=1}^N f_i \cdot P_i$（全専門家に均等に振り分ける）
+
 ## 高校数学とのつながり
 
 この教科書の数学は、高校数学の次の分野とつながっています。学校で習った（または、これから習う）ときに、「あ、あれだ」と思い出してください。

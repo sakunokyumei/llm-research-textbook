@@ -329,6 +329,7 @@ BOX = {
     "fe": ("基本情報とつながる", "fe"),
     "free": ("0円のコツ", "free"),
     "review-bridge": ("これまでの復習とつながり", "review-bridge"),
+    "paper": ("論文ではこう書く", "paper"),
 }
 widget_pages = set()
 EXERCISES_DIR = BOOK / "exercises"
@@ -849,11 +850,30 @@ def kana_row(reading):
 
 
 def glossary_markdown():
+    out = []
+    # English / abbreviation A-Z lookup index for reading arXiv papers
+    en_items = [t for t in GLOSSARY if t.get("en", "").strip()]
+    if en_items:
+        en_items.sort(key=lambda t: t["en"].strip().lower())
+        en_groups = {}
+        for t in en_items:
+            first = t["en"].strip()[0].upper()
+            bucket = first if "A" <= first <= "Z" else "#"
+            en_groups.setdefault(bucket, []).append(t)
+        out.append('\n## 英語・略語から探す（A–Z）\n')
+        out.append('<p class="muted-note">英語の論文（arXiv等）に出てきた用語・略語から、日本語の解説へ直接ジャンプできます。</p>')
+        out.append('<div class="glossary-en-index">')
+        for letter in sorted(en_groups.keys(), key=lambda k: ("~" if k == "#" else k)):
+            links = " ".join(
+                f'<a href="#{term_id(t)}">{escape(t["en"].strip())} <small>（{escape(t["term"])}）</small></a>'
+                for t in en_groups[letter]
+            )
+            out.append(f'<div class="en-group"><b class="en-letter">{escape(letter)}</b><div class="en-links">{links}</div></div>')
+        out.append('</div>\n')
     groups = {}
     for t in sorted(GLOSSARY, key=lambda t: t.get("reading", t["term"])):
         groups.setdefault(kana_row(t.get("reading", t["term"])), []).append(t)
     order = [r[0] + "行" for r in KANA_ROWS] + ["その他"]
-    out = []
     for head in [h for h in order if h in groups]:
         out.append(f"\n## {head}\n")
         out.append('<dl class="glossary">')
@@ -931,6 +951,7 @@ NB_BLOCK_TITLES = {
     "try": "🔬 やってみよう",
     "fe": "📘 基本情報とのつながり",
     "free": "¥0 無料枠のコツ",
+    "paper": "📄 論文ではこう書く",
     "recap": "📝 まとめ",
 }
 
@@ -1364,6 +1385,7 @@ def exercises_index_payload():
             {"id": "vec-mat-tensor", "title": "ベクトル・行列 → テンソル演算 → MLP・LoRA", "chapters": ["06-tensors", "09-mlp", "19-lora"]},
             {"id": "diff-gd-gpt", "title": "微分・連鎖律 → 勾配降下法 → GPTの学習", "chapters": ["07-gradient", "08-neural-bigram", "10-training-tips", "13-train-gpt"]},
             {"id": "loss-sft-dpo", "title": "損失関数（交差エントロピー）→ SFT → DPO・評価", "chapters": ["05-loss", "18-sft", "20-evaluation", "22-alignment"]},
+            {"id": "paper-reading-bridge", "title": "論文記法・数式・表・公式コード → 原論文の自力精読", "chapters": ["05-loss", "11-attention", "15-gpt2", "19-lora", "20-evaluation", "22-alignment", "25-modern", "27-paper-reading"]},
         ],
         "chapters": chapters,
     }

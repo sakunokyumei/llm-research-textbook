@@ -12,7 +12,7 @@
 <button id="theme" class="icon-btn" type="button" aria-label="明るさを切り替える" title="明るさを切り替える"><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></button><div class="read-progress" aria-hidden="true"></div></header>
 <div class="layout"><aside id="sidebar" class="sidebar" aria-label="目次"><div class="search"><label for="search">教科書の中を探す</label><div class="search-field"><svg class="search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="例：softmax、LoRA、GPU" autocomplete="off"></div><div id="results" aria-live="polite"></div></div>
 <div class="course-switch" role="group" aria-label="学習コースの切り替え"><span class="cs-label">学習コース</span><div class="cs-btns"><button type="button" data-set-course="thorough" aria-pressed="true">じっくり理解</button><button type="button" data-set-course="standard" aria-pressed="false">標準</button></div><a class="sidebar-review-link" href="review.html"><span class="srl-label"><svg class="nav-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4m5 4V8m5 8v-6"/></svg>学習状況・今日の復習</span><span class="due-badge" data-due-badge hidden>0</span></a></div>
-<div class="progress-box" data-progress hidden><span class="bar"><span></span></span><small></small></div><nav class="chapters" aria-label="全章の目次"><details class="nav-part" ><summary>ようこそ</summary><ol><li><a href="00-welcome.html" data-slug="00-welcome"><span class="num">0</span>この教室の歩き方</a></li></ol></details><details class="nav-part" ><summary>第1部 まず動かす</summary><ol><li><a href="01-first-llm.html" data-slug="01-first-llm"><span class="num">1</span>5分でLLMと話す</a></li><li><a href="02-tokens.html" data-slug="02-tokens"><span class="num">2</span>トークン</a></li><li><a href="03-next-token.html" data-slug="03-next-token"><span class="num">3</span>確率と温度</a></li></ol></details><details class="nav-part" ><summary>第2部 ゼロから作る</summary><ol><li><a href="04-bigram.html" data-slug="04-bigram"><span class="num">4</span>bigramモデル</a></li><li><a href="05-loss.html" data-slug="05-loss"><span class="num">5</span>損失とパープレキシティ</a></li><li><a href="06-tensors.html" data-slug="06-tensors"><span class="num">6</span>テンソル</a></li><li><a href="07-gradient.html" data-slug="07-gradient"><span class="num">7</span>微分と勾配降下法</a></li><li><a href="08-neural-bigram.html" data-slug="08-neural-bigram"><span class="num">8</span>ニューラルbigram</a></li><li><a href="09-mlp.html" data-slug="09-mlp"><span class="num">9</span>埋め込みとMLP</a></li><li><a href="10-training-tips.html" data-slug="10-training-tips"><span class="num">10</span>学習のお医者さん</a></li></ol></details><details class="nav-part" ><summary>第3部 Transformerを組み立てる</summary><ol><li><a href="11-attention.html" data-slug="11-attention"><span class="num">11</span>Self-Attention</a></li><li><a href="12-transformer.html" data-slug="12-transformer"><span class="num">12</span>Transformer</a></li><li><a href="13-train-gpt.html" data-slug="13-train-gpt"><span class="num">13</span>ミニGPTを鍛える</a></li></ol></details><details class="nav-part" ><summary>第4部 本物に近づける</summary><ol><li><a href="14-bpe.html" data-slug="14-bpe"><span class="num">14</span>BPE</a></li><li><a href="15-gpt2.html" data-slug="15-gpt2"><span class="num">15</span>本物のGPT-2を入れる</a></li><li><a href="16-scale.html" data-slug="16-scale"><span class="num">16</span>推論と学習の工学</a></li></ol></details><details class="nav-part" ><summary>第5部 既製モデルを鍛える</summary><ol><li><a href="17-hf-models.html" data-slug="17-hf-models"><span class="num">17</span>事前学習済みモデル</a></li><li><a href="18-sft.html" data-slug="18-sft"><span class="num">18</span>SFT</a></li><li><a href="19-lora.html" data-slug="19-lora"><span class="num">19</span>LoRAと量子化</a></li><li><a href="20-evaluation.html" data-slug="20-evaluation"><span class="num">20</span>評価と統計</a></li></ol></details><details class="nav-part" ><summary>第6部 LLMをシステムにする</summary><ol><li><a href="21-rag.html" data-slug="21-rag"><span class="num">21</span>RAG</a></li><li><a href="22-alignment.html" data-slug="22-alignment"><span class="num">22</span>RLHFとDPO</a></li><li><a href="23-agents.html" data-slug="23-agents"><span class="num">23</span>エージェント</a></li><li><a href="24-deploy.html" data-slug="24-deploy"><span class="num">24</span>世界に公開する</a></li></ol></details><details class="nav-part" open><summary>第7部 研究の入口へ</summary><ol><li><a href="25-modern.html" data-slug="25-modern"><span class="num">25</span>最新の部品を移植</a></li><li><a href="26-capstone.html" aria-current="page" data-slug="26-capstone"><span class="num">26</span>卒業制作と2030年への地図</a></li></ol></details><details class="nav-part" open><summary>付録</summary><ol><li><a href="a-setup.html"><span class="num">A</span>環境構築大全</a></li><li><a href="b-python.html"><span class="num">B</span>Python最短ルート</a></li><li><a href="c-terminal.html"><span class="num">C</span>ターミナル・Linux・Git</a></li><li><a href="d-math.html"><span class="num">D</span>数学の地図</a></li><li><a href="e-errors.html"><span class="num">E</span>エラー辞典</a></li><li><a href="f-glossary.html"><span class="num">F</span>用語集</a></li><li><a href="g-coverage.html"><span class="num">G</span>カバレッジ表</a></li><li><a href="h-plan.html"><span class="num">H</span>挫折しない作戦帳</a></li><li><a href="i-simulation.html"><span class="num">I</span>シミュレーション報告</a></li><li><a href="j-references.html"><span class="num">J</span>参考文献</a></li></ol></details></nav></aside>
+<div class="progress-box" data-progress hidden><span class="bar"><span></span></span><small></small></div><nav class="chapters" aria-label="全章の目次"><details class="nav-part" ><summary>ようこそ</summary><ol><li><a href="00-welcome.html" data-slug="00-welcome"><span class="num">0</span>この教室の歩き方</a></li></ol></details><details class="nav-part" ><summary>第1部 まず動かす</summary><ol><li><a href="01-first-llm.html" data-slug="01-first-llm"><span class="num">1</span>5分でLLMと話す</a></li><li><a href="02-tokens.html" data-slug="02-tokens"><span class="num">2</span>トークン</a></li><li><a href="03-next-token.html" data-slug="03-next-token"><span class="num">3</span>確率と温度</a></li></ol></details><details class="nav-part" ><summary>第2部 ゼロから作る</summary><ol><li><a href="04-bigram.html" data-slug="04-bigram"><span class="num">4</span>bigramモデル</a></li><li><a href="05-loss.html" data-slug="05-loss"><span class="num">5</span>損失とパープレキシティ</a></li><li><a href="06-tensors.html" data-slug="06-tensors"><span class="num">6</span>テンソル</a></li><li><a href="07-gradient.html" data-slug="07-gradient"><span class="num">7</span>微分と勾配降下法</a></li><li><a href="08-neural-bigram.html" data-slug="08-neural-bigram"><span class="num">8</span>ニューラルbigram</a></li><li><a href="09-mlp.html" data-slug="09-mlp"><span class="num">9</span>埋め込みとMLP</a></li><li><a href="10-training-tips.html" data-slug="10-training-tips"><span class="num">10</span>学習のお医者さん</a></li></ol></details><details class="nav-part" ><summary>第3部 Transformerを組み立てる</summary><ol><li><a href="11-attention.html" data-slug="11-attention"><span class="num">11</span>Self-Attention</a></li><li><a href="12-transformer.html" data-slug="12-transformer"><span class="num">12</span>Transformer</a></li><li><a href="13-train-gpt.html" data-slug="13-train-gpt"><span class="num">13</span>ミニGPTを鍛える</a></li></ol></details><details class="nav-part" ><summary>第4部 本物に近づける</summary><ol><li><a href="14-bpe.html" data-slug="14-bpe"><span class="num">14</span>BPE</a></li><li><a href="15-gpt2.html" data-slug="15-gpt2"><span class="num">15</span>本物のGPT-2を入れる</a></li><li><a href="16-scale.html" data-slug="16-scale"><span class="num">16</span>推論と学習の工学</a></li></ol></details><details class="nav-part" ><summary>第5部 既製モデルを鍛える</summary><ol><li><a href="17-hf-models.html" data-slug="17-hf-models"><span class="num">17</span>事前学習済みモデル</a></li><li><a href="18-sft.html" data-slug="18-sft"><span class="num">18</span>SFT</a></li><li><a href="19-lora.html" data-slug="19-lora"><span class="num">19</span>LoRAと量子化</a></li><li><a href="20-evaluation.html" data-slug="20-evaluation"><span class="num">20</span>評価と統計</a></li></ol></details><details class="nav-part" ><summary>第6部 LLMをシステムにする</summary><ol><li><a href="21-rag.html" data-slug="21-rag"><span class="num">21</span>RAG</a></li><li><a href="22-alignment.html" data-slug="22-alignment"><span class="num">22</span>RLHFとDPO</a></li><li><a href="23-agents.html" data-slug="23-agents"><span class="num">23</span>エージェント</a></li><li><a href="24-deploy.html" data-slug="24-deploy"><span class="num">24</span>世界に公開する</a></li></ol></details><details class="nav-part" open><summary>第7部 研究の入口へ</summary><ol><li><a href="25-modern.html" data-slug="25-modern"><span class="num">25</span>最新の部品を移植</a></li><li><a href="26-capstone.html" aria-current="page" data-slug="26-capstone"><span class="num">26</span>卒業制作と2030年への地図</a></li></ol></details><details class="nav-part" ><summary>第8部 原論文を自力で読む</summary><ol><li><a href="27-paper-reading.html" data-slug="27-paper-reading"><span class="num">27</span>原論文を丸ごと解剖する</a></li></ol></details><details class="nav-part" open><summary>付録</summary><ol><li><a href="a-setup.html"><span class="num">A</span>環境構築大全</a></li><li><a href="b-python.html"><span class="num">B</span>Python最短ルート</a></li><li><a href="c-terminal.html"><span class="num">C</span>ターミナル・Linux・Git</a></li><li><a href="d-math.html"><span class="num">D</span>数学の地図</a></li><li><a href="e-errors.html"><span class="num">E</span>エラー辞典</a></li><li><a href="f-glossary.html"><span class="num">F</span>用語集</a></li><li><a href="g-coverage.html"><span class="num">G</span>カバレッジ表</a></li><li><a href="h-plan.html"><span class="num">H</span>挫折しない作戦帳</a></li><li><a href="i-simulation.html"><span class="num">I</span>シミュレーション報告</a></li><li><a href="j-references.html"><span class="num">J</span>参考文献</a></li><li><a href="k-paper-guide.html"><span class="num">K</span>論文読解ハンドブック</a></li></ol></details></nav></aside>
 <main id="main" tabindex="-1"><article class="chapter"><header class="chapter-hero"><p class="kicker">第7部 研究の入口へ · 第26章</p><h1>卒業制作と、2030年への地図</h1><p class="sub">自分の問いを立て、実験し、誠実に報告する。そして、その先へ</p><dl class="meta"><div><dt>目安</dt><dd>数週間（自分のペースで）</dd></div><div><dt>環境</dt><dd>Colab・ローカルどちらでも</dd></div><div><dt>難しさ</dt><dd aria-label="5段階中4">★★★★☆</dd></div><div><dt>確認問題</dt><dd>12問</dd></div></dl><div class="chapter-actions"><a class="btn primary" href="https://colab.research.google.com/github/sakunokyumei/llm-research-textbook/blob/main/notebooks/26-capstone.ipynb" target="_blank" rel="noopener">Colabで開く（完成ノート）</a><a class="btn" href="notebooks/26-capstone.ipynb" download>ノートブックをダウンロード</a></div><p class="hint">おすすめは「ページを読みながら、コードを自分のノートブックに1セルずつ貼って実行」。完成ノートは困ったときの答え合わせ用です。</p></header><section class="learn-grid" aria-label="この章の目標"><div><h2 class="learn-head">つくるもの</h2><p>自分で決めたテーマの卒業制作（問い・実験・結果・考察・公開）と、2030年の卒業までの学びの計画</p></div><div><h2 class="learn-head">身につく数学・理論</h2><ul><li>研究の進め方（問い→仮説→実験計画→記録→結論）</li><li>再現性（シード・版・設定の記録）</li><li>論文の読み方（3回読み）と、読む順番</li><li>AIを作る人の倫理</li></ul></div><div><h2 class="learn-head">新しく使うPython・PyTorch</h2><ul><li><code>importlib.metadata</code> で道具の版を記録する</li><li><code>json</code> で実験の設定を保存する</li></ul></div></section><section class="mastery-strip" data-mastery-chapter="26-capstone" data-exercise-count="12" aria-label="この章の学習状況"><div class="ms-row"><span class="ms-stage" data-ms-stage>未学習</span><span class="ms-detail" data-ms-detail>演習 12 問 · 途中の確認問題と復習で定着を確かめられます</span><a class="ms-link" href="review.html">学習状況・復習へ →</a></div></section><div class="box box-goal" role="note" aria-label="この章でつくるもの"><p class="box-title">この章でつくるもの</p><p>ここまでの第0〜25章（全26章）で、あなたは<a class="term" href="f-glossary.html#t-370515d5" data-tip="大規模言語モデル。大量の文章で「次のトークン」を予測する練習をした、パラメータの多いモデル。">LLM</a>を動かし、ゼロから作り、鍛え、測り、システムにして、公開しました。最後の章では、<strong>自分で問いを立てて、自分の答えを出す</strong>卒業制作に取り組みます。そして、2030年の卒業までの4年間を、どう使うかの地図を描きます。</p>
 </div>
 
@@ -40,48 +40,16 @@
 <h2 id="s1">振り返り：あなたが作ったもの</h2>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>部</th>
-<th>作ったもの</th>
-<th>身についた理論</th>
-</tr>
+<tr><th>部</th><th>作ったもの</th><th>身についた理論</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>第1部</td>
-<td>LLMとの会話、<a class="term" href="f-glossary.html#t-ec75167c" data-tip="LLMが文章を扱うときの「言葉のかけら」。文字と単語の中間くらいの大きさ。">トークン</a>観察器、自作の生成ループ</td>
-<td>次トークン予測、<a class="term" href="f-glossary.html#t-663b90c8" data-tip="Unicodeの文字をバイトの列で表す方法。日本語1文字はたいてい3バイト。">UTF-8</a>、softmax、温度</td>
-</tr>
-<tr>
-<td>第2部</td>
-<td><a class="term" href="f-glossary.html#t-e383e21d" data-tip="直前の1文字（1トークン）だけを見て次を予測するモデル。">bigram</a>、損失計算、ニューラルbigram、MLP、学習の診察表</td>
-<td><a class="term" href="f-glossary.html#t-98833b7d" data-tip="Aが起きたときにBが起きる割合。P(B | A) と書く。">条件付き確率</a>、対数、行列、微分、勾配降下法、正規化、Adam</td>
-</tr>
-<tr>
-<td>第3部</td>
-<td>Attention、Transformer、漱石GPT</td>
-<td>内積、QKV、<a class="term" href="f-glossary.html#t-a3f96af9" data-tip="部品の出力を元の入力に足す近道。情報と勾配が通りやすくなる。">残差接続</a>、混合精度、データの量</td>
-</tr>
-<tr>
-<td>第4部</td>
-<td><a class="term" href="f-glossary.html#t-008a0f35" data-tip="一番多い隣どうしのペアを合体させる、をくり返してトークンを作る方法。">BPE</a>、GPT-2の読み込み、KVキャッシュ</td>
-<td>圧縮、<a class="term" href="f-glossary.html#t-bc0e4a95" data-tip="入力の埋め込みと出力層で、同じ重みの表を使うこと。">重み共有</a>、スケーリング則、6ND、分散学習</td>
-</tr>
-<tr>
-<td>第5部</td>
-<td>ボンゴ先生SFT・<a class="term" href="f-glossary.html#t-e0dc3e0f" data-tip="本体の重みは凍結し、低ランクの小さな行列の積だけを学習する方法。">LoRA</a>・評価レポート</td>
-<td>損失マスク、低ランク、量子化、<a class="term" href="f-glossary.html#t-8565cdd6" data-tip="手元のデータから復元抽出をくり返し、結果のばらつきを調べる方法。">ブートストラップ</a></td>
-</tr>
-<tr>
-<td>第6部</td>
-<td><a class="term" href="f-glossary.html#t-1879da55" data-tip="関係する資料を検索し、それを読ませてから答えさせる方法。">RAG</a>、DPO、エージェント、公開したWebページ</td>
-<td><a class="term" href="f-glossary.html#t-0fb1754b" data-tip="2つのベクトルの向きの近さ。正規化したベクトルなら内積。">コサイン類似度</a>、ブラッドリー・テリー、ツール呼び出し</td>
-</tr>
-<tr>
-<td>第7部</td>
-<td>現代版ミニGPT、比較実験</td>
-<td>RoPE、RMSNorm、SwiGLU、MoE、<a class="term" href="f-glossary.html#t-45220615" data-tip="部品を1つずつ外したり戻したりして、それぞれの効果を調べる実験。">アブレーション</a></td>
-</tr>
+<tr><td>第1部</td><td>LLMとの会話、<a class="term" href="f-glossary.html#t-ec75167c" data-tip="LLMが文章を扱うときの「言葉のかけら」。文字と単語の中間くらいの大きさ。">トークン</a>観察器、自作の生成ループ</td><td>次トークン予測、<a class="term" href="f-glossary.html#t-663b90c8" data-tip="Unicodeの文字をバイトの列で表す方法。日本語1文字はたいてい3バイト。">UTF-8</a>、softmax、温度</td></tr>
+<tr><td>第2部</td><td><a class="term" href="f-glossary.html#t-e383e21d" data-tip="直前の1文字（1トークン）だけを見て次を予測するモデル。">bigram</a>、損失計算、ニューラルbigram、MLP、学習の診察表</td><td><a class="term" href="f-glossary.html#t-98833b7d" data-tip="Aが起きたときにBが起きる割合。P(B | A) と書く。">条件付き確率</a>、対数、行列、微分、勾配降下法、正規化、Adam</td></tr>
+<tr><td>第3部</td><td>Attention、Transformer、漱石GPT</td><td>内積、QKV、<a class="term" href="f-glossary.html#t-a3f96af9" data-tip="部品の出力を元の入力に足す近道。情報と勾配が通りやすくなる。">残差接続</a>、混合精度、データの量</td></tr>
+<tr><td>第4部</td><td><a class="term" href="f-glossary.html#t-008a0f35" data-tip="一番多い隣どうしのペアを合体させる、をくり返してトークンを作る方法。">BPE</a>、GPT-2の読み込み、KVキャッシュ</td><td>圧縮、<a class="term" href="f-glossary.html#t-bc0e4a95" data-tip="入力の埋め込みと出力層で、同じ重みの表を使うこと。">重み共有</a>、スケーリング則、6ND、分散学習</td></tr>
+<tr><td>第5部</td><td>ボンゴ先生SFT・<a class="term" href="f-glossary.html#t-e0dc3e0f" data-tip="本体の重みは凍結し、低ランクの小さな行列の積だけを学習する方法。">LoRA</a>・評価レポート</td><td>損失マスク、低ランク、量子化、<a class="term" href="f-glossary.html#t-8565cdd6" data-tip="手元のデータから復元抽出をくり返し、結果のばらつきを調べる方法。">ブートストラップ</a></td></tr>
+<tr><td>第6部</td><td><a class="term" href="f-glossary.html#t-1879da55" data-tip="関係する資料を検索し、それを読ませてから答えさせる方法。">RAG</a>、DPO、エージェント、公開したWebページ</td><td><a class="term" href="f-glossary.html#t-0fb1754b" data-tip="2つのベクトルの向きの近さ。正規化したベクトルなら内積。">コサイン類似度</a>、ブラッドリー・テリー、ツール呼び出し</td></tr>
+<tr><td>第7部</td><td>現代版ミニGPT、比較実験</td><td>RoPE、RMSNorm、SwiGLU、MoE、<a class="term" href="f-glossary.html#t-45220615" data-tip="部品を1つずつ外したり戻したりして、それぞれの効果を調べる実験。">アブレーション</a></td></tr>
 </tbody>
 </table></div>
 <section class="exercise" id="ex-ch26-q01" data-exercise-id="ch26-q01" data-chapter="26-capstone" data-concept="whole-book-synthesis-diagnosis" data-level="2" data-type="choice" data-course="all"><script type="application/json" class="ex-data">{"id": "ch26-q01", "chapter": "26-capstone", "section": "振り返り：あなたが作ったもの", "sectionAnchor": "#s1", "concept": "whole-book-synthesis-diagnosis", "conceptLabel": "【第1〜7部総合】LLM開発の課題と最適な技術・章の対応づけ", "level": 2, "type": "choice", "course": "all", "reviewOf": ["第1部〜第7部：教科書全体の体系"], "variants": [{"prompt": "LLMシステムを開発中に次の3つの課題にぶつかりました。最も適切な解決アプローチの組み合わせはどれですか？\n① 長い文章を生成するほど1トークンあたりの待ち時間が急激に遅くなる\n② 無料GPU（VRAM 15GB）で大きめのモデルを微調整すると <code>CUDA out of memory<\/code> が出る\n③ モデルが学校の最新行事について平気で嘘（ハルシネーション）をつく", "hint": "3つの課題をそれぞれ「推論の重複計算（第4部）」「メモリ節約の微調整（第5部）」「外部知識の参照（第6部）」に結びつけましょう。", "hints": ["3つの課題をそれぞれ「推論の重複計算（第4部）」「メモリ節約の微調整（第5部）」「外部知識の参照（第6部）」に結びつけましょう。", "過去のK/V再利用、4ビット化＋低ランク付せん学習、外部資料検索の3技術の組み合わせを探してください。"], "reasoning": "第1〜7部で学んだ技術はバラバラの暗記項目ではなく、「速度・メモリ・知識・性格・推論・公開」という具体的な課題に対応する道具箱になっています。", "steps": ["生成速度の低下 → 過去のK/Vを再計算している無駄を省く <strong>KVキャッシュ<\/strong>（第16章）。", "微調整時のVRAM不足 → 重みを4ビット化し付せんだけ学ぶ <strong>QLoRA<\/strong>（第19章）。", "最新・ローカル事実の誤答 → 外部資料を検索して渡す <strong>RAG / エージェント<\/strong>（第21・23章）。"], "altExample": "さらに「冷たい・危険な答えを減らしたい」なら <strong>DPO<\/strong>（第22章）、「スマホから無料で試してほしい小型モデル公開」なら <strong>GitHub Pagesブラウザ推論<\/strong>（第24章）と一気につながります。", "options": [{"id": "a", "text": "① ドロップアウト率を上げる（第12章）、② 生成時の温度を2.0へ上げる（第3章）、③ 語彙サイズを10へ減らす（第4章）", "wrongReason": "どれも課題の原因と無関係です。計算の重複はKVキャッシュ、VRAM不足は量子化/LoRA、最新知識不足はRAG/検索ツールで解決します。"}, {"id": "b", "text": "①〜③のすべての課題に対して、学習率 <code>learning_rate<\/code> を10倍へ引き上げて再学習すれば一括で根本解決できる", "wrongReason": "学習率を10倍にしても推論速度・VRAM上限・最新資料の参照不足はいずれも解決せず、むしろ学習が発散します。"}, {"id": "c", "text": "① KVキャッシュ（第16章）、② 量子化＋LoRA／QLoRA（第19章）、③ RAG（第21章）または検索つきエージェント（第23章）", "wrongReason": ""}, {"id": "d", "text": "① DPOで好み学習を行う（第22章）、② BPEの結合回数を増やす（第4章）、③ モデルをbase64形式へ変換する（第24章）", "wrongReason": "DPOは好み・安全性調整、BPEはトークナイザ、base64はファイル表現形式であり、それぞれのボトルネックに対応していません。"}], "answer": "c"}, {"prompt": "第1〜7部の学びを振り返り、「モデル自身の重み（パラメータ）を書き換える手法」と「重みは固定したまま推論時の工夫で賢くする手法」の正しい分類はどれですか？", "hint": "各手法を実行するときに、逆伝播（<code>loss.backward()<\/code>）とオプティマイザ更新（<code>opt.step()<\/code>）が走るかどうかで分類できます。", "hints": ["各手法を実行するときに、逆伝播（<code>loss.backward()<\/code>）とオプティマイザ更新（<code>opt.step()<\/code>）が走るかどうかで分類できます。", "学習フェーズで重み（またはLoRA付せん）を更新するグループと、学習済み重みを凍結したまま推論時に工夫するグループを分けましょう。"], "reasoning": "実務でも研究でも「まずは重み固定（プロンプト・RAG・エージェント）で安く速く試し、それで足りない部分だけを重み更新（SFT・LoRA・DPO）で補う」のが王道です。", "steps": ["重みを更新（学習あり）：事前学習（第13章）・SFT（第18章）・LoRA（第19章）・DPO（第22章）。", "重みは固定（推論のみ）：温度/softmax（第3章）・KVキャッシュ（第16章）・RAG（第21章）・エージェント（第23章）。"], "altExample": "卒業制作でも「まずRAGでどこまで解けるかベースラインを測り、次にSFTやプロンプト改善でどれくらい伸びるか比べる」と非常に筋の良い研究になります。", "options": [{"id": "a", "text": "重みを書き換える：事前学習・SFT・LoRA・DPO ／ 重み固定で推論時工夫：温度調整・KVキャッシュ・プロンプト設計・RAG・エージェント", "wrongReason": ""}, {"id": "b", "text": "重みを書き換える：すべての手法で毎回モデルの全パラメータをゼロから事前学習し直すため、重み固定の手法は存在しない", "wrongReason": "プロンプト・RAG・エージェント・KVキャッシュは学習済みの重みを一切書き換えずにそのまま使います。"}, {"id": "c", "text": "重みを書き換える：RAG・KVキャッシュ・温度調整・プロンプト設計 ／ 重み固定で推論時工夫：事前学習・SFT・LoRA・DPO", "wrongReason": "完全に逆です。事前学習・SFT・LoRA・DPOは勾配降下法で重みを更新し、RAGやKVキャッシュや温度調整は重みを1つも書き換えません。"}, {"id": "d", "text": "重みを書き換える：事前学習とSFTのみ ／ 重み固定で推論時工夫：LoRAとDPOは重みを一切変化させない推論テクニックである", "wrongReason": "LoRAは追加した低ランク行列 <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A<\/mi><mo separator=\"true\">,<\/mo><mi>B<\/mi><\/mrow><annotation encoding=\"application/x-tex\">A, B<\/annotation><\/semantics><\/math><\/span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8778em;vertical-align:-0.1944em;\"><\/span><span class=\"mord mathnormal\">A<\/span><span class=\"mpunct\">,<\/span><span class=\"mspace\" style=\"margin-right:0.1667em;\"><\/span><span class=\"mord mathnormal\" style=\"margin-right:0.05017em;\">B<\/span><\/span><\/span><\/span> の重みを学習し、DPOも方策 <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>π<\/mi><\/mrow><annotation encoding=\"application/x-tex\">\\pi<\/annotation><\/semantics><\/math><\/span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"><\/span><span class=\"mord mathnormal\" style=\"margin-right:0.03588em;\">π<\/span><\/span><\/span><\/span> の重み（またはLoRA重み）を更新します。"}], "answer": "a"}], "num": 1}</script><noscript><div class="ex-noscript"><p><b>確認問題 1</b>：LLMシステムを開発中に次の3つの課題にぶつかりました。最も適切な解決アプローチの組み合わせはどれですか？
@@ -93,50 +61,15 @@
 <p>卒業制作は「作品」と「研究」の両方の性格を持つものがおすすめです。つまり、<strong>何かを作り</strong>、それが<strong>どれくらい良いかを測る</strong>。テーマの例を挙げます。気に入ったものを選んでも、組み合わせても、まったく別のものでもかまいません。</p>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>テーマの例</th>
-<th>使う章</th>
-<th>計算の重さ</th>
-<th>問いの例</th>
-</tr>
+<tr><th>テーマの例</th><th>使う章</th><th>計算の重さ</th><th>問いの例</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>A. 別の作家のミニGPT（宮沢賢治、太宰治…）</td>
-<td>4〜13, 24</td>
-<td>軽い（T4で数分）</td>
-<td>作家ごとの「らしさ」は、モデルの損失でどれくらい区別できる？</td>
-</tr>
-<tr>
-<td>B. ○○風LoRA（方言、キャラクター）</td>
-<td>18〜20</td>
-<td>中くらい</td>
-<td>何件のデータで、口調はどれくらい変わる？ 知識は忘れる？</td>
-</tr>
-<tr>
-<td>C. 授業ノートに質問できるRAG</td>
-<td>21, 20</td>
-<td>軽い</td>
-<td>チャンクの大きさで、検索の正答率はどう変わる？</td>
-</tr>
-<tr>
-<td>D. 小さな部品のアブレーション</td>
-<td>12, 14, 25</td>
-<td>軽い〜中</td>
-<td>BPEの語彙の大きさで、1文字あたりの損失はどう変わる？</td>
-</tr>
-<tr>
-<td>E. 基本情報の勉強エージェント</td>
-<td>21〜23</td>
-<td>中くらい</td>
-<td>道具の説明の書き方で、エージェントの成功率はどう変わる？</td>
-</tr>
-<tr>
-<td>F. LLM審査員の偏りを測る</td>
-<td>20</td>
-<td>中くらい</td>
-<td>小さなLLMの審査員には、どんな偏りがある？</td>
-</tr>
+<tr><td>A. 別の作家のミニGPT（宮沢賢治、太宰治…）</td><td>4〜13, 24</td><td>軽い（T4で数分）</td><td>作家ごとの「らしさ」は、モデルの損失でどれくらい区別できる？</td></tr>
+<tr><td>B. ○○風LoRA（方言、キャラクター）</td><td>18〜20</td><td>中くらい</td><td>何件のデータで、口調はどれくらい変わる？ 知識は忘れる？</td></tr>
+<tr><td>C. 授業ノートに質問できるRAG</td><td>21, 20</td><td>軽い</td><td>チャンクの大きさで、検索の正答率はどう変わる？</td></tr>
+<tr><td>D. 小さな部品のアブレーション</td><td>12, 14, 25</td><td>軽い〜中</td><td>BPEの語彙の大きさで、1文字あたりの損失はどう変わる？</td></tr>
+<tr><td>E. 基本情報の勉強エージェント</td><td>21〜23</td><td>中くらい</td><td>道具の説明の書き方で、エージェントの成功率はどう変わる？</td></tr>
+<tr><td>F. LLM審査員の偏りを測る</td><td>20</td><td>中くらい</td><td>小さなLLMの審査員には、どんな偏りがある？</td></tr>
 </tbody>
 </table></div>
 <div class="box box-tip" role="note" aria-label="コツ：テーマ選びの3つのコツ"><p class="box-title">コツ：テーマ選びの3つのコツ</p><ol>
@@ -251,89 +184,24 @@ record = {
 <p>この教科書の各章は、次の論文とつながっています。読む順番の目安として、上から順におすすめします。</p>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>論文（発表年）</th>
-<th>内容</th>
-<th>一次リンク</th>
-<th>関係する章</th>
-</tr>
+<tr><th>論文（発表年）</th><th>内容</th><th>一次リンク</th><th>関係する章</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>Attention Is All You Need（2017）</td>
-<td>Transformerの提案</td>
-<td><a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a></td>
-<td>11〜12</td>
-</tr>
-<tr>
-<td>Language Models are Unsupervised Multitask Learners（2019, GPT-2）</td>
-<td>大規模な事前学習</td>
-<td><a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">OpenAI PDF</a></td>
-<td>13, 15</td>
-</tr>
-<tr>
-<td>Scaling Laws for Neural Language Models（2020）</td>
-<td>スケーリング則</td>
-<td><a href="https://arxiv.org/abs/2001.08361">arXiv:2001.08361</a></td>
-<td>15</td>
-</tr>
-<tr>
-<td>LoRA: Low-Rank Adaptation of Large Language Models（2021）</td>
-<td>LoRA</td>
-<td><a href="https://arxiv.org/abs/2106.09685">arXiv:2106.09685</a></td>
-<td>19</td>
-</tr>
-<tr>
-<td>Training Compute-Optimal Large Language Models（2022, Chinchilla）</td>
-<td>データとモデルの釣り合い</td>
-<td><a href="https://arxiv.org/abs/2203.15556">arXiv:2203.15556</a></td>
-<td>15</td>
-</tr>
-<tr>
-<td>Training language models to follow instructions with human feedback（2022, InstructGPT）</td>
-<td>SFTとRLHF</td>
-<td><a href="https://arxiv.org/abs/2203.02155">arXiv:2203.02155</a></td>
-<td>18, 22</td>
-</tr>
-<tr>
-<td>ReAct（2022）</td>
-<td>考える＋行動するエージェント</td>
-<td><a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a></td>
-<td>23</td>
-</tr>
-<tr>
-<td>FlashAttention（2022）</td>
-<td>速いAttention</td>
-<td><a href="https://arxiv.org/abs/2205.14135">arXiv:2205.14135</a></td>
-<td>16</td>
-</tr>
-<tr>
-<td>Direct Preference Optimization（2023, DPO）</td>
-<td>報酬モデルなしの好みの学習</td>
-<td><a href="https://arxiv.org/abs/2305.18290">arXiv:2305.18290</a></td>
-<td>22</td>
-</tr>
-<tr>
-<td>QLoRA（2023）</td>
-<td>4ビット＋LoRA</td>
-<td><a href="https://arxiv.org/abs/2305.14314">arXiv:2305.14314</a></td>
-<td>19</td>
-</tr>
-<tr>
-<td>RoFormer（2021, RoPE）</td>
-<td>回転位置埋め込み</td>
-<td><a href="https://arxiv.org/abs/2104.09864">arXiv:2104.09864</a></td>
-<td>25</td>
-</tr>
-<tr>
-<td>Retrieval-Augmented Generation（2020）</td>
-<td>RAG</td>
-<td><a href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a></td>
-<td>21</td>
-</tr>
+<tr><td>Attention Is All You Need（2017）</td><td>Transformerの提案</td><td><a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a></td><td>11〜12</td></tr>
+<tr><td>Language Models are Unsupervised Multitask Learners（2019, GPT-2）</td><td>大規模な事前学習</td><td><a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">OpenAI PDF</a></td><td>13, 15</td></tr>
+<tr><td>Scaling Laws for Neural Language Models（2020）</td><td>スケーリング則</td><td><a href="https://arxiv.org/abs/2001.08361">arXiv:2001.08361</a></td><td>15</td></tr>
+<tr><td>LoRA: Low-Rank Adaptation of Large Language Models（2021）</td><td>LoRA</td><td><a href="https://arxiv.org/abs/2106.09685">arXiv:2106.09685</a></td><td>19</td></tr>
+<tr><td>Training Compute-Optimal Large Language Models（2022, Chinchilla）</td><td>データとモデルの釣り合い</td><td><a href="https://arxiv.org/abs/2203.15556">arXiv:2203.15556</a></td><td>15</td></tr>
+<tr><td>Training language models to follow instructions with human feedback（2022, InstructGPT）</td><td>SFTとRLHF</td><td><a href="https://arxiv.org/abs/2203.02155">arXiv:2203.02155</a></td><td>18, 22</td></tr>
+<tr><td>ReAct（2022）</td><td>考える＋行動するエージェント</td><td><a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a></td><td>23</td></tr>
+<tr><td>FlashAttention（2022）</td><td>速いAttention</td><td><a href="https://arxiv.org/abs/2205.14135">arXiv:2205.14135</a></td><td>16</td></tr>
+<tr><td>Direct Preference Optimization（2023, DPO）</td><td>報酬モデルなしの好みの学習</td><td><a href="https://arxiv.org/abs/2305.18290">arXiv:2305.18290</a></td><td>22</td></tr>
+<tr><td>QLoRA（2023）</td><td>4ビット＋LoRA</td><td><a href="https://arxiv.org/abs/2305.14314">arXiv:2305.14314</a></td><td>19</td></tr>
+<tr><td>RoFormer（2021, RoPE）</td><td>回転位置埋め込み</td><td><a href="https://arxiv.org/abs/2104.09864">arXiv:2104.09864</a></td><td>25</td></tr>
+<tr><td>Retrieval-Augmented Generation（2020）</td><td>RAG</td><td><a href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a></td><td>21</td></tr>
 </tbody>
 </table></div>
-<p>詳しい出典は<a href="j-references.html">付録J 参考文献</a>にまとめてあります。</p>
+<p>詳しい出典は<a href="j-references.html">付録J 参考文献</a>にまとめてあります。そして次の <strong>第27章「実践：原論文を丸ごと解剖する」</strong> では、ここで挙げた論文（<em>Attention Is All You Need</em>・<em>LoRA</em>・<em>DPO / GRPO</em>・<em>FlashAttention</em>）の数式・アルゴリズム・実験表・公式コードを実際に1行ずつ読み解きます。手元の早見表として<a href="k-paper-guide.html">付録K 論文読解ハンドブック</a>もぜひ開いておいてください。</p>
 <section class="exercise" id="ex-ch26-q08" data-exercise-id="ch26-q08" data-chapter="26-capstone" data-concept="critical-paper-reading-claims-vs-evidence" data-level="3" data-type="choice" data-course="all"><script type="application/json" class="ex-data">{"id": "ch26-q08", "chapter": "26-capstone", "section": "論文を読む", "sectionAnchor": "#s4", "concept": "critical-paper-reading-claims-vs-evidence", "conceptLabel": "論文の3回読みと「主張（Claim）」と「証拠（Evidence）」の切り分け", "level": 3, "type": "choice", "course": "all", "reviewOf": ["第21章：要約のハルシネーション確認"], "variants": [{"prompt": "新しいAI論文のタイトルと要旨（Abstract）に「我々の手法は従来法を劇的に上回る画期的性能を達成した」と書いてありました。批判的に論文を読む研究者が、本文の実験セクションで真っ先に確かめるべき「証拠」のチェック項目として最も重要なのはどれですか？", "hint": "要旨（Abstract）の強い言葉（主張：Claim）をそのまま信じず、本文の実験結果（証拠：Evidence）で裏づける視点を思い出しましょう。", "hints": ["要旨（Abstract）の強い言葉（主張：Claim）をそのまま信じず、本文の実験結果（証拠：Evidence）で裏づける視点を思い出しましょう。", "公平なベースライン比較・統計的ばらつき・アブレーション・限界記述の4観点を点検する選択肢を選びます。"], "reasoning": "論文の要旨は最大の売り込み文句が書かれる場所です。同じ論文を3回読み（1回目10分で全体像 → 2回目1時間で本文 → 3回目で数式とコード再現）しながら、「主張が本当に実験証拠で支えられているか？」を点検します。", "steps": ["主張（Claim）を抽出する：「何を新しく提案し、何に勝ったと言っているか」。", "証拠（Evidence）を点検する：ベースラインの強さ、計算量・パラメータの一致、ばらつき、アブレーション。", "限界（Limitation）を読む：どんな条件なら成り立たないかも必ず確認する。"], "altExample": "たとえば「従来法より精度+5%！」と書いてあっても、表をよく読むと「提案手法だけ推論時に10倍の計算（テスト時計算）を使っていた」というケースはよくあります。証拠を見れば一目で気づけます。", "options": [{"id": "a", "text": "①ベースラインの公平性（パラメータ・学習量等）、②複数シードや信頼区間の差、③アブレーションでの寄与、④リークや限界の記述", "wrongReason": ""}, {"id": "b", "text": "論文の総ページ数が50ページ以上あるか、掲載されているグラフや図がカラフルで見栄えが良いかどうかだけを基準に信頼する", "wrongReason": "ページ数や図の派手さは主張の正しさの証拠にはなりません。"}, {"id": "c", "text": "別のLLMに「この論文はすごいですか？」と3行で要約させて結論だけ読み、原文の図表・数式・実験設定は一度も確認しない", "wrongReason": "LLMの要約は細部の条件や限界を落としたりハルシネーションを起こしたりするため、大事な主張は必ず原文の図・表・実験条件で確認します。"}, {"id": "d", "text": "著者リストに有名な大企業やトップ大学の名前が入っているかだけを確認し、本文中の実験条件や数値の表には一切目を通さない", "wrongReason": "権威や企業名だけで主張を鵜呑みにせず、実験条件とデータ（証拠）そのものを確かめるのが批判的読解です。"}], "answer": "a"}, {"prompt": "本文で紹介された「論文の3回読み」で、<strong>1回目（約10分）<\/strong> に読むべき箇所と目的の組み合わせとして正しいものはどれですか？", "hint": "論文の3回読みは「1回目：10分で全体像 → 2回目：1時間で本文通読 → 3回目：数式とコード再現」という段階的な戦略です。", "hints": ["論文の3回読みは「1回目：10分で全体像 → 2回目：1時間で本文通読 → 3回目：数式とコード再現」という段階的な戦略です。", "最初の10分間で「読む価値があるか」と「論文の主張の骨格」を素早く掴むために見るべき箇所を選びましょう。"], "reasoning": "3回に分けて読むことで、重要な論文を素早く見極め、時間を使うべき論文だけを深く（コード再現レベルまで）消化できます。", "steps": ["1回目（10分）：タイトル・要旨・図表・結論 → 全体像と主張をつかむ。", "2回目（1時間）：本文を通して読む（難解な数式は一旦飛ばして印をつける）。", "3回目（数時間〜）：本当に重要な論文だけ数式を追い、小さくコード再現してみる。"], "altExample": "第25章でRMSNorm・SwiGLU・RoPEを自分のMiniGPTに移植して動かした体験は、まさに論文の「3回目（コード再現）」そのものです！", "options": [{"id": "a", "text": "冒頭の1行目から一字一句飛ばさず、付録の数式証明まですべて暗記しながら10時間かけて最初から精読する", "wrongReason": "最初から完璧に読もうとすると途中で挫折しやすく、全体像がつかめません。細かい数式とコード再現は大事な論文だけに絞って3回目に行います。"}, {"id": "b", "text": "タイトル・要旨・図表・結論だけを読み、「何を主張していて詳しく読む価値があるか」の全体像をつかむ", "wrongReason": ""}, {"id": "c", "text": "本文や図表には一切目を通さず、末尾の参考文献リスト（References）だけを10分間かけてすべて暗唱する", "wrongReason": "参考文献は関連論文をたどるときに参照するものであり、1回目の全体把握ではタイトル・要旨・図表・結論を見ます。"}, {"id": "d", "text": "論文の中から数式だけをすべて切り出して一覧表にし、背景説明や実験条件の文章は一切読まずに記号だけを眺める", "wrongReason": "何を解決したい論文か分からないまま数式だけ見ても意味が頭に入りません。"}], "answer": "b"}], "num": 8}</script><noscript><div class="ex-noscript"><p><b>確認問題 8</b>：新しいAI論文のタイトルと要旨（Abstract）に「我々の手法は従来法を劇的に上回る画期的性能を達成した」と書いてありました。批判的に論文を読む研究者が、本文の実験セクションで真っ先に確かめるべき「証拠」のチェック項目として最も重要なのはどれですか？</p><p>自動採点・ヒント・解説の表示にはJavaScriptを有効にしてください。</p></div></noscript></section>
 <section class="exercise" id="ex-ch26-q09" data-exercise-id="ch26-q09" data-chapter="26-capstone" data-concept="critique-flawed-experiment-report" data-level="4" data-type="choice" data-course="all"><script type="application/json" class="ex-data">{"id": "ch26-q09", "chapter": "26-capstone", "section": "論文を読む", "sectionAnchor": "#s4", "concept": "critique-flawed-experiment-report", "conceptLabel": "【発展】欠陥だらけの実験レポートから複数の問題点をすべて見抜く", "level": 4, "type": "choice", "course": "all", "reviewOf": ["第20章：統計評価", "第25章：公平な比較"], "variants": [{"prompt": "あるブログ記事に次のような実験報告が載っていました：\n&gt; 「自作の新Attentionを入れたモデル（パラメータ数200万・学習率調整済み）を1回だけ学習したら、デフォルト設定のGPT-2型（パラメータ数100万）より検証損失が0.02下がった！成功した生成例を3つ載せます。したがって新AttentionはあらゆるLLMで有効です。」\n\nこの記事の科学的な問題点として<strong>すべて正しい指摘<\/strong>になっている選択肢はどれですか？", "hint": "引用されたブログ記事を「比較条件の公平さ」「乱数シードの回数」「例の選び方」「結論の射程」の4か所に分けて点検しましょう。", "hints": ["引用されたブログ記事を「比較条件の公平さ」「乱数シードの回数」「例の選び方」「結論の射程」の4か所に分けて点検しましょう。", "パラメータ数200万 vs 100万・1回だけ・成功例3つのみ・「あらゆるLLMで有効」という4つの赤信号をすべて指摘している選択肢を選びます。"], "reasoning": "SNSやブログの「すごい新手法！」投稿の多くは、この4点（不公平な条件・1シード・チェリーピッキング・過剰一般化）のどれかを含んでいます。これらを一瞬で見抜ける目こそ、この教科書で育てた研究者の眼です。", "steps": ["条件の不公平：パラメータ2倍（200万 vs 100万）＋片方だけチューニング。", "統計の不備：1シードのみでは 0.02 差がノイズか実力か分からない。", "報告の偏り：成功例3つだけで失敗例・限界が書かれていない。", "過剰一般化：小規模1設定の結果から「あらゆるLLMで有効」と言い過ぎている。"], "altExample": "逆に、自分の卒業制作でこれら4点をすべて回避して誠実に書けば、規模が小さくてもプロの研究者から高く評価される報告書になります。", "options": [{"id": "a", "text": "唯一の欠点は成功した生成例が3つではなく100個載っていないことだけで、比較実験の設計と結論の妥当性は科学的に完璧である", "wrongReason": "パラメータ数2倍・1シード・失敗例なし・過剰一般化という4つの重大な欠陥を見落としています。"}, {"id": "b", "text": "①パラメータ2倍・調整労力も不公平、②1シードでばらつき不明、③成功例のみで失敗例・限界なし、④小規模実験からの過剰一般化", "wrongReason": ""}, {"id": "c", "text": "ブログ記事の形式で公開していることが唯一の問題点なので、同じ実験結果のまま英語のPDF論文へ書き直せば科学的に正しくなる", "wrongReason": "公開媒体（ブログかPDFか）ではなく、実験の統制・統計検証・誠実な結論づけの中身が科学性を決めます。"}, {"id": "d", "text": "検証損失が <code>0.02<\/code> しか下がっていないのが問題であり、提案モデルのパラメータをさらに10倍へ増やして <code>0.50<\/code> 下げれば公平な証明になる", "wrongReason": "パラメータを10倍にすれば不公平さがさらに悪化するだけで、新Attention自体の効果の証明にはまったくなりません。"}], "answer": "b"}], "num": 9}</script><noscript><div class="ex-noscript"><p><b>確認問題 9</b>：あるブログ記事に次のような実験報告が載っていました：
 &gt; 「自作の新Attentionを入れたモデル（パラメータ数200万・学習率調整済み）を1回だけ学習したら、デフォルト設定のGPT-2型（パラメータ数100万）より検証損失が0.02下がった！成功した生成例を3つ載せます。したがって新AttentionはあらゆるLLMで有効です。」
@@ -344,38 +212,13 @@ record = {
 <p>あなたは2026年に入学して、2030年に卒業する予定です。この教科書を半年〜1年で終えたとすると、まだ3年以上あります。その時間を、どう使いましょう？ ひとつの例として、地図を描いてみます。</p>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>時期</th>
-<th>技術</th>
-<th>資格・実績</th>
-<th>発信</th>
-</tr>
+<tr><th>時期</th><th>技術</th><th>資格・実績</th><th>発信</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>2026年度（1年）</td>
-<td>この教科書を完走。Python・Linux・Gitに慣れる</td>
-<td>基本情報技術者</td>
-<td>GitHubに教科書のコードと公開ページを置く</td>
-</tr>
-<tr>
-<td>2027年度（2年）</td>
-<td>論文を月1本読み、1本を再現する。Kaggleのコンペに初参加</td>
-<td>応用情報技術者（AI関連の資格も興味があれば）</td>
-<td>学んだことを技術ブログに書く</td>
-</tr>
-<tr>
-<td>2028年度（3年）</td>
-<td>インターンで実務を経験。OSS（transformersなど）の小さな修正に挑戦</td>
-<td>Kaggleでメダルを目指す</td>
-<td>勉強会やLT（短い発表）で話す</td>
-</tr>
-<tr>
-<td>2029年度（4年）</td>
-<td>卒業研究。小さくても、自分の問いに自分の実験で答える</td>
-<td>—</td>
-<td>研究をまとめて公開（学会の学生向けの場や、論文として）</td>
-</tr>
+<tr><td>2026年度（1年）</td><td>この教科書を完走。Python・Linux・Gitに慣れる</td><td>基本情報技術者</td><td>GitHubに教科書のコードと公開ページを置く</td></tr>
+<tr><td>2027年度（2年）</td><td>論文を月1本読み、1本を再現する。Kaggleのコンペに初参加</td><td>応用情報技術者（AI関連の資格も興味があれば）</td><td>学んだことを技術ブログに書く</td></tr>
+<tr><td>2028年度（3年）</td><td>インターンで実務を経験。OSS（transformersなど）の小さな修正に挑戦</td><td>Kaggleでメダルを目指す</td><td>勉強会やLT（短い発表）で話す</td></tr>
+<tr><td>2029年度（4年）</td><td>卒業研究。小さくても、自分の問いに自分の実験で答える</td><td>—</td><td>研究をまとめて公開（学会の学生向けの場や、論文として）</td></tr>
 </tbody>
 </table></div>
 <div class="box box-tip" role="note" aria-label="コツ：地図はあくまで例"><p class="box-title">コツ：地図はあくまで例</p><p>この地図どおりに進む必要はまったくありません。寄り道や回り道が、一番の財産になることも多いのです。ただ、「いつか」ではなく「いつまでに」を決めておくと、人は意外と進めます。手帳かスマホのカレンダーに、最初の一歩（例：「来月、論文を1本読む」）だけでも書いておきましょう。</p>
@@ -437,9 +280,9 @@ record = {
 
 <div class="talk talk-sensei"><img class="avatar" src="img/bongo.svg" alt="" width="56" height="56"><div class="bubble"><p class="who">ボンゴ先生</p><p>卒業おめでとう！ 🥁ドコドコドコドコ、ドン！</p>
 <p>この教科書の最初に、私は「プールに飛び込もう」と言った。キミは飛び込んで、水を飲んで、息つぎを覚えて、今は自分の力で泳いでいる。ここから先の海は、どこまでも広い。でも、泳ぎ方はもう知っている。分からないことがあったら、小さく試して、確かめればいい。</p>
-<p>やってみればわかる。いつだって、それが答えだ。</p>
+<p>やってみればわかる。いつだって、それが答えだ。……と言いたいところだが、もう1つだけ仕上げの章を用意した。次の <strong>第27章</strong> で、本物の英語論文を丸ごと解剖する練習をしてから、荒波の arXiv へ船出ししよう！</p>
 </div></div>
 
-<section class="chapter-done"><button type="button" class="btn primary" data-done="26-capstone">この章の説明を読み終えた！</button><p>説明の読了チェックです（ブラウザ内にのみ保存）。「理解・定着」は途中の確認問題・自力実装・間隔復習の結果と合わせて記録されます。</p></section><nav class="pager" aria-label="前後の章"><a href="25-modern.html"><small>← 前の章</small>最新LLMの部品を移植する</a></nav></article>
+<section class="chapter-done"><button type="button" class="btn primary" data-done="26-capstone">この章の説明を読み終えた！</button><p>説明の読了チェックです（ブラウザ内にのみ保存）。「理解・定着」は途中の確認問題・自力実装・間隔復習の結果と合わせて記録されます。</p></section><nav class="pager" aria-label="前後の章"><a href="25-modern.html"><small>← 前の章</small>最新LLMの部品を移植する</a><a class="next" href="27-paper-reading.html"><small>次の章 →</small>実践：原論文を丸ごと解剖する</a></nav></article>
 <footer class="site-footer"><p><b>つくってわかるLLM</b> ── “What I cannot create, I do not understand.”（作れないものは、理解していない）── R. P. Feynman</p>
 <p>本文・コード・サイトは学習者のためにAI支援で作成・改修し、検証範囲を明示しています。<a href="about.html">この教室について</a> · <a href="review.html">学習状況・復習</a> · <a href="j-references.html">参考文献</a> · <a href="https://github.com/sakunokyumei/llm-research-textbook">GitHub</a></p></footer></main><aside class="toc" aria-label="このページの見出し"><p>このページ</p><a href="#s1">振り返り：あなたが作ったもの</a><a href="#s2">卒業制作のテーマを選ぶ</a><a href="#s3">研究の進め方</a><a href="#s4">論文を読む</a><a href="#s5">2030年への地図</a><a href="#s6">AIを作る人として</a><a class="toc-top" href="#main">↑ 先頭へ</a></aside></div></body></html>

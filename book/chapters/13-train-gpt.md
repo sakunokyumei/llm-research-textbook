@@ -191,7 +191,7 @@ def lr_at(step, max_lr, total, warmup=200):
     return max_lr * 0.5 * (1 + math.cos(math.pi * progress))
 ```
 
-`.to(device)` で、データをGPUのメモリに送っています。GPUで計算するには、**モデルとデータの両方**がGPUにいる必要があります。
+`.to(device)` で、データをGPUのメモリに送っています。GPUで計算するには、**モデルとデータの両方**がGPUにいる必要があります。また、`val_loss` の中で `total += loss.item() * len(xs[j:j + 64])` と掛けて最後に `len(xs)` で割っているのは、最後の塊（端数）だけ件数が少ないときでも、全サンプルを同じ重みで正確に平均する（**加重平均**）ためです。
 
 :::scaffold model.train() / model.eval() と torch.no_grad() の違い（なぜ両方必要？）
 `val_loss` 関数には **`@torch.no_grad()`**・**`model.eval()`**・**`model.train()`** の3つが登場します。初学者が最も混同しやすい2つのスイッチを整理しておきましょう。
@@ -279,6 +279,17 @@ torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)   # ② 元の大きさ�
 - $\|\boldsymbol{g}\|_2 \le 1.0$ なら何もしません。
 
 なお、`scaler.scale(loss).backward()` の直後は勾配が数千倍に拡大されたままなので、**必ず先に `scaler.unscale_(opt)` で元の大きさに戻してから** `clip_grad_norm_` を呼ぶのが鉄則です。
+
+| AMP の6行 | 何をしているか |
+|---|---|
+| `scaler = torch.amp.GradScaler(...)` | 勾配の拡大倍率を自動管理する係を用意 |
+| `with torch.autocast(..., dtype=torch.float16):` | 行列積など重い計算だけ自動で `fp16` 化 |
+| `scaler.scale(loss).backward()` | `loss` を数千倍に拡大してから逆伝播（アンダーフロー防止） |
+| `scaler.unscale_(opt)` | 拡大されていた全勾配を元の倍率に戻す |
+| `scaler.step(opt)` | `inf`/`nan` がないか検査し、正常なときだけ重みを更新 |
+| `scaler.update()` | `inf` が出たら倍率を半分にし、安定していれば徐々に上げる |
+
+※ **`bfloat16` では `GradScaler` が不要**：指数部が `fp32` と同じ8ビット（最大約 $3.4 \times 10^{38}$）でアンダーフローしにくいため、近年のA100/H100などでは `dtype=torch.bfloat16` を使い `GradScaler` を省くコードが論文・公式実装の標準です。なお、この章の記録にある `log(3665) ≈ 8.21` は語彙3,665文字の初期損失、`e^2.635 ≈ 14` はパープレキシティ（約14択）の検算です。
 :::
 
 :::exercise ch13-q06 ch13-q07 ch13-q08 ch13-q09 ch13-q10
@@ -579,6 +590,16 @@ model_big = train_big(all_train, max_iters=5000)
 ```
 
 パラメータは約1300万個。T4で20〜30分ほどかかります（`nvidia-smi` で、GPUが働いている様子も見てみましょう）。検証損失は、さらに下がるでしょうか？ それとも、データに対してモデルが大きすぎて、過学習するでしょうか？ 予想してから試してみてください。結果は、あなただけの研究データです。
+:::
+
+:::paper 事前学習論文の必須指標（tokens/step・1エポック・最小LR）
+LLMの事前学習論文を読むときは、実験設定（Training Setup）で次の3つを真っ先に確認します。
+
+- **1ステップあたりのトークン数（tokens/step）**：`batch_size × block_size`（勾配累積や並列GPUがあればさらに掛け算）。この章は $32 \times 128 = 4{,}096$ トークン/step、GPT-3 論文では約 320 万トークン/step です。
+- **1エポック原則（single-epoch pretraining）**：『こころ』のような小データでは何十周もしますが、巨大コーパスを使う本番の事前学習では過学習を避けるため **各データを基本1回しか見ない（1エポック）** のが定石です。
+- **コサイン減衰の下限 `0.1 × max_lr`**：この章の `lr_at` は最後に `0` まで落としますが、多くの事前学習論文（Chinchilla / Llama 等）では `min_lr = 0.1 * max_lr`（ピークの10%）で下げ止めます。
+
+※ 上の可視化コードの `.float().cpu()` は、混合精度で `float16`・GPU上のテンソルになっている `wei` を、`matplotlib` が扱える「32ビット小数・CPU上」へ戻してから描画するための定型句です。
 :::
 
 :::warn よくあるつまずき

@@ -12,7 +12,7 @@
 <button id="theme" class="icon-btn" type="button" aria-label="明るさを切り替える" title="明るさを切り替える"><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></button><div class="read-progress" aria-hidden="true"></div></header>
 <div class="layout"><aside id="sidebar" class="sidebar" aria-label="目次"><div class="search"><label for="search">教科書の中を探す</label><div class="search-field"><svg class="search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="例：softmax、LoRA、GPU" autocomplete="off"></div><div id="results" aria-live="polite"></div></div>
 <div class="course-switch" role="group" aria-label="学習コースの切り替え"><span class="cs-label">学習コース</span><div class="cs-btns"><button type="button" data-set-course="thorough" aria-pressed="true">じっくり理解</button><button type="button" data-set-course="standard" aria-pressed="false">標準</button></div><a class="sidebar-review-link" href="review.html"><span class="srl-label"><svg class="nav-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4m5 4V8m5 8v-6"/></svg>学習状況・今日の復習</span><span class="due-badge" data-due-badge hidden>0</span></a></div>
-<div class="progress-box" data-progress hidden><span class="bar"><span></span></span><small></small></div><nav class="chapters" aria-label="全章の目次"><details class="nav-part" ><summary>ようこそ</summary><ol><li><a href="00-welcome.html" data-slug="00-welcome"><span class="num">0</span>この教室の歩き方</a></li></ol></details><details class="nav-part" ><summary>第1部 まず動かす</summary><ol><li><a href="01-first-llm.html" data-slug="01-first-llm"><span class="num">1</span>5分でLLMと話す</a></li><li><a href="02-tokens.html" data-slug="02-tokens"><span class="num">2</span>トークン</a></li><li><a href="03-next-token.html" data-slug="03-next-token"><span class="num">3</span>確率と温度</a></li></ol></details><details class="nav-part" ><summary>第2部 ゼロから作る</summary><ol><li><a href="04-bigram.html" data-slug="04-bigram"><span class="num">4</span>bigramモデル</a></li><li><a href="05-loss.html" data-slug="05-loss"><span class="num">5</span>損失とパープレキシティ</a></li><li><a href="06-tensors.html" data-slug="06-tensors"><span class="num">6</span>テンソル</a></li><li><a href="07-gradient.html" data-slug="07-gradient"><span class="num">7</span>微分と勾配降下法</a></li><li><a href="08-neural-bigram.html" data-slug="08-neural-bigram"><span class="num">8</span>ニューラルbigram</a></li><li><a href="09-mlp.html" data-slug="09-mlp"><span class="num">9</span>埋め込みとMLP</a></li><li><a href="10-training-tips.html" data-slug="10-training-tips"><span class="num">10</span>学習のお医者さん</a></li></ol></details><details class="nav-part" ><summary>第3部 Transformerを組み立てる</summary><ol><li><a href="11-attention.html" data-slug="11-attention"><span class="num">11</span>Self-Attention</a></li><li><a href="12-transformer.html" data-slug="12-transformer"><span class="num">12</span>Transformer</a></li><li><a href="13-train-gpt.html" data-slug="13-train-gpt"><span class="num">13</span>ミニGPTを鍛える</a></li></ol></details><details class="nav-part" ><summary>第4部 本物に近づける</summary><ol><li><a href="14-bpe.html" data-slug="14-bpe"><span class="num">14</span>BPE</a></li><li><a href="15-gpt2.html" data-slug="15-gpt2"><span class="num">15</span>本物のGPT-2を入れる</a></li><li><a href="16-scale.html" data-slug="16-scale"><span class="num">16</span>推論と学習の工学</a></li></ol></details><details class="nav-part" ><summary>第5部 既製モデルを鍛える</summary><ol><li><a href="17-hf-models.html" data-slug="17-hf-models"><span class="num">17</span>事前学習済みモデル</a></li><li><a href="18-sft.html" data-slug="18-sft"><span class="num">18</span>SFT</a></li><li><a href="19-lora.html" data-slug="19-lora"><span class="num">19</span>LoRAと量子化</a></li><li><a href="20-evaluation.html" data-slug="20-evaluation"><span class="num">20</span>評価と統計</a></li></ol></details><details class="nav-part" open><summary>第6部 LLMをシステムにする</summary><ol><li><a href="21-rag.html" data-slug="21-rag"><span class="num">21</span>RAG</a></li><li><a href="22-alignment.html" data-slug="22-alignment"><span class="num">22</span>RLHFとDPO</a></li><li><a href="23-agents.html" data-slug="23-agents"><span class="num">23</span>エージェント</a></li><li><a href="24-deploy.html" aria-current="page" data-slug="24-deploy"><span class="num">24</span>世界に公開する</a></li></ol></details><details class="nav-part" ><summary>第7部 研究の入口へ</summary><ol><li><a href="25-modern.html" data-slug="25-modern"><span class="num">25</span>最新の部品を移植</a></li><li><a href="26-capstone.html" data-slug="26-capstone"><span class="num">26</span>卒業制作と2030年への地図</a></li></ol></details><details class="nav-part" open><summary>付録</summary><ol><li><a href="a-setup.html"><span class="num">A</span>環境構築大全</a></li><li><a href="b-python.html"><span class="num">B</span>Python最短ルート</a></li><li><a href="c-terminal.html"><span class="num">C</span>ターミナル・Linux・Git</a></li><li><a href="d-math.html"><span class="num">D</span>数学の地図</a></li><li><a href="e-errors.html"><span class="num">E</span>エラー辞典</a></li><li><a href="f-glossary.html"><span class="num">F</span>用語集</a></li><li><a href="g-coverage.html"><span class="num">G</span>カバレッジ表</a></li><li><a href="h-plan.html"><span class="num">H</span>挫折しない作戦帳</a></li><li><a href="i-simulation.html"><span class="num">I</span>シミュレーション報告</a></li><li><a href="j-references.html"><span class="num">J</span>参考文献</a></li></ol></details></nav></aside>
+<div class="progress-box" data-progress hidden><span class="bar"><span></span></span><small></small></div><nav class="chapters" aria-label="全章の目次"><details class="nav-part" ><summary>ようこそ</summary><ol><li><a href="00-welcome.html" data-slug="00-welcome"><span class="num">0</span>この教室の歩き方</a></li></ol></details><details class="nav-part" ><summary>第1部 まず動かす</summary><ol><li><a href="01-first-llm.html" data-slug="01-first-llm"><span class="num">1</span>5分でLLMと話す</a></li><li><a href="02-tokens.html" data-slug="02-tokens"><span class="num">2</span>トークン</a></li><li><a href="03-next-token.html" data-slug="03-next-token"><span class="num">3</span>確率と温度</a></li></ol></details><details class="nav-part" ><summary>第2部 ゼロから作る</summary><ol><li><a href="04-bigram.html" data-slug="04-bigram"><span class="num">4</span>bigramモデル</a></li><li><a href="05-loss.html" data-slug="05-loss"><span class="num">5</span>損失とパープレキシティ</a></li><li><a href="06-tensors.html" data-slug="06-tensors"><span class="num">6</span>テンソル</a></li><li><a href="07-gradient.html" data-slug="07-gradient"><span class="num">7</span>微分と勾配降下法</a></li><li><a href="08-neural-bigram.html" data-slug="08-neural-bigram"><span class="num">8</span>ニューラルbigram</a></li><li><a href="09-mlp.html" data-slug="09-mlp"><span class="num">9</span>埋め込みとMLP</a></li><li><a href="10-training-tips.html" data-slug="10-training-tips"><span class="num">10</span>学習のお医者さん</a></li></ol></details><details class="nav-part" ><summary>第3部 Transformerを組み立てる</summary><ol><li><a href="11-attention.html" data-slug="11-attention"><span class="num">11</span>Self-Attention</a></li><li><a href="12-transformer.html" data-slug="12-transformer"><span class="num">12</span>Transformer</a></li><li><a href="13-train-gpt.html" data-slug="13-train-gpt"><span class="num">13</span>ミニGPTを鍛える</a></li></ol></details><details class="nav-part" ><summary>第4部 本物に近づける</summary><ol><li><a href="14-bpe.html" data-slug="14-bpe"><span class="num">14</span>BPE</a></li><li><a href="15-gpt2.html" data-slug="15-gpt2"><span class="num">15</span>本物のGPT-2を入れる</a></li><li><a href="16-scale.html" data-slug="16-scale"><span class="num">16</span>推論と学習の工学</a></li></ol></details><details class="nav-part" ><summary>第5部 既製モデルを鍛える</summary><ol><li><a href="17-hf-models.html" data-slug="17-hf-models"><span class="num">17</span>事前学習済みモデル</a></li><li><a href="18-sft.html" data-slug="18-sft"><span class="num">18</span>SFT</a></li><li><a href="19-lora.html" data-slug="19-lora"><span class="num">19</span>LoRAと量子化</a></li><li><a href="20-evaluation.html" data-slug="20-evaluation"><span class="num">20</span>評価と統計</a></li></ol></details><details class="nav-part" open><summary>第6部 LLMをシステムにする</summary><ol><li><a href="21-rag.html" data-slug="21-rag"><span class="num">21</span>RAG</a></li><li><a href="22-alignment.html" data-slug="22-alignment"><span class="num">22</span>RLHFとDPO</a></li><li><a href="23-agents.html" data-slug="23-agents"><span class="num">23</span>エージェント</a></li><li><a href="24-deploy.html" aria-current="page" data-slug="24-deploy"><span class="num">24</span>世界に公開する</a></li></ol></details><details class="nav-part" ><summary>第7部 研究の入口へ</summary><ol><li><a href="25-modern.html" data-slug="25-modern"><span class="num">25</span>最新の部品を移植</a></li><li><a href="26-capstone.html" data-slug="26-capstone"><span class="num">26</span>卒業制作と2030年への地図</a></li></ol></details><details class="nav-part" ><summary>第8部 原論文を自力で読む</summary><ol><li><a href="27-paper-reading.html" data-slug="27-paper-reading"><span class="num">27</span>原論文を丸ごと解剖する</a></li></ol></details><details class="nav-part" open><summary>付録</summary><ol><li><a href="a-setup.html"><span class="num">A</span>環境構築大全</a></li><li><a href="b-python.html"><span class="num">B</span>Python最短ルート</a></li><li><a href="c-terminal.html"><span class="num">C</span>ターミナル・Linux・Git</a></li><li><a href="d-math.html"><span class="num">D</span>数学の地図</a></li><li><a href="e-errors.html"><span class="num">E</span>エラー辞典</a></li><li><a href="f-glossary.html"><span class="num">F</span>用語集</a></li><li><a href="g-coverage.html"><span class="num">G</span>カバレッジ表</a></li><li><a href="h-plan.html"><span class="num">H</span>挫折しない作戦帳</a></li><li><a href="i-simulation.html"><span class="num">I</span>シミュレーション報告</a></li><li><a href="j-references.html"><span class="num">J</span>参考文献</a></li><li><a href="k-paper-guide.html"><span class="num">K</span>論文読解ハンドブック</a></li></ol></details></nav></aside>
 <main id="main" tabindex="-1"><article class="chapter"><header class="chapter-hero"><p class="kicker">第6部 LLMをシステムにする · 第24章</p><h1>世界に公開する：ブラウザで動くあなたのLLM</h1><p class="sub">HTMLとCSSとJavaScriptで、漱石GPTを誰でも使えるWebページにする</p><dl class="meta"><div><dt>目安</dt><dd>2〜3時間</dd></div><div><dt>環境</dt><dd>Google Colab（CPUでOK）</dd></div><div><dt>難しさ</dt><dd aria-label="5段階中3">★★★☆☆</dd></div><div><dt>確認問題</dt><dd>12問</dd></div></dl><div class="chapter-actions"><a class="btn primary" href="https://colab.research.google.com/github/sakunokyumei/llm-research-textbook/blob/main/notebooks/24-deploy.ipynb" target="_blank" rel="noopener">Colabで開く（完成ノート）</a><a class="btn" href="notebooks/24-deploy.ipynb" download>ノートブックをダウンロード</a></div><p class="hint">おすすめは「ページを読みながら、コードを自分のノートブックに1セルずつ貼って実行」。完成ノートは困ったときの答え合わせ用です。</p></header><section class="learn-grid" aria-label="この章の目標"><div><h2 class="learn-head">つくるもの</h2><p>第13章の漱石GPTを8ビットに量子化してJSONに書き出し、JavaScriptで推論するWebページを作って、GitHub Pagesで世界に公開する（このサイトのトップページと同じもの）</p></div><div><h2 class="learn-head">身につく数学・理論</h2><ul><li>推論だけなら、どこでも同じ計算ができる（言語を変えても同じ数式）</li><li>量子化した重みの書き出し（第19章の実践）</li><li>ブラウザの中で動かす利点（サーバー代0円・入力が外に出ない）</li><li>公開のいろいろな方法：GitHub Pages・Gradio・Ollama・Hugging Face</li><li>GGUFと量子化の名前の読み方</li><li>公開前のチェックリスト（ライセンス・安全・プライバシー）</li></ul></div><div><h2 class="learn-head">新しく使うPython・PyTorch</h2><ul><li><code>files.download</code> でColabからファイルを取り出す</li><li>JavaScriptの読み方（Pythonとの対応表）</li><li><code>python -m http.server</code> でローカル確認</li></ul></div></section><section class="mastery-strip" data-mastery-chapter="24-deploy" data-exercise-count="12" aria-label="この章の学習状況"><div class="ms-row"><span class="ms-stage" data-ms-stage>未学習</span><span class="ms-detail" data-ms-detail>演習 12 問 · 途中の確認問題と復習で定着を確かめられます</span><a class="ms-link" href="review.html">学習状況・復習へ →</a></div></section><div class="box box-goal" role="note" aria-label="この章でつくるもの"><p class="box-title">この章でつくるもの</p><p>ついに、あなたの<a class="term" href="f-glossary.html#t-370515d5" data-tip="大規模言語モデル。大量の文章で「次のトークン」を予測する練習をした、パラメータの多いモデル。">LLM</a>を<strong>世界に公開</strong>します。第13章で育てた漱石GPTを、あなたが専門学校で学んだ <strong>HTMLとCSS</strong> と、少しの <strong>JavaScript</strong> でWebページにして、<strong>GitHub Pages</strong>（無料）で公開します。完成すると、スマートフォンからでも、友だちのパソコンからでも、URLを開くだけであなたのGPTが動きます。このサイトのトップページで動いている漱石GPTは、まさにこの章の方法で作ったものです。</p>
 </div>
 
@@ -79,38 +79,13 @@ weights = {name: quantize_rows(t) <span class="kw">for</span> name, t <span clas
 <details class="scaffold" open><summary><span class="sc-badge">基礎の補足</span>重みの書き出しとサイズ圧縮のしくみ（PyTorchテンソル → 軽量JSON）</summary><div class="scaffold-body"><p>なぜそのままJSONに書かず、<code>quantize_rows</code> でひと工夫しているのでしょうか？ 約175万パラメータのサイズを比べると一目瞭然です。</p>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>書き出し方法</th>
-<th>1パラメータあたり</th>
-<th>175万個の目安サイズ</th>
-<th>特徴</th>
-</tr>
+<tr><th>書き出し方法</th><th>1パラメータあたり</th><th>175万個の目安サイズ</th><th>特徴</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>素の小数<a class="term" href="f-glossary.html#t-b096d140" data-tip="ものを順番に並べた入れ物。[1, 2, 3]。">リスト</a>（<code>float</code> そのままJSON）</td>
-<td>約18文字（18 B）</td>
-<td><strong>約 31 MB</strong></td>
-<td>桁数が長すぎてWeb配信には重すぎる</td>
-</tr>
-<tr>
-<td>小数3桁丸め（<code>round(x, 3)</code> のJSON）</td>
-<td>約6〜7文字（6.5 B）</td>
-<td><strong>約 11 MB</strong></td>
-<td>実装は超簡単だが、まだやや大きい</td>
-</tr>
-<tr>
-<td>生の <code>float32</code> バイナリ（<code>.pt</code> 相当）</td>
-<td>4 B</td>
-<td><strong>約 7.0 MB</strong></td>
-<td>JSONに直接入れられない（base64化で約9.3 MB）</td>
-</tr>
-<tr>
-<td><strong>行ごと <code>int8</code> 量子化 ＋ base64</strong></td>
-<td>1 B × 1.33</td>
-<td><strong>約 2.5 MB</strong></td>
-<td>精度を保ちつつ最小！スマホでも1秒未満で読める</td>
-</tr>
+<tr><td>素の小数<a class="term" href="f-glossary.html#t-b096d140" data-tip="ものを順番に並べた入れ物。[1, 2, 3]。">リスト</a>（<code>float</code> そのままJSON）</td><td>約18文字（18 B）</td><td><strong>約 31 MB</strong></td><td>桁数が長すぎてWeb配信には重すぎる</td></tr>
+<tr><td>小数3桁丸め（<code>round(x, 3)</code> のJSON）</td><td>約6〜7文字（6.5 B）</td><td><strong>約 11 MB</strong></td><td>実装は超簡単だが、まだやや大きい</td></tr>
+<tr><td>生の <code>float32</code> バイナリ（<code>.pt</code> 相当）</td><td>4 B</td><td><strong>約 7.0 MB</strong></td><td>JSONに直接入れられない（base64化で約9.3 MB）</td></tr>
+<tr><td><strong>行ごと <code>int8</code> 量子化 ＋ base64</strong></td><td>1 B × 1.33</td><td><strong>約 2.5 MB</strong></td><td>精度を保ちつつ最小！スマホでも1秒未満で読める</td></tr>
 </tbody>
 </table></div>
 <p>また、<strong>1次元テンソル（バイアスや<a class="term" href="f-glossary.html#t-3e7347f2" data-tip="各データの数を平均0・標準偏差1にそろえる部品。">LayerNorm</a>）は要素数がごく少なく精度に敏感なので <code>float32</code> のまま残し</strong>、<a class="term" href="f-glossary.html#t-4c56d7d1" data-tip="未来の位置を見ないように、点数を −∞ にする目隠し。">因果マスク</a>の <strong><code>tril</code> は固定の下三角表で推論時に再現できるため除外</strong> しています。</p>
@@ -186,67 +161,31 @@ files.download(<span class="st">&quot;soseki-gpt.json&quot;</span>)</code></pre>
 &lt;/html&gt;</code></pre></div>
 <p>HTMLとCSSは見慣れた姿だと思います。新しいのは最後の <code>&lt;script type=&quot;module&quot;&gt;</code> の部分だけです。<code>try { … } catch (e) { … }</code> は、Pythonの <code>try</code> / <code>except</code>（第23章）と同じで、読み込みに失敗したら、画面に理由を表示します。</p>
 <h3 id="s3-2">minigpt.js の中身を読む</h3>
-<p><code>minigpt.js</code> は約150行です。中で何をしているか、Pythonの対応する部分と比べてみましょう。第12章のコードと、ほぼ1対1で対応しています。</p>
+<p><code>minigpt.js</code> は約300行です（2026年時点の教材版は296行）。中で何をしているか、Pythonの対応する部分と比べてみましょう。第12章のコードと、ほぼ1対1で対応しています。</p>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>JavaScript（minigpt.js）</th>
-<th>Python（minigpt.py・第12章）</th>
-<th>やっていること</th>
-</tr>
+<tr><th>JavaScript（minigpt.js）</th><th>Python（minigpt.py・第12章）</th><th>やっていること</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><code>dequantize(w)</code></td>
-<td>—</td>
-<td>8ビットの整数 × 縮尺で、重みを小数に戻す（第19章）</td>
-</tr>
-<tr>
-<td><code>linear(W, b, x)</code></td>
-<td><code>nn.Linear</code></td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>W</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y = Wx + b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>。二重のforループで掛けて足す</td>
-</tr>
-<tr>
-<td><code>layerNorm(x, w, b)</code></td>
-<td><code>nn.LayerNorm</code></td>
-<td>平均を引いて標準偏差で割る（第10章）</td>
-</tr>
-<tr>
-<td><code>gelu(x)</code></td>
-<td><code>nn.GELU</code></td>
-<td>活性化関数（第9章）</td>
-</tr>
-<tr>
-<td><code>step(id, pos, cache)</code> の中のheadのループ</td>
-<td><code>Head.forward</code></td>
-<td>Q・K・V、内積、softmax、重みつき平均（第11章）</td>
-</tr>
-<tr>
-<td><code>cache[l][j].k.push(k)</code></td>
-<td>—</td>
-<td>過去のKeyとValueを取っておく <strong>KVキャッシュ</strong>（第16章）</td>
-</tr>
-<tr>
-<td><code>x[i] += a[i]</code></td>
-<td><code>x = x + self.attn(...)</code></td>
-<td>残差接続（第12章）</td>
-</tr>
-<tr>
-<td><code>sample(logits, temperature)</code></td>
-<td><code>torch.multinomial</code></td>
-<td>温度つきのサイコロ（第3章）</td>
-</tr>
+<tr><td><code>dequantize(w)</code></td><td>—</td><td>8ビットの整数 × 縮尺で、重みを小数に戻す（第19章）</td></tr>
+<tr><td><code>linear(W, b, x)</code></td><td><code>nn.Linear</code></td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>W</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y = Wx + b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>。二重のforループで掛けて足す</td></tr>
+<tr><td><code>layerNorm(x, w, b)</code></td><td><code>nn.LayerNorm</code></td><td>平均を引いて標準偏差で割る（第10章）</td></tr>
+<tr><td><code>gelu(x)</code></td><td><code>nn.GELU</code></td><td>活性化関数（第9章）</td></tr>
+<tr><td><code>step(id, pos, cache)</code> の中のheadのループ</td><td><code>Head.forward</code></td><td>Q・K・V、内積、softmax、重みつき平均（第11章）</td></tr>
+<tr><td><code>cache[l][j].k.push(k)</code></td><td>—</td><td>過去のKeyとValueを取っておく <strong>KVキャッシュ</strong>（第16章）</td></tr>
+<tr><td><code>x[i] += a[i]</code></td><td><code>x = x + self.attn(...)</code></td><td>残差接続（第12章）</td></tr>
+<tr><td><code>sample(logits, temperature)</code></td><td><code>torch.multinomial</code></td><td>温度つきのサイコロ（第3章）</td></tr>
 </tbody>
 </table></div>
-<div class="box box-pybox" role="note" aria-label="Pythonの道具箱：JavaScriptをPythonの目で読む"><p class="box-title">Pythonの道具箱：JavaScriptをPythonの目で読む</p><ul>
+<div class="box box-pybox" role="note" aria-label="Pythonの道具箱：JavaScriptをPythonの目で読む（＋手順1の [:, None] / .tobytes()）"><p class="box-title">Pythonの道具箱：JavaScriptをPythonの目で読む（＋手順1の <code>[:, None]</code> / <code>.tobytes()</code>）</p><ul>
 <li><code>const</code> / <code>let</code>：変数を作る（<code>const</code> は後で入れ替えない変数）</li>
-<li><code>function f(x) { … return y; }</code>：<code>def f(x): … return y</code></li>
+<li><code>const { load } = await import(&quot;./minigpt.js&quot;)</code>：Pythonの <code>from minigpt import load</code>（読み込み完了を待つ版）</li>
+<li><code>function f(x) { … return y; }</code> / <code>(v) =&gt; v * 2</code>：<code>def f(x):</code> / <code>lambda v: v * 2</code>（アロー関数）</li>
 <li><code>for (let i = 0; i &lt; n; i++) { … }</code>：<code>for i in range(n):</code></li>
-<li><code>arr.map((v) =&gt; v * 2)</code>：<code>[v * 2 for v in arr]</code></li>
-<li><code>Float32Array</code>：float32の数だけが並んだ配列（PyTorchのテンソルの、とても素朴な版）</li>
-<li><code>async</code> / <code>await</code>：「時間のかかる処理（ファイルの読み込みなど）を待つ」書き方</li>
+<li><code>try { ... } catch (e) { ... } finally { ... }</code>：Pythonの <code>try / except / finally</code>（成功・失敗どちらでも最後に実行）</li>
+<li><code>Float32Array</code>：float32の数だけが並んだ配列（PyTorchのテンソルの素朴な版）</li>
+<li>手順1の <code>scale[:, None]</code>：形 <code>[out]</code> の各行スケールを <code>[out, 1]</code> の縦列に直してブロードキャスト割り算する書き方。<code>.tobytes()</code> はテンソルの数値を生のバイト列に変換し、<code>base64</code> に渡すためのメソッドです。</li>
 </ul>
-<p>インデント（字下げ）の代わりに <code>{ }</code> で範囲を表す、行の最後に <code>;</code> を付ける、くらいの違いで、考え方はPythonと同じです。</p>
 </div>
 
 <div class="box box-theory" role="note" aria-label="理論の小部屋：推論だけなら、どこでも動く（オンデバイス推論の魅力）"><p class="box-title">理論の小部屋：推論だけなら、どこでも動く（オンデバイス推論の魅力）</p><p>学習には、自動微分（第7章）やAdam（第10章）、強力なGPUが必要でした。でも、<strong>学習済みの重みで推論するだけ</strong>なら、必要なのは掛け算と足し算と、exp・平方根などの簡単な関数だけです。だから、JavaScriptでも、スマートフォンでも、マイコンでも、原理的にはどこでも動かせます。</p>
@@ -262,38 +201,13 @@ files.download(<span class="st">&quot;soseki-gpt.json&quot;</span>)</code></pre>
 
 <details class="scaffold" open><summary><span class="sc-badge">基礎の補足</span>モデルサイズ vs ブラウザ初回ダウンロード待ち時間のトレードオフ</summary><div class="scaffold-body"><div class="table-wrap"><table>
 <thead>
-<tr>
-<th>モデル規模</th>
-<th>量子化後ファイル目安</th>
-<th>5 MB/秒の回線での待ち時間</th>
-<th>ブラウザ静的公開の適性</th>
-</tr>
+<tr><th>モデル規模</th><th>量子化後ファイル目安</th><th>5 MB/秒の回線での待ち時間</th><th>ブラウザ静的公開の適性</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>漱石GPT（175万）</strong></td>
-<td><strong>約 2.5 MB</strong>（int8＋base64）</td>
-<td><strong>約 0.5 秒</strong></td>
-<td>◎ 最適！スマホでも即起動・サーバー代0円・完全プライバシー</td>
-</tr>
-<tr>
-<td>小型モデル（5,000万）</td>
-<td>約 50 MB</td>
-<td>約 10 秒</td>
-<td>△ 実用ギリギリ（初回読み込みがやや長い）</td>
-</tr>
-<tr>
-<td>Qwen2.5-0.5B（5億）</td>
-<td>約 500 MB（int8）</td>
-<td>約 100 秒</td>
-<td>× GitHub Pagesの100MB上限超え＆ブラウザ負担大 → GradioやOllamaへ</td>
-</tr>
-<tr>
-<td>Qwen2.5-7B（70億）</td>
-<td>約 4.5 GB（Q4_K_M）</td>
-<td>約 15 分</td>
-<td>× ブラウザ不可 → ローカルの <strong>Ollama</strong> が最適</td>
-</tr>
+<tr><td><strong>漱石GPT（175万）</strong></td><td><strong>約 2.5 MB</strong>（int8＋base64）</td><td><strong>約 0.5 秒</strong></td><td>◎ 最適！スマホでも即起動・サーバー代0円・完全プライバシー</td></tr>
+<tr><td>小型モデル（5,000万）</td><td>約 50 MB</td><td>約 10 秒</td><td>△ 実用ギリギリ（初回読み込みがやや長い）</td></tr>
+<tr><td>Qwen2.5-0.5B（5億）</td><td>約 500 MB（int8）</td><td>約 100 秒</td><td>× GitHub Pagesの100MB上限超え＆ブラウザ負担大 → GradioやOllamaへ</td></tr>
+<tr><td>Qwen2.5-7B（70億）</td><td>約 4.5 GB（Q4_K_M）</td><td>約 15 分</td><td>× ブラウザ不可 → ローカルの <strong>Ollama</strong> が最適</td></tr>
 </tbody>
 </table></div>
 </div></details>
@@ -388,6 +302,14 @@ demo = gr.ChatInterface(reply, title=<span class="st">&quot;ボンゴ先生に�
 <p>インターネットにつながっていなくても動き、入力した内容が外に送られることもありません。少し性能の良いパソコンなら、<code>qwen2.5:7b</code> なども動きます。</p>
 <div class="box box-theory" role="note" aria-label="理論の小部屋：GGUFと、量子化の名前"><p class="box-title">理論の小部屋：GGUFと、量子化の名前</p><p>OllamaやLM Studioなどのアプリは、<strong>GGUF</strong> という形式のモデルファイルを使います。llama.cpp というC++で書かれた高速な推論プログラムのための形式で、量子化した重みをまとめて1つのファイルにしたものです。</p>
 <p>ファイル名についている <code>Q4_K_M</code> や <code>Q8_0</code> は、量子化の方法の名前です。<code>Q4</code> は約4ビット、<code>Q8</code> は約8ビット。数字が小さいほどファイルは小さく、性能は少し下がります。迷ったら <code>Q4_K_M</code> がよく使われる、バランスの良い選択です。第19章で手計算した量子化が、ここで使われているわけです。</p>
+</div>
+
+<div class="box box-paper" role="note" aria-label="論文ではこう書く：推論高速化・配信の頻出論文（PagedAttention / vLLM・投機的デコーディング）"><p class="box-title">論文ではこう書く：推論高速化・配信の頻出論文（PagedAttention / vLLM・投機的デコーディング）</p><p>サーバー側の推論システムや量子化の論文で必ず見かける3つの技術を押さえておきましょう。</p>
+<ul>
+<li><strong>GGUF の <code>Q4_K_M</code> の意味</strong>：<code>Q4</code> は重みを平均約4ビットに圧縮、<code>K</code> はブロックごとに異なるスケールを持たせる k-quant 方式、<code>M</code>（Medium）は重要度の高い層に少し多めのビット（6ビット等）を割り振るバランス設定です。</li>
+<li><strong>PagedAttention / vLLM（Kwon et al., 2023）</strong>：従来のサーバーはユーザーごとに最大の長さぶんの KV キャッシュを連続確保して VRAM を無駄遣いしていました。OS の仮想メモリのように KV キャッシュを小さな固定ブロック（ページ）に分けて管理することで、同時処理できるユーザー数を数倍に伸ばした技術です。</li>
+<li><strong>Speculative Decoding（投機的デコーディング）</strong>：小さな高速モデル（draft）が先に 4〜5 トークンをまとめて予測し、大きな本命モデル（target）が<strong>1回の並列計算で全部まとめて検証</strong>します。出力の確率分布は本命モデル単体と数学的に完全一致しつつ、生成を約2〜3倍速くできます。</li>
+</ul>
 </div>
 
 <h3 id="s6-3">Hugging Faceで共有する</h3>

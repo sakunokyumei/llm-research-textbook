@@ -11,8 +11,9 @@
     {"id": "p4", "title": "第4部 本物に近づける", "lead": "トークナイザー・GPT-2・大規模化の工学", "chapters": ["14-bpe", "15-gpt2", "16-scale"]},
     {"id": "p5", "title": "第5部 既製モデルを鍛える", "lead": "公開モデルを自分の目的に合わせる", "chapters": ["17-hf-models", "18-sft", "19-lora", "20-evaluation"]},
     {"id": "p6", "title": "第6部 LLMをシステムにする", "lead": "検索・好み・道具・公開", "chapters": ["21-rag", "22-alignment", "23-agents", "24-deploy"]},
-    {"id": "p7", "title": "第7部 研究の入口へ", "lead": "最新の部品と、自分の研究テーマ", "chapters": ["25-modern", "26-capstone"]}
+    {"id": "p7", "title": "第7部 研究の入口へ", "lead": "最新の部品と、自分の研究テーマ", "chapters": ["25-modern", "26-capstone"]},
+    {"id": "p8", "title": "第8部 原論文を自力で読む", "lead": "数式・図表・アルゴリズム・公式コードまで、arXiv論文を丸ごと解剖する", "chapters": ["27-paper-reading"]}
   ],
-  "appendix": ["a-setup", "b-python", "c-terminal", "d-math", "e-errors", "f-glossary", "g-coverage", "h-plan", "i-simulation", "j-references"],
+  "appendix": ["a-setup", "b-python", "c-terminal", "d-math", "e-errors", "f-glossary", "g-coverage", "h-plan", "i-simulation", "j-references", "k-paper-guide"],
   "extra": ["about"]
 }

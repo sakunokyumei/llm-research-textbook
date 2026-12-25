@@ -1,0 +1,994 @@
+{
+  "chapter": "27-paper-reading",
+  "exercises": [
+    {
+      "id": "ch27-q01",
+      "chapter": "27-paper-reading",
+      "section": "論文の構造（IMRaD）と英語の定型表現",
+      "sectionAnchor": "#s1",
+      "concept": "imrad-claim-vs-evidence",
+      "conceptLabel": "Abstractの主張（Claim）とExperimentsの証拠（Evidence）の切り分け",
+      "level": 2,
+      "type": "choice",
+      "course": "all",
+      "reviewOf": [
+        "第26章：論文の読み方（3回読み）"
+      ],
+      "variants": [
+        {
+          "prompt": "あるarXiv論文の Abstract に「提案手法は既存手法よりメモリを50%削減しつつ SOTA を達成した」と書かれていました。1回目の読み方として最も適切な態度はどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "これは著者の主張（Claim）としてメモし、Experiments 節で「何と比べたか・条件が対等か」の証拠（Evidence）を確かめる",
+              "wrongReason": ""
+            },
+            {
+              "id": "b",
+              "text": "Abstract に SOTA と明記されていれば査読済みで誤りがないため、Experiments の表や条件は飛ばして結論だけ引用する",
+              "wrongReason": "arXiv のプレプリントは未査読のものも多く、条件の違いや比較対象の選び方で主張が強すぎることがよくあります。"
+            },
+            {
+              "id": "c",
+              "text": "まず Appendix の証明を1行目から全部紙に書き写し、Abstract を読む前に数学的な細部まで理解しきってから進む",
+              "wrongReason": "1回目は全体像をつかむ段階（10分）です。最初から証明を全部追うと途中で挫折しやすくなります。"
+            },
+            {
+              "id": "d",
+              "text": "Abstract の主張は常に誇張なので読まずに破棄し、Limitation 節と参考文献のタイトルだけを見て手法の性能を判断する",
+              "wrongReason": "Abstract には何を提案したかの要点が凝縮されています。批判的に読むのであって、読まずに捨てるわけではありません。"
+            }
+          ],
+          "answer": "a",
+          "hint": "Abstract は「著者のいちばん強い主張」が置かれる場所です。その主張を支える数値はどこに置かれているでしょう？",
+          "hints": [
+            "Abstract は「著者のいちばん強い主張」が置かれる場所です。その主張を支える数値はどこに置かれているでしょう？",
+            "主張（Claim）と実験結果（Evidence）を突き合わせて、比較相手や条件が公平かを確認するのがIMRaDの読み方です。"
+          ],
+          "reasoning": "論文の Abstract は主張（Claim）、Experiments 節の表やアブレーションは証拠（Evidence）です。両者を突き合わせて初めて、何が本当に言えるのかを判断できます。",
+          "steps": [
+            "Abstract の文を「主張（Claim）」として1文でメモする。",
+            "Experiments 節の表で、比較対象（ベースライン）・計算量・パラメータ数が対等か確認する。",
+            "Limitations 節で、提案手法がうまくいかない条件まで確かめる。"
+          ],
+          "altExample": "たとえば「メモリ50%削減」が推論時のみなのか学習時も含むのかは、Experiments 節の設定を読まないと区別できません。"
+        },
+        {
+          "prompt": "LLM論文の「Limitations」節に書かれている情報について、研究者として最も正しい捉え方はどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "Limitations がある論文は実験に失敗しているため、手法として採用せず読む価値はないと判断すべきである",
+              "wrongReason": "どんな優れた論文にも前提や適用範囲の限界があります。限界が明記されているほうがむしろ誠実で信頼できます。"
+            },
+            {
+              "id": "b",
+              "text": "提案手法が成り立つ前提や不得意な条件がまとまっており、実務適用や次の研究テーマを探す一番のヒントになる",
+              "wrongReason": ""
+            },
+            {
+              "id": "c",
+              "text": "Limitations 節は論文の誤字脱字や英語の文法ミスの訂正表であり、モデル設計や性能とは無関係な付録である",
+              "wrongReason": "誤字の訂正ではなく、データ規模・言語・計算コスト・失敗ケースなど科学的限界を記す重要な節です。"
+            },
+            {
+              "id": "d",
+              "text": "この節の数値はすべて架空の予測値であり、Experiments 節の結果とは独立した将来の夢が書かれている",
+              "wrongReason": "Limitations は実際の実験と分析で分かった制約・未検証事項を正直に述べる節です。"
+            }
+          ],
+          "answer": "b",
+          "hint": "誠実な論文ほど、うまくいった結果だけでなく「どういう条件ではまだダメか」を隠さず書きます。",
+          "hints": [
+            "誠実な論文ほど、うまくいった結果だけでなく「どういう条件ではまだダメか」を隠さず書きます。",
+            "自分の用途で使えるかどうかの判断材料や、次の卒業研究の問いの種がどこにあるか考えてみましょう。"
+          ],
+          "reasoning": "Limitations は手法の適用境界を明確にする重要な節であり、実務での失敗回避や「ではその限界を解くには？」という研究テーマ発見の宝庫です。",
+          "steps": [
+            "第26章の「正直さ：限界も書く」と同じ原則が国際論文でも適用される。",
+            "英語のみ検証・小モデルのみ検証・推論遅延などの弱点を確認する。",
+            "「その弱点を解消できるか？」が次の研究課題になる。"
+          ],
+          "altExample": "たとえば「英語ベンチマークのみで評価」と書いてあれば、日本語データで検証するだけでも価値ある追試になります。"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q02",
+      "chapter": "27-paper-reading",
+      "section": "論文の構造（IMRaD）と英語の定型表現",
+      "sectionAnchor": "#s1",
+      "concept": "academic-english-shorthand",
+      "conceptLabel": "英語論文の頻出略語（w.r.t.・w/o・i.i.d.・s.t.）の読み方",
+      "level": 1,
+      "type": "choice",
+      "course": "all",
+      "reviewOf": [],
+      "variants": [
+        {
+          "prompt": "論文中に「minimize the loss **w.r.t.** $\\theta$, **s.t.** $\\|\\theta\\|_2 \\le 1$」と書かれていました。2つの略語の意味の組み合わせとして正しいものはどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "**w.r.t.**＝〜なしで、**s.t.**＝たとえば",
+              "wrongReason": "「〜なしで」は w/o、「たとえば」は e.g. です。"
+            },
+            {
+              "id": "b",
+              "text": "**w.r.t.**＝〜に関して、**s.t.**＝〜という条件を満たすように",
+              "wrongReason": ""
+            },
+            {
+              "id": "c",
+              "text": "**w.r.t.**＝独立同分布で、**s.t.**＝世界最高性能",
+              "wrongReason": "「独立同分布」は i.i.d.、「世界最高性能」は SOTA です。"
+            },
+            {
+              "id": "d",
+              "text": "**w.r.t.**＝それぞれ順に、**s.t.**＝〜を参照せよ",
+              "wrongReason": "「それぞれ順に」は resp.、「〜を参照せよ」は cf. です。"
+            }
+          ],
+          "answer": "b",
+          "hint": "w.r.t. は with r... t...、s.t. は s... t... の頭文字をとった定型略語です。",
+          "hints": [
+            "w.r.t. は with r... t...、s.t. は s... t... の頭文字をとった定型略語です。",
+            "最適化の文脈で「パラメータ θ について損失を最小化する（ただしノルム制約のもとで）」と読むとどの組み合わせが自然でしょうか？"
+          ],
+          "reasoning": "w.r.t.（with respect to）は微分や最適化で対象変数を示す最重要略語、s.t.（such that）は制約条件を続ける合図です。",
+          "steps": [
+            "w.r.t. θ → θに関して（Pythonなら θ を動かす引数）。",
+            "s.t. ||θ||_2 <= 1 → θのL2ノルムが1以下という条件を満たすように。",
+            "全体：「||θ||_2 <= 1 の条件のもとで、θ に関して損失を最小化せよ」。"
+          ],
+          "altExample": "Table 1 の `w/o RoPE` は `without RoPE`（RoPEなしで）の意味です。"
+        },
+        {
+          "prompt": "実験の文章「We train on 100k samples drawn **i.i.d.** from $\\mathcal{D}$, and evaluate **w/o** dropout.」の意味として正しいものはどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "10万件を順番どおり重複なく並べ替え、ドロップアウトを2倍にして評価する",
+              "wrongReason": "i.i.d. は独立かつ同一分布からの抽出であり、w/o は「〜なしで」です。"
+            },
+            {
+              "id": "b",
+              "text": "10万件をテストデータと混ぜて学習し、ドロップアウトをオンのまま評価する",
+              "wrongReason": "w/o は without（なし）であり、テストデータを混ぜて学習するのはコンタミネーション（リーク）です。"
+            },
+            {
+              "id": "c",
+              "text": "10万件を独立・同じ分布から抽出して学習し、ドロップアウトなしで評価する",
+              "wrongReason": ""
+            },
+            {
+              "id": "d",
+              "text": "10万件を他論文からそのまま引用（cf.）し、世界最高性能（SOTA）なしで評価する",
+              "wrongReason": "引用・比較は cf.、世界最高性能は SOTA です。i.i.d. と w/o とは別の略語です。"
+            }
+          ],
+          "answer": "c",
+          "hint": "i.i.d. は統計データの抽出仮定、w/o はアブレーション表でも頻出の否定略語です。",
+          "hints": [
+            "i.i.d. は統計データの抽出仮定、w/o はアブレーション表でも頻出の否定略語です。",
+            "i.i.d. = independent and identically distributed、w/o = without を当てはめて日本語に直します。"
+          ],
+          "reasoning": "i.i.d. は「各サンプルが互いに独立で同じ分布から引かれている」という機械学習の標準仮定、w/o は「〜なし」を意味します。",
+          "steps": [
+            "drawn i.i.d. from D → 分布 D から独立かつ同一分布で抽出。",
+            "w/o dropout → ドロップアウトなし（model.eval() での評価など）。",
+            "両方を合わせると選択肢 c になります。"
+          ],
+          "altExample": "「A and B are 10 and 20, **resp.**」なら「A が 10、B が 20」と順番どおり対応させます。"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q03",
+      "chapter": "27-paper-reading",
+      "section": "数式をPythonへ翻訳する5つの型",
+      "sectionAnchor": "#s2",
+      "concept": "math-notation-to-python-types",
+      "conceptLabel": "R^{B×T×d}・E・argmin・||W||_F・⊙ のPython翻訳",
+      "level": 2,
+      "type": "choice",
+      "course": "all",
+      "reviewOf": [
+        "第5章：期待値 E",
+        "第6章：テンソルの形"
+      ],
+      "variants": [
+        {
+          "prompt": "論文の数式に出てくる記号のうち、Pythonコードへの翻訳が**正しい**ものはどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\|W\\|_F$（フロベニウスノルム）→ `sum(sum(row) for row in W)`（そのまま足し合わせる）",
+              "wrongReason": "要素をそのまま足すと正負が打ち消し合います。全要素を**2乗して足し、最後に平方根**をとります。"
+            },
+            {
+              "id": "b",
+              "text": "$A \\odot B$（アダマール積）→ `A @ B`（行列の掛け算）",
+              "wrongReason": "⊙ は要素ごとの積（`A * B`）です。行列積は記号なし（$AB$）で書かれます。"
+            },
+            {
+              "id": "c",
+              "text": "$\\mathbb{E}_{x \\sim \\mathcal{D}}[f(x)]$（期待値）→ `sum(f(x) for x in D) / len(D)`（データ平均）",
+              "wrongReason": ""
+            },
+            {
+              "id": "d",
+              "text": "$i^* = \\arg\\min_i y_i$ → `min(y)`（いちばん小さい値そのものを返す）",
+              "wrongReason": "`min(y)` は最小**値**です。`argmin` は最小値を与える**インデックス（位置や引数）**を返します。"
+            }
+          ],
+          "answer": "c",
+          "hint": "「平均」「要素ごとの掛け算」「2乗和の平方根」「位置を返す最小」のどれが Python の式と1対1で一致するか見比べましょう。",
+          "hints": [
+            "「平均」「要素ごとの掛け算」「2乗和の平方根」「位置を返す最小」のどれが Python の式と1対1で一致するか見比べましょう。",
+            "経験期待値 E はデータ集合 D に対する f(x) の単純平均で計算できます。"
+          ],
+          "reasoning": "有限データ D 上の期待値 E_{x~D}[f(x)] は「f(x) を全件足して件数 len(D) で割った平均」にそのまま対応します。",
+          "steps": [
+            "E[f(x)] → 全データにわたる f(x) の平均。",
+            "||W||_F → math.sqrt(sum(v*v for row in W for v in row))。",
+            "A ⊙ B → 要素積 A * B。argmin → 最小にする添字・パラメータ。"
+          ],
+          "altExample": "指示関数 $\\mathbb{I}[x > 0]$ は `1 if x > 0 else 0` に翻訳できます。"
+        },
+        {
+          "prompt": "論文に「Let $H \\in \\mathbb{R}^{B \\times T \\times d}$ be the hidden states.」と書かれています。PyTorch テンソル `H` の正しい説明はどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "`H.dtype` が整数型（`int64`）で、`H.shape` が `(d, T, B)` の逆順テンソル",
+              "wrongReason": "R は実数（浮動小数点）を表し、shape は表記そのままの `(B, T, d)` です。"
+            },
+            {
+              "id": "b",
+              "text": "`H` は要素が `B + T + d` 個しかない1次元リストであり、2次元以上にできない",
+              "wrongReason": "× は足し算ではなく各軸の長さの並びです。総要素数は `B * T * d` 個です。"
+            },
+            {
+              "id": "c",
+              "text": "`H` はバッチサイズ `B`、系列長 `T`、特徴次元 `d` の実数（小数）3次元テンソル",
+              "wrongReason": ""
+            },
+            {
+              "id": "d",
+              "text": "`H` は `B` 行 `T` 列の行列が1枚だけあり、すべての値が `d` で埋められている定数表",
+              "wrongReason": "`d` は値ではなく第3軸の長さ（各トークンの埋め込み次元数）です。"
+            }
+          ],
+          "answer": "c",
+          "hint": "黒板太字の $\\mathbb{R}$ は実数全体、右肩の `B × T × d` はテンソルの各軸の長さを表します。",
+          "hints": [
+            "黒板太字の $\\mathbb{R}$ は実数全体、右肩の `B × T × d` はテンソルの各軸の長さを表します。",
+            "PyTorch での `H.shape` と `H.dtype` の組み合わせとして自然なものを選びます。"
+          ],
+          "reasoning": "$\\mathbb{R}^{B \\times T \\times d}$ は「形 `(B, T, d)` の実数テンソル」を表す論文の基本記法です。",
+          "steps": [
+            "R ＝ 実数（float32 / float16 / bfloat16 等）。",
+            "肩の B × T × d ＝ 3つの軸の長さ（バッチ × トークン長 × 次元）。",
+            "総要素数は B * T * d。"
+          ],
+          "altExample": "第6章の `out.logits` は $\\mathbb{R}^{B \\times T \\times V}$ と書けます。"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q04",
+      "chapter": "27-paper-reading",
+      "section": "数式をPythonへ翻訳する5つの型",
+      "sectionAnchor": "#s2",
+      "concept": "predict-argmin-and-frob",
+      "conceptLabel": "argmin とフロベニウスノルム ||W||_F の出力予測",
+      "level": 2,
+      "type": "predict",
+      "course": "all",
+      "reviewOf": [
+        "第6章：行列と要素積"
+      ],
+      "variants": [
+        {
+          "prompt": "次のコード（`argmin` とフロベニウスノルム $\\|W\\|_F$ の2乗）を実行すると、何が表示されますか？",
+          "code": "losses = [3.1, 2.4, 0.9, 1.7]\nidx = min(range(len(losses)), key=lambda i: losses[i])\nW = [[1, 2], [3, 0]]\nfrob_sq = sum(v * v for row in W for v in row)\nprint(idx, frob_sq)",
+          "accept": [
+            "2 14"
+          ],
+          "placeholder": "実行結果を入力（例: 0 10）",
+          "hint": "`idx` は最小値 `0.9` そのものではなく、それが置かれている0始まりの位置番号です。",
+          "hints": [
+            "`idx` は最小値 `0.9` そのものではなく、それが置かれている0始まりの位置番号です。",
+            "`W` の全要素 `1, 2, 3, 0` をそれぞれ2乗して足し合わせます。"
+          ],
+          "reasoning": "`losses[2] == 0.9` が最小なので `argmin` は `2`、また `1^2 + 2^2 + 3^2 + 0^2 = 1 + 4 + 9 + 0 = 14` です。",
+          "steps": [
+            "losses の最小値は 0.9（0始まりで 2番目）→ idx = 2。",
+            "frob_sq = 1*1 + 2*2 + 3*3 + 0*0 = 1 + 4 + 9 + 0 = 14。",
+            "print(2, 14) → `2 14`。"
+          ],
+          "altExample": "もし問題が $\\|W\\|_F$（2乗なし）なら `math.sqrt(14) ≈ 3.74` になります。"
+        },
+        {
+          "prompt": "次のコード（指示関数 $\\mathbb{I}[\\text{条件}]$ とアダマール積 $\\odot$）を実行すると、何が表示されますか？",
+          "code": "a = [2, -1, 3]\nb = [5, 4, 2]\nind = [1 if x > 0 else 0 for x in a]\nprod = [x * y for x, y in zip(a, b)]\nprint(sum(ind), sum(prod))",
+          "accept": [
+            "2 12"
+          ],
+          "placeholder": "実行結果を入力",
+          "hint": "`a` の中で `0` より大きい要素の個数と、同じ位置どうしの積 `a[i] * b[i]` の合計をそれぞれ求めます。",
+          "hints": [
+            "`a` の中で `0` より大きい要素の個数と、同じ位置どうしの積 `a[i] * b[i]` の合計をそれぞれ求めます。",
+            "`2*5 + (-1)*4 + 3*2` の符号に気をつけて足し算しましょう。"
+          ],
+          "reasoning": "正の数は `2` と `3` の2個なので `sum(ind) = 2`、アダマール積は `[10, -4, 6]` なので合計 `12` です。",
+          "steps": [
+            "ind = [1, 0, 1] → sum(ind) = 2。",
+            "prod = [2*5, (-1)*4, 3*2] = [10, -4, 6] → sum(prod) = 12。",
+            "出力は `2 12`。"
+          ],
+          "altExample": "アダマール積を足し合わせた `sum(prod)` は、結果的に内積 `a · b` と一致します！"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q05",
+      "chapter": "27-paper-reading",
+      "section": "実戦①：Attention Is All You Need（2017）を解剖する",
+      "sectionAnchor": "#s3",
+      "concept": "encoder-decoder-cross-attention",
+      "conceptLabel": "Encoder-Decoder構造とCross-AttentionのQ/K/Vの出どころ・形",
+      "level": 3,
+      "type": "choice",
+      "course": "all",
+      "reviewOf": [
+        "第11章：Self-Attention",
+        "第12章：Transformerの3系統"
+      ],
+      "variants": [
+        {
+          "prompt": "翻訳モデル（Encoder-Decoder 型）の Decoder にある **Cross-Attention** で、原文（Encoder出力）の長さが $T_k = 10$、訳文（Decoder側）の長さが $T_q = 4$ のとき、$Q, K, V$ の出どころとスコア行列 $QK^\\top$ の形として正しいものはどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "$Q, K, V$ はすべて原文（Encoder）から作り、スコア行列は `[B, 10, 10]` で因果マスクをかける",
+              "wrongReason": "それは Encoder 自身の Self-Attention の説明であり、Cross-Attention ではありません。"
+            },
+            {
+              "id": "b",
+              "text": "$Q, K, V$ はすべて訳文（Decoder）から作り、スコア行列は `[B, 4, 4]` の正方形になる",
+              "wrongReason": "それは Decoder の最初の Causal Self-Attention の説明です。"
+            },
+            {
+              "id": "c",
+              "text": "$Q$ は原文（長さ10）、$K, V$ は訳文（長さ4）から作り、スコア行列は `[B, 4, 10]` になる",
+              "wrongReason": "Q が長さ10、K が長さ4なら $QK^\\top$ は `[B, 10, 4]` になってしまいます。また翻訳先（訳文）が原文に問い合わせるので Q と K/V が逆です。"
+            },
+            {
+              "id": "d",
+              "text": "$Q$ は訳文（長さ4）、$K, V$ は原文（長さ10）から作り、スコア行列は `[B, 4, 10]` になる",
+              "wrongReason": ""
+            }
+          ],
+          "answer": "d",
+          "hint": "「訳文側の各語が、原文のどの語を参照したいか検索する」と図書館のたとえ（第11章）に当てはめてみましょう。",
+          "hints": [
+            "「訳文側の各語が、原文のどの語を参照したいか検索する」と図書館のたとえ（第11章）に当てはめてみましょう。",
+            "質問 Q は訳文（長さ4）、ラベル K と中身 V は原文（長さ10）から作ると、$QK^\\top$ は何行×何列になりますか？"
+          ],
+          "reasoning": "Cross-Attention では訳文側（長さ T_q=4）が Query を出し、原文側（長さ T_k=10）の Key・Value を参照するため、スコア行列は `[B, 4, 10]` の長方形になります。",
+          "steps": [
+            "Q: 訳文（形 [B, 4, d]）。",
+            "K, V: 原文（形 [B, 10, d]）。",
+            "Q @ K^T: [B, 4, d] @ [B, d, 10] → [B, 4, 10]。"
+          ],
+          "altExample": "その後 `[B, 4, 10] @ V [B, 10, d]` で、出力は再び訳文側の長さ `[B, 4, d]` に戻ります！"
+        },
+        {
+          "prompt": "GPT / Llama / Qwen などの **Decoder-Only** モデルと、BERT などの **Encoder-Only** モデルの決定的な違いはどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "Decoder-Only は因果マスク（未来を隠す）を使い生成が得意、Encoder-Only は双方向で全文を見て分類・検索が得意",
+              "wrongReason": ""
+            },
+            {
+              "id": "b",
+              "text": "Encoder-Only のほうが因果マスクを厳しくかけており、長い小説の続きを生成する用途に特化している",
+              "wrongReason": "逆です。未来を隠す因果マスクを使うのは Decoder-Only（GPT系）です。"
+            },
+            {
+              "id": "c",
+              "text": "Decoder-Only には Attention が入っておらず、MLP だけで文章を予測している点が Encoder と違う",
+              "wrongReason": "GPT/Llama/Qwen はすべて Causal Self-Attention を何十層も積んだ Transformer です。"
+            },
+            {
+              "id": "d",
+              "text": "BERT も GPT もまったく同じ因果マスクを使っており、モデル名とトークナイザーが違うだけの同一構造である",
+              "wrongReason": "マスクの有無（双方向 vs 因果）が根本的な違いです。RAG の埋め込みモデル（第21章）は双方向 Encoder 系です。"
+            }
+          ],
+          "answer": "a",
+          "hint": "「次のトークンを当てるときに未来を見てはいけないか（GPT）」「文全体を読んでベクトル化したいか（RAGのe5）」を比べましょう。",
+          "hints": [
+            "「次のトークンを当てるときに未来を見てはいけないか（GPT）」「文全体を読んでベクトル化したいか（RAGのe5）」を比べましょう。",
+            "因果マスクを使うのが Decoder-Only、全文を相互に見合う双方向 Attention が Encoder-Only です。"
+          ],
+          "reasoning": "因果マスクありの Decoder-Only は自己回帰生成に最適で、マスクなしの Encoder-Only は文理解・分類・埋め込み検索に適しています。",
+          "steps": [
+            "Decoder-Only（GPT / Llama / Qwen）→ 因果マスクあり、次トークン予測。",
+            "Encoder-Only（BERT / e5）→ 双方向 Attention、文の理解・埋め込み。",
+            "Encoder-Decoder（元祖Transformer / T5）→ 両方＋Cross-Attention。"
+          ],
+          "altExample": "第21章の `multilingual-e5-small` は双方向 Encoder 型だからこそ、文末までの意味を平均（mean pooling）できます。"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q06",
+      "chapter": "27-paper-reading",
+      "section": "実戦①：Attention Is All You Need（2017）を解剖する",
+      "sectionAnchor": "#s3",
+      "concept": "attention-bigo-scaling",
+      "conceptLabel": "Attentionの計算量 O(T^2 d) における系列長 T 増加の倍率",
+      "level": 2,
+      "type": "numeric",
+      "course": "all",
+      "reviewOf": [
+        "第11章：Big-O記法"
+      ],
+      "variants": [
+        {
+          "prompt": "Self-Attention のスコア行列 $QK^\\top$ の計算量とメモリは $O(T^2)$ に比例します。入力の長さ $T$ が `512` から `2048`（**4倍**）になると、スコア行列のマス数は何倍になりますか？（整数で入力）",
+          "answer": {
+            "value": 16,
+            "tolerance": 0.01
+          },
+          "unit": "倍",
+          "placeholder": "整数で入力",
+          "hint": "長さが $k$ 倍になると、$T^2$ は何倍になるか計算してみましょう。",
+          "hints": [
+            "長さが $k$ 倍になると、$T^2$ は何倍になるか計算してみましょう。",
+            "$2048 / 512 = 4$ なので、$4^2$ を計算します。"
+          ],
+          "reasoning": "$T$ が 4 倍になると、2乗の $T^2$ は $4^2 = 16$ 倍に膨らみます（`512^2 = 262,144` → `2048^2 = 4,194,304`）。",
+          "steps": [
+            "長さの比：2048 / 512 = 4 倍。",
+            "T^2 の比：4 × 4 = 16 倍。",
+            "これが長文で FlashAttention（第16章）が必須になる理由です。"
+          ],
+          "altExample": "長さが 10 倍（`1k → 10k`）になれば、スコア行列は 100 倍に膨れます。"
+        },
+        {
+          "prompt": "入力の長さ $T$ が `1000` から `3000`（**3倍**）になったとき、$O(T^2 d)$（$d$ は固定）の計算量は何倍になりますか？（整数で入力）",
+          "answer": {
+            "value": 9,
+            "tolerance": 0.01
+          },
+          "unit": "倍",
+          "placeholder": "整数で入力",
+          "hint": "次元 $d$ が同じなら、倍率を決めるのは $T^2$ の変化だけです。",
+          "hints": [
+            "次元 $d$ が同じなら、倍率を決めるのは $T^2$ の変化だけです。",
+            "$3000 / 1000 = 3$ なので、$3^2$ を求めましょう。"
+          ],
+          "reasoning": "$d$ が一定なので $(3T)^2 d / (T^2 d) = 9$ 倍になります。",
+          "steps": [
+            "T の倍率：3000 / 1000 = 3。",
+            "O(T^2 d) の倍率：3^2 = 9 倍。"
+          ],
+          "altExample": "一方、FFN（位置ごとのMLP）は長さに比例する $O(T d^2)$ なので、長さが3倍でも3倍で済みます。"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q07",
+      "chapter": "27-paper-reading",
+      "section": "実戦②：LoRA・DPO・GRPOのMethod節を解剖する",
+      "sectionAnchor": "#s4",
+      "concept": "ppo-grpo-clipped-calc",
+      "conceptLabel": "PPO/GRPOクリップ目的関数 min(rA, clip(r, 1-ε, 1+ε)A) の手計算",
+      "level": 3,
+      "type": "numeric",
+      "course": "all",
+      "reviewOf": [
+        "第22章：PPO",
+        "第25章：GRPO"
+      ],
+      "variants": [
+        {
+          "prompt": "PPO / GRPO のクリップ目的関数 $\\min\\big(rA,\\; \\mathrm{clip}(r, 1-\\epsilon, 1+\\epsilon)A\\big)$ で、$\\epsilon = 0.2$、アドバンテージ $A = +2.0$、確率比 $r = 1.5$ のときの値を求めてください。（小数で入力）",
+          "answer": {
+            "value": 2.4,
+            "tolerance": 0.01
+          },
+          "placeholder": "小数で入力",
+          "hint": "まず `r = 1.5` を区間 `[0.8, 1.2]` に切り詰めた値と、そのままの値の2つに `A = 2.0` を掛けます。",
+          "hints": [
+            "まず `r = 1.5` を区間 `[0.8, 1.2]` に切り詰めた値と、そのままの値の2つに `A = 2.0` を掛けます。",
+            "`1.5 * 2.0 = 3.0` と `1.2 * 2.0 = 2.4` のうち小さい方を選びます。"
+          ],
+          "reasoning": "良い行動（A=+2.0）で更新しすぎ（r=1.5 > 1.2）が起きたため、クリップされた `1.2 * 2.0 = 2.4` で頭打ちになります。",
+          "steps": [
+            "クリップ区間：[1 - 0.2, 1 + 0.2] = [0.8, 1.2]。",
+            "unclipped = 1.5 × 2.0 = 3.0。",
+            "clipped = 1.2 × 2.0 = 2.4 → min(3.0, 2.4) = 2.4。"
+          ],
+          "altExample": "もし $A = -2.0, r = 0.5$ なら `min(-1.0, -1.6) = -1.6` となり、下げすぎ側にもブレーキがかかります。"
+        },
+        {
+          "prompt": "同じく $\\epsilon = 0.2$ で、今度は $A = +1.5$、確率比 $r = 1.1$（範囲内）のときのクリップ目的関数の値を求めてください。（小数で入力）",
+          "answer": {
+            "value": 1.65,
+            "tolerance": 0.01
+          },
+          "placeholder": "小数で入力",
+          "hint": "$r = 1.1$ が `[0.8, 1.2]` の中にあるかどうかを最初に確認しましょう。",
+          "hints": [
+            "$r = 1.1$ が `[0.8, 1.2]` の中にあるかどうかを最初に確認しましょう。",
+            "範囲内なので `clip(1.1, 0.8, 1.2) = 1.1` です。そのまま `1.1 * 1.5` を計算します。"
+          ],
+          "reasoning": "確率比が安全な範囲 `[0.8, 1.2]` に収まっているときはクリップが発動せず、`r * A = 1.1 * 1.5 = 1.65` がそのまま使われます。",
+          "steps": [
+            "1.1 は [0.8, 1.2] の範囲内。",
+            "clipped = unclipped = 1.1 × 1.5 = 1.65。",
+            "min(1.65, 1.65) = 1.65。"
+          ],
+          "altExample": "範囲外に出たときだけ平らにして勾配を止めるのが PPO / GRPO の安定化の肝です。"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q08",
+      "chapter": "27-paper-reading",
+      "section": "実戦②：LoRA・DPO・GRPOのMethod節を解剖する",
+      "sectionAnchor": "#s4",
+      "concept": "dpo-gradient-weight-and-grpo",
+      "conceptLabel": "DPOの勾配重み σ(r_l - r_w) と Critic なし GRPO の特徴",
+      "level": 3,
+      "type": "choice",
+      "course": "all",
+      "reviewOf": [
+        "第22章：DPO",
+        "第25章：GRPO"
+      ],
+      "variants": [
+        {
+          "prompt": "DPOの勾配式に現れる重み係数 $\\sigma(\\hat{r}_\\theta(x, y_l) - \\hat{r}_\\theta(x, y_w))$ の働きと、GRPOがPPOより省メモリな理由の組み合わせとして正しいものはどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "DPOは悪い答え $y_l$ を高く誤判定したペアほど重みが1に近づき強く直し、GRPOは Critic モデルを省くため省メモリ",
+              "wrongReason": ""
+            },
+            {
+              "id": "b",
+              "text": "DPOは正解済みのペアほど重みが大きくなり、GRPOは参照モデル $\\pi_{\\text{ref}}$ と KL 項を廃止したため省メモリ",
+              "wrongReason": "正解済みのペアは $\\hat{r}_l - \\hat{r}_w$ が大きく負なので重みは0に近づきます。また GRPO は Critic（Value）を省きます（KL項は通常残します）。"
+            },
+            {
+              "id": "c",
+              "text": "DPOの勾配重みは常に定数 0.5 で固定され、GRPOはすべての重みを1ビットに量子化するため省メモリ",
+              "wrongReason": "重みは $\\hat{r}_l - \\hat{r}_w$ に応じて 0〜1 に動きます。GRPO の本質的節約は Critic モデルを削除した点です。"
+            },
+            {
+              "id": "d",
+              "text": "DPOは報酬モデルを2つ学習して平均し、GRPOは勾配計算を数値微分に置き換えるため省メモリ",
+              "wrongReason": "DPO は報酬モデルを使いません。GRPO も通常の自動微分（誤差逆伝播）で学習します。"
+            }
+          ],
+          "answer": "a",
+          "hint": "$\\hat{r}_l > \\hat{r}_w$（悪い答えの方が高く評価されてしまっている）とき、$\\sigma(\\text{正の数})$ は 0 と 1 のどちらに近づくでしょう？",
+          "hints": [
+            "$\\hat{r}_l > \\hat{r}_w$（悪い答えの方が高く評価されてしまっている）とき、$\\sigma(\\text{正の数})$ は 0 と 1 のどちらに近づくでしょう？",
+            "GRPO では、PPO の4モデルのうち「グループ平均・標準偏差」で代用して削除できたモデルはどれか思い出しましょう。"
+          ],
+          "reasoning": "DPOは間違えたペアに自動集中する重み σ(r_l - r_w) を持ち、GRPOはグループ内正規化によって重い Critic モデルを丸ごと不要にします。",
+          "steps": [
+            "r_l > r_w（逆転中）→ r_l - r_w > 0 → σ(正) → 1に近づき強い勾配。",
+            "r_w >> r_l（学習済み）→ r_l - r_w << 0 → σ(負) → 0に近づき静かになる。",
+            "GRPO：同じ問題に G 個生成し、グループ平均でアドバンテージを作るため Critic 不要。"
+          ],
+          "altExample": "本文のセル3でも、逆転中（rw=-1, rl=+2）の重みが 0.953、学習済み（rw=+2, rl=-2）が 0.018 になりました。"
+        },
+        {
+          "prompt": "次の文の空欄に入る語の組み合わせとして正しいものはどれですか？\n「DPOは事前に固定された好みペアを使う（　①　）手法であるのに対し、PPOやGRPOは学習中のモデル自身が生成した回答を採点して学ぶ（　②　）手法である。」",
+          "options": [
+            {
+              "id": "a",
+              "text": "① on-policy　② off-policy",
+              "wrongReason": "逆です。現在のモデルから生成し直すのが on-policy です。"
+            },
+            {
+              "id": "b",
+              "text": "① off-policy　② on-policy",
+              "wrongReason": ""
+            },
+            {
+              "id": "c",
+              "text": "① zero-shot　② few-shot",
+              "wrongReason": "zero-shot / few-shot はプロンプトの例示数の分類であり、強化学習のデータ生成方式とは別です。"
+            },
+            {
+              "id": "d",
+              "text": "① encoder-only　② decoder-only",
+              "wrongReason": "アーキテクチャの分類であり、学習データの取得方針とは関係ありません。"
+            }
+          ],
+          "answer": "b",
+          "hint": "「自分自身（今の方策 policy）の上でデータを引き直す」のが on-policy、固定データを使うのが off-policy です。",
+          "hints": [
+            "「自分自身（今の方策 policy）の上でデータを引き直す」のが on-policy、固定データを使うのが off-policy です。",
+            "DPO は用意済みの JSONL ペアを使い、PPO/GRPO はモデルからサンプリングし直します。"
+          ],
+          "reasoning": "固定データで学ぶ DPO は off-policy、最新の方策から再生成しながら学ぶ PPO / GRPO は on-policy に分類されます。",
+          "steps": [
+            "DPO：事前収集の (chosen, rejected) データで学習 → off-policy。",
+            "PPO / GRPO：現在のモデルが生成した回答を報酬で採点 → on-policy。"
+          ],
+          "altExample": "最新の推論モデル論文が GRPO を多用するのは、正解判定できるタスクで on-policy 探索が強いからです。"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q09",
+      "chapter": "27-paper-reading",
+      "section": "実戦③：Algorithm 1（FlashAttention）を動かす",
+      "sectionAnchor": "#s5",
+      "concept": "online-softmax-rescale-factor",
+      "conceptLabel": "オンライン safe softmax の2ブロック合体時の補正係数と更新",
+      "level": 3,
+      "type": "numeric",
+      "course": "all",
+      "reviewOf": [
+        "第3章：safe softmax",
+        "第16章：FlashAttention"
+      ],
+      "variants": [
+        {
+          "prompt": "オンライン safe softmax で、ブロック1の統計が $m_1 = 2, \\; \\ell_1 = 1.5$、ブロック2の統計が $m_2 = 2, \\; \\ell_2 = 2.0$ でした（最大値が同じ！）。合体後の $\\ell_{\\text{new}} = e^{m_1 - m_{\\text{new}}}\\ell_1 + e^{m_2 - m_{\\text{new}}}\\ell_2$ はいくつになりますか？（小数で入力）",
+          "answer": {
+            "value": 3.5,
+            "tolerance": 0.01
+          },
+          "placeholder": "小数で入力",
+          "hint": "$m_{\\text{new}} = \\max(2, 2) = 2$ なので、$e^{2 - 2} = e^0$ がいくつになるか考えましょう。",
+          "hints": [
+            "$m_{\\text{new}} = \\max(2, 2) = 2$ なので、$e^{2 - 2} = e^0$ がいくつになるか考えましょう。",
+            "補正係数はどちらも `1` なので、単純に `1.5 + 2.0` を足し算します。"
+          ],
+          "reasoning": "両ブロックの最大値が同じ 2 なので補正係数 e^0 = 1 となり、そのまま 1.5 + 2.0 = 3.5 に合体します。",
+          "steps": [
+            "m_new = max(2, 2) = 2。",
+            "exp(2 - 2) * 1.5 + exp(2 - 2) * 2.0 = 1 * 1.5 + 1 * 2.0 = 3.5。"
+          ],
+          "altExample": "もし $m_1 = 2, m_2 = 4$ なら、古い側だけ $e^{2 - 4} = e^{-2} \\approx 0.135$ 倍に縮めてから足します。"
+        },
+        {
+          "prompt": "ブロック1が $m_1 = 1, \\; \\ell_1 = 1.0$、ブロック2が $m_2 = 2, \\; \\ell_2 = 1.0$ のとき、$e^{-1} \\approx 0.368$ として合体後の $\\ell_{\\text{new}}$ を小数第3位まで求めてください（誤差 $\\pm 0.01$ まで正解）。",
+          "answer": {
+            "value": 1.368,
+            "tolerance": 0.01
+          },
+          "placeholder": "小数で入力",
+          "hint": "新しい最大値は `m_new = 2` です。ブロック1側とブロック2側の指数部分を確認しましょう。",
+          "hints": [
+            "新しい最大値は `m_new = 2` です。ブロック1側とブロック2側の指数部分を確認しましょう。",
+            "`exp(1 - 2) * 1.0 + exp(2 - 2) * 1.0 = e^{-1} + 1` を計算します。"
+          ],
+          "reasoning": "新しい最大値 2 に合わせて、ブロック1の分母 1.0 に補正係数 e^{-1} ≈ 0.368 を掛け、ブロック2の 1.0 と足すと 1.368 になります。",
+          "steps": [
+            "m_new = max(1, 2) = 2。",
+            "補正係数：exp(1 - 2) ≈ 0.368、exp(2 - 2) = 1.0。",
+            "l_new = 0.368 * 1.0 + 1.0 * 1.0 = 1.368。"
+          ],
+          "altExample": "直接 `[1, 2]` で max=2 を引いて計算しても `exp(-1) + exp(0) = 1.368` と完全に一致します！"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q10",
+      "chapter": "27-paper-reading",
+      "section": "実戦③：Algorithm 1（FlashAttention）を動かす",
+      "sectionAnchor": "#s5",
+      "concept": "impl-online-softmax-two-blocks",
+      "conceptLabel": "【自力実装】2ブロック分割オンライン safe softmax",
+      "level": 4,
+      "type": "code",
+      "course": "all",
+      "reviewOf": [
+        "第3章：softmax",
+        "第27章：Algorithm 1"
+      ],
+      "variants": [
+        {
+          "prompt": "空でない2つの数値リスト `b1`, `b2` を受け取り、**2ブロックのオンライン safe softmax アルゴリズム**で、連結した全要素 `b1 + b2` に対する確率リストを返す関数 `online_softmax_two_blocks(b1, b2)` を自力実装してください。（ヒントなしで書いてみて、詰まったらヒントを開きましょう）",
+          "starterCode": "import math\n\ndef online_softmax_two_blocks(b1, b2):\n    pass",
+          "solutionCode": "import math\n\ndef online_softmax_two_blocks(b1, b2):\n    m1 = max(b1)\n    l1 = sum(math.exp(x - m1) for x in b1)\n    m2 = max(b2)\n    l2 = sum(math.exp(x - m2) for x in b2)\n    m_new = max(m1, m2)\n    l_new = math.exp(m1 - m_new) * l1 + math.exp(m2 - m_new) * l2\n    return [math.exp(x - m_new) / l_new for x in b1 + b2]",
+          "colabCheck": "p = online_softmax_two_blocks([2.0, 4.0], [6.0, 3.0])\nassert len(p) == 4\nassert abs(sum(p) - 1.0) < 1e-12\nfull = [2.0, 4.0, 6.0, 3.0]\nmx = max(full)\nex = [math.exp(x - mx) for x in full]\nref = [v / sum(ex) for v in ex]\nassert max(abs(a - b) for a, b in zip(p, ref)) < 1e-12\np2 = online_softmax_two_blocks([1000.0, 1001.0], [999.0, 1002.0])\nassert abs(sum(p2) - 1.0) < 1e-12\nprint(\"ALL PASSED\")",
+          "hint": "まず `b1` と `b2` それぞれでブロック内最大値 `m1, m2` と指数和 `l1, l2` を出してから、全体の最大値 `m_new` で補正して合体します。",
+          "hints": [
+            "まず `b1` と `b2` それぞれでブロック内最大値 `m1, m2` と指数和 `l1, l2` を出してから、全体の最大値 `m_new` で補正して合体します。",
+            "`l_new = math.exp(m1 - m_new) * l1 + math.exp(m2 - m_new) * l2` を求め、最後に `[math.exp(x - m_new) / l_new for x in b1 + b2]` を返します。"
+          ],
+          "reasoning": "大きな値（`1000.0` など）が来てもブロック内で最大値を引いてから `exp` を取るため、オーバーフローせずに完全一致する確率分布が得られます。",
+          "steps": [
+            "b1, b2 ごとに (m1, l1) と (m2, l2) を safe softmax の途中で求める。",
+            "m_new = max(m1, m2) で両ブロックの l を補正・合算して l_new を得る。",
+            "全要素 x に math.exp(x - m_new) / l_new を適用してリストを返す。"
+          ],
+          "altExample": "FlashAttention 本体では、この同じ補正係数 `exp(m - m_new)` を分子側の出力ベクトル `O` にも掛けて、過去ブロックを見直さずに完結させます。",
+          "selfCheckCriteria": [
+            "`[2, 4]`, `[6, 3]` で通常の softmax と誤差 `1e-12` 未満で一致した",
+            "`[1000, 1001]`, `[999, 1002]` でもオーバーフローせず合計 1.0 になった"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch27-q11",
+      "chapter": "27-paper-reading",
+      "section": "実戦④：実験結果表とアブレーション表を監査する",
+      "sectionAnchor": "#s6",
+      "concept": "audit-ablation-and-benchmark-table",
+      "conceptLabel": "ベンチマーク表・アブレーション表の公平性と記号（↑/↓/w/o/±）の監査",
+      "level": 3,
+      "type": "choice",
+      "course": "all",
+      "reviewOf": [
+        "第20章：評価と統計",
+        "第25章：公平な比較"
+      ],
+      "variants": [
+        {
+          "prompt": "本文の実戦④にある表（`Baseline-A: Dense 7.0B, PPL 6.82` vs `Proposed-X: Active 7.0B / total 28B, PPL 6.18`、±記載は Baseline-A のみ、`w/o RoPE: PPL 6.65`）に対する監査コメントとして**最も妥当**なものはどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "PPL は大きいほど良いので、6.82 の Baseline-A が最も高性能で Proposed-X は大幅に劣化している",
+              "wrongReason": "PPL には `↓` が付いており、低いほど良い指標です。6.18 のほうが良好です。"
+            },
+            {
+              "id": "b",
+              "text": "Active 計算量は揃うが総パラメータ数が4倍違うためメモリ対等とは言えず、提案側の誤差幅 ± も確認が必要",
+              "wrongReason": ""
+            },
+            {
+              "id": "c",
+              "text": "`w/o RoPE` の行で PPL が 6.18 から 6.65 に上がっているため、RoPE を外したほうがモデルが良くなると判明した",
+              "wrongReason": "PPL↓ が 6.18 → 6.65 と上昇しているのは**悪化**です。よって RoPE は有効に効いています。"
+            },
+            {
+              "id": "d",
+              "text": "太字で強調された Proposed-X の値はすべて統計的有意差（p < 0.01）が保証されているため追加確認は不要である",
+              "wrongReason": "太字は「その列で1番良い値」を示す慣例にすぎず、統計的有意差を保証するものではありません。"
+            }
+          ],
+          "answer": "b",
+          "hint": "Active Params の隣のカッコ内の総パラメータ数と、`±` 記号がどの行に書いてあるかをじっくり見比べましょう。",
+          "hints": [
+            "Active Params の隣のカッコ内の総パラメータ数と、`±` 記号がどの行に書いてあるかをじっくり見比べましょう。",
+            "総パラメータ（7B vs 28B＝VRAM 4倍）の差と、誤差幅 `±` の欠落、この2点を指摘している選択肢を選びます。"
+          ],
+          "reasoning": "論文の表を読むときは、太字だけでなく「隠れた条件差（総パラメータ/VRAM）」「誤差幅やシード数の有無」「↑/↓ の向き」「w/o の悪化幅」を必ず点検します。",
+          "steps": [
+            "PPL↓ は小さいほど良い → 6.18 は 6.82 より良い。",
+            "ただし total 28B vs Dense 7B なのでメモリ量は対等でない。",
+            "誤差幅 ± が Proposed-X 側に無く、複数シード再現性が不明。"
+          ],
+          "altExample": "表で「w/o AuxLoss」が `6.18 → 6.51` に悪化していれば、補助損失の効果は切り分けて確認できています。"
+        },
+        {
+          "prompt": "2つの論文で「モデルAは WikiText-2 の PPL = 12.4（トークナイザー甲）、モデルBは PPL = 15.1（トークナイザー乙）」と報告されていました。この比較に対する正しい判断はどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "12.4 のほうが小さいので、トークナイザーの違いにかかわらずモデルAが絶対に賢い",
+              "wrongReason": "トークナイザー（語彙や1トークンあたりの文字数）が違うと PPL の単位が違うため、直接比較できません。"
+            },
+            {
+              "id": "b",
+              "text": "15.1 のほうが大きいのでモデルBの勝ちだが、単位換算の必要は一切ない",
+              "wrongReason": "PPL は小さいほど良く、かつトークナイザーが違えば直接比べられません。"
+            },
+            {
+              "id": "c",
+              "text": "トークナイザーが違うため生の PPL は直接比べられず、BPB（bits per byte）などの共通単位に直して比較すべき",
+              "wrongReason": ""
+            },
+            {
+              "id": "d",
+              "text": "論文に載った PPL は常に1文字単位に自動変換済みなので、WikiText-2 の文字数だけ確認すれば比較できる",
+              "wrongReason": "通常、論文の PPL はそれぞれのモデルのトークン単位で計算されているため、そのままでは単位が揃いません。"
+            }
+          ],
+          "answer": "c",
+          "hint": "第14章で BPE 版と文字版の損失を比べたとき、なぜ「1文字（1バイト）あたり」に直す必要があったでしょうか？",
+          "hints": [
+            "第14章で BPE 版と文字版の損失を比べたとき、なぜ「1文字（1バイト）あたり」に直す必要があったでしょうか？",
+            "1トークンあたりの情報量が異なると PPL の尺度がズレるため、バイト単位などの共通尺度（BPB）が必要です。"
+          ],
+          "reasoning": "異なるトークナイザー間の PPL 比較は「メートルとインチの比較」と同じです。BPB（bits per byte）に換算すれば公平に比較できます。",
+          "steps": [
+            "トークナイザー甲と乙は分割単位が異なる。",
+            "生の PPL（1トークン基準）は直接比較不可。",
+            "BPB = (L_tok * N_tok) / (N_bytes * ln 2) で比較する。"
+          ],
+          "altExample": "第14章でも BPE の 1トークン損失 4.976 を 1文字あたり 3.225 に直して初めて文字版 3.10 と比較できました。"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q12",
+      "chapter": "27-paper-reading",
+      "section": "実戦④：実験結果表とアブレーション表を監査する",
+      "sectionAnchor": "#s6",
+      "concept": "impl-pass-at-k",
+      "conceptLabel": "【自力実装】math.comb を使った不偏推定 pass@k",
+      "level": 4,
+      "type": "code",
+      "course": "all",
+      "reviewOf": [
+        "第20章：pass@k"
+      ],
+      "variants": [
+        {
+          "prompt": "1問を `n` 回生成して `c` 回正解したとき、`k` 回試して少なくとも1回正解する確率の不偏推定式 `pass_at_k(n, c, k)` を `math.comb` で自力実装してください（`n - c < k` のときは必ず `1.0` を返すこと）。",
+          "starterCode": "import math\n\ndef pass_at_k(n, c, k):\n    pass",
+          "solutionCode": "import math\n\ndef pass_at_k(n, c, k):\n    if n - c < k:\n        return 1.0\n    return 1.0 - math.comb(n - c, k) / math.comb(n, k)",
+          "colabCheck": "assert abs(pass_at_k(4, 1, 1) - 0.25) < 1e-12\nassert abs(pass_at_k(4, 1, 2) - 0.5) < 1e-12\nassert abs(pass_at_k(10, 2, 1) - 0.2) < 1e-12\nassert abs(pass_at_k(5, 3, 3) - 1.0) < 1e-12\nassert abs(pass_at_k(5, 0, 5) - 0.0) < 1e-12\nprint(\"ALL PASSED\")",
+          "hint": "「k回すべて不正解を引く確率」を 1.0 から引きます。不正解は全部で `n - c` 個あります。",
+          "hints": [
+            "「k回すべて不正解を引く確率」を 1.0 から引きます。不正解は全部で `n - c` 個あります。",
+            "`n - c < k` なら `1.0`、そうでなければ `1.0 - math.comb(n - c, k) / math.comb(n, k)` を返します。"
+          ],
+          "reasoning": "n個中 k個を選ぶ全通り comb(n, k) のうち、不正解 n-c個だけから k個選ぶ通り数 comb(n-c, k) を割れば全ハズレ確率が出ます。1 から引けば少なくとも1回正解する確率です。",
+          "steps": [
+            "不正解数 n - c が k より少なければ、k 回引けば必ず1回は正解 → 1.0。",
+            "全ハズレ確率 = math.comb(n - c, k) / math.comb(n, k)。",
+            "戻り値 = 1.0 - 全ハズレ確率。"
+          ],
+          "altExample": "c = 0（1回も正解なし）のときは `comb(n, k) / comb(n, k) = 1.0` なので `pass@k = 0.0` になります。",
+          "selfCheckCriteria": [
+            "`pass_at_k(4, 1, 2) == 0.5` と `pass_at_k(5, 3, 3) == 1.0` を通過した",
+            "「なぜ余事象（1 - 全ハズレ確率）を使うのか」を説明できる"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch27-q13",
+      "chapter": "27-paper-reading",
+      "section": "教科書 ↔ nanoGPT ↔ Hugging Face 公式コードの翻訳",
+      "sectionAnchor": "#s7",
+      "concept": "hf-llama-code-mapping",
+      "conceptLabel": "Hugging Face modeling_llama.py / config.json と教科書部品の対応",
+      "level": 3,
+      "type": "choice",
+      "course": "all",
+      "reviewOf": [
+        "第15章：GPT-2重み",
+        "第17章：config.json",
+        "第25章：RoPEとSwiGLU"
+      ],
+      "variants": [
+        {
+          "prompt": "Hugging Face の `modeling_llama.py` や `modeling_qwen2.py` を読むとき、`rotate_half` と `repeat_kv` と `gate_proj/up_proj/down_proj` の役割の組み合わせとして**すべて正しい**ものはどれですか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "`rotate_half`＝量子化、`repeat_kv`＝損失マスク、`gate/up/down`＝埋め込み層",
+              "wrongReason": "どれも違います。rotate_half は RoPE、repeat_kv は GQA、gate/up/down は SwiGLU です。"
+            },
+            {
+              "id": "b",
+              "text": "`rotate_half`＝因果マスク、`repeat_kv`＝重み共有、`gate/up/down`＝LayerNorm",
+              "wrongReason": "rotate_half は回転位置埋め込み用、repeat_kv は KV ヘッド複製用、gate/up/down は FFN 用です。"
+            },
+            {
+              "id": "c",
+              "text": "`rotate_half`＝RoPE（前半・後半ペア回転）、`repeat_kv`＝GQAのKV複製、`gate/up/down`＝SwiGLUの3線形層",
+              "wrongReason": ""
+            },
+            {
+              "id": "d",
+              "text": "`rotate_half`＝勾配クリッピング、`repeat_kv`＝勾配累積、`gate/up/down`＝Optimizer状態",
+              "wrongReason": "それらは学習ループ側の仕組みであり、モデル forward の3部品ではありません。"
+            }
+          ],
+          "answer": "c",
+          "hint": "第16章（GQA）と第25章（RoPE・SwiGLU）で作った部品が、公式コードではどんな名前になっているか照合しましょう。",
+          "hints": [
+            "第16章（GQA）と第25章（RoPE・SwiGLU）で作った部品が、公式コードではどんな名前になっているか照合しましょう。",
+            "rotate = 回転（RoPE）、repeat_kv = KVの複製（GQA）、gate/up/down = 門番付きFFN（SwiGLU）です。"
+          ],
+          "reasoning": "名前とペアの並び方が違っても、中身はこの教科書で自作した RoPE・GQA・SwiGLU と数学的にまったく同じ計算です。",
+          "steps": [
+            "rotate_half(x) = cat(-x2, x1) → RoPE の高速実装。",
+            "repeat_kv(k, n_rep) → 少ない KV ヘッドを Q ヘッド数に揃える GQA 処理。",
+            "down_proj(silu(gate_proj(x)) * up_proj(x)) → SwiGLU。"
+          ],
+          "altExample": "`config.json` では埋め込み幅が `hidden_size`、層数が `num_hidden_layers` というキー名で書かれています。"
+        },
+        {
+          "prompt": "公式コードで `torch.einsum(\"td,d->t\", X, w)` と書かれている1行（`X` は形 `[T, d]`、`w` は形 `[d]`）は、どのような計算をしていますか？",
+          "options": [
+            {
+              "id": "a",
+              "text": "`X` と `w` を横に連結して、形 `[T, d + 1]` の新しい行列を作る",
+              "wrongReason": "einsum は連結ではなく、出力ラベルに現れない軸（ここでは `d`）について掛け合わせて足し合わせます。"
+            },
+            {
+              "id": "b",
+              "text": "`X` の各行ベクトルとベクトル `w` の内積をそれぞれ計算し、長さ `T` のベクトルを返す",
+              "wrongReason": ""
+            },
+            {
+              "id": "c",
+              "text": "`X` の転置 `[d, T]` を返して `w` の中身をすべてゼロで上書きする",
+              "wrongReason": "転置は `einsum(\"td->dt\", X)` です。`w` を上書きする機能もありません。"
+            },
+            {
+              "id": "d",
+              "text": "`X` の全要素をそのまま合計して、スカラー値1個だけを返す",
+              "wrongReason": "出力が `->t` なので、軸 `t`（長さ `T`）が残ります。"
+            }
+          ],
+          "answer": "b",
+          "hint": "`->` の左にあって右から消えている文字（添字）が「掛けて合計する（Σ）」軸です。",
+          "hints": [
+            "`->` の左にあって右から消えている文字（添字）が「掛けて合計する（Σ）」軸です。",
+            "左は `td, d`、右は `t` なので、`d` について掛けて足し、行ごとに1つの数（長さ `T`）を残します。"
+          ],
+          "reasoning": "`einsum` は「右辺から消えた添字について `sum` する」という Σ 記号の短縮記法です。ここでは `sum_d X[t, d] * w[d]` なので、まさに `X @ w` です。",
+          "steps": [
+            "入力ラベル：`td` と `d`。",
+            "出力ラベル：`t`（`d` が消えているので `d` について和をとる）。",
+            "`[sum(X[t][d] * w[d] for d in range(D)) for t in range(T)]`。"
+          ],
+          "altExample": "Attention の $QK^\\top$ も `einsum(\"bhqd,bhkd->bhqk\", q, k)` と1行で書かれることがよくあります。"
+        }
+      ]
+    },
+    {
+      "id": "ch27-q14",
+      "chapter": "27-paper-reading",
+      "section": "教科書 ↔ nanoGPT ↔ Hugging Face 公式コードの翻訳",
+      "sectionAnchor": "#s7",
+      "concept": "guided-real-paper-audit",
+      "conceptLabel": "実論文1本を丸ごと監査する卒業レポート課題",
+      "level": 5,
+      "type": "explain",
+      "course": "all",
+      "reviewOf": [
+        "第26章：卒業制作",
+        "第27章：全体"
+      ],
+      "variants": [
+        {
+          "prompt": "【卒業テスト】第26章の論文リスト（例：*LoRA*, *DPO*, *FlashAttention*, *Attention Is All You Need* など）または最近の arXiv の LLM 論文から1本を選び、①Abstractの主張（Claim）、②中心となる数式1本（記号とPyTorch/Pythonとの対応）、③擬似コードまたは公式コードの該当箇所、④Experiments表の公平性チェック（総パラメータ・誤差幅・アブレーション・限界）の4項目を自分の言葉でまとめてください。",
+          "modelAnswer": "例（LoRA: arXiv:2106.09685 の場合）：①Claim＝事前学習重みを凍結し低ランク行列 B, A のみを学習することで、GPT-3 の学習パラメータを約1万分の1に減らしつつ全パラメータFTと同等の性能を達成し、推論時の遅延もゼロ（マージ可能）にする。②中心数式＝h = W_0 x + (α/r) B A x（W_0は凍結、Aは正規分布初期化、B=0初期化で学習開始時の出力を保持）。PyTorchでは `self.base(x) + (x @ self.A.T @ self.B.T) * scale` に対応。③公式コード対応＝PEFT の `LoraConfig` および `merge_and_unload()`（推論前に W_0 に (α/r)BA を加算）。④Experiments監査＝同じベースモデル（GPT-3 175B等）で全FT・Adapter・Prefix Tuningと比較し、推論レイテンシやVRAMも計測している点は誠実。一方、ランク r と対象層（q/v のみか all-linear か）や学習率がタスク依存であり、大規模データでは全FTとの差や限界を自分のデータでも再検証する必要がある。",
+          "hint": "最初から完璧に訳そうとせず、「主張 → 中心の1式 → コードの1関数 → 表の注意点1つ」の4行メモから埋めてみましょう。",
+          "hints": [
+            "最初から完璧に訳そうとせず、「主張 → 中心の1式 → コードの1関数 → 表の注意点1つ」の4行メモから埋めてみましょう。",
+            "例として LoRA・DPO・FlashAttention のいずれかを使い、付録Kのチェックリストを見ながら4項目を埋めていきます。"
+          ],
+          "reasoning": "この4項目を自分の言葉で書き出せれば、それはもう「教材を読む学習者」から「原論文を読んで実装・検証できる研究者」への卒業証書です！",
+          "steps": [
+            "1回目（10分）：Abstract の主張を1文でメモ。",
+            "2回目：Method の中心式を1本選び、記号の意味と Python / shape 対応を書く。",
+            "3回目：Algorithm 1 か公式 GitHub の該当関数を対応づけ、Experiments 表の条件差・誤差幅・w/o を点検する。"
+          ],
+          "altExample": "DPO（arXiv:2305.18290）を選ぶなら、中心式 $\\mathcal{L}_{\\text{DPO}}$・初期損失 $\\log 2$・`TRL` の `DPOTrainer`・長さバイアスやオフポリシーの限界の4点でまとめられます。",
+          "selfCheckCriteria": [
+            "① Abstract の主張（Claim）を1〜2文で要約できた",
+            "② 中心となる数式を1本取り上げ、各記号を Python の変数・形・処理と対応づけた",
+            "③ Algorithm 1 または公式コード（nanoGPT / HF / PEFT / TRL 等）の具体箇所に触れた",
+            "④ 実験表・アブレーション表の公平性や限界（総パラメータ・誤差幅・データ範囲等）を1点以上指摘できた"
+          ]
+        }
+      ]
+    }
+  ]
+}

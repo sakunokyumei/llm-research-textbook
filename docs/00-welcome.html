@@ -12,7 +12,7 @@
 <button id="theme" class="icon-btn" type="button" aria-label="明るさを切り替える" title="明るさを切り替える"><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></button><div class="read-progress" aria-hidden="true"></div></header>
 <div class="layout"><aside id="sidebar" class="sidebar" aria-label="目次"><div class="search"><label for="search">教科書の中を探す</label><div class="search-field"><svg class="search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="例：softmax、LoRA、GPU" autocomplete="off"></div><div id="results" aria-live="polite"></div></div>
 <div class="course-switch" role="group" aria-label="学習コースの切り替え"><span class="cs-label">学習コース</span><div class="cs-btns"><button type="button" data-set-course="thorough" aria-pressed="true">じっくり理解</button><button type="button" data-set-course="standard" aria-pressed="false">標準</button></div><a class="sidebar-review-link" href="review.html"><span class="srl-label"><svg class="nav-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4m5 4V8m5 8v-6"/></svg>学習状況・今日の復習</span><span class="due-badge" data-due-badge hidden>0</span></a></div>
-<div class="progress-box" data-progress hidden><span class="bar"><span></span></span><small></small></div><nav class="chapters" aria-label="全章の目次"><details class="nav-part" open><summary>ようこそ</summary><ol><li><a href="00-welcome.html" aria-current="page" data-slug="00-welcome"><span class="num">0</span>この教室の歩き方</a></li></ol></details><details class="nav-part" ><summary>第1部 まず動かす</summary><ol><li><a href="01-first-llm.html" data-slug="01-first-llm"><span class="num">1</span>5分でLLMと話す</a></li><li><a href="02-tokens.html" data-slug="02-tokens"><span class="num">2</span>トークン</a></li><li><a href="03-next-token.html" data-slug="03-next-token"><span class="num">3</span>確率と温度</a></li></ol></details><details class="nav-part" ><summary>第2部 ゼロから作る</summary><ol><li><a href="04-bigram.html" data-slug="04-bigram"><span class="num">4</span>bigramモデル</a></li><li><a href="05-loss.html" data-slug="05-loss"><span class="num">5</span>損失とパープレキシティ</a></li><li><a href="06-tensors.html" data-slug="06-tensors"><span class="num">6</span>テンソル</a></li><li><a href="07-gradient.html" data-slug="07-gradient"><span class="num">7</span>微分と勾配降下法</a></li><li><a href="08-neural-bigram.html" data-slug="08-neural-bigram"><span class="num">8</span>ニューラルbigram</a></li><li><a href="09-mlp.html" data-slug="09-mlp"><span class="num">9</span>埋め込みとMLP</a></li><li><a href="10-training-tips.html" data-slug="10-training-tips"><span class="num">10</span>学習のお医者さん</a></li></ol></details><details class="nav-part" ><summary>第3部 Transformerを組み立てる</summary><ol><li><a href="11-attention.html" data-slug="11-attention"><span class="num">11</span>Self-Attention</a></li><li><a href="12-transformer.html" data-slug="12-transformer"><span class="num">12</span>Transformer</a></li><li><a href="13-train-gpt.html" data-slug="13-train-gpt"><span class="num">13</span>ミニGPTを鍛える</a></li></ol></details><details class="nav-part" ><summary>第4部 本物に近づける</summary><ol><li><a href="14-bpe.html" data-slug="14-bpe"><span class="num">14</span>BPE</a></li><li><a href="15-gpt2.html" data-slug="15-gpt2"><span class="num">15</span>本物のGPT-2を入れる</a></li><li><a href="16-scale.html" data-slug="16-scale"><span class="num">16</span>推論と学習の工学</a></li></ol></details><details class="nav-part" ><summary>第5部 既製モデルを鍛える</summary><ol><li><a href="17-hf-models.html" data-slug="17-hf-models"><span class="num">17</span>事前学習済みモデル</a></li><li><a href="18-sft.html" data-slug="18-sft"><span class="num">18</span>SFT</a></li><li><a href="19-lora.html" data-slug="19-lora"><span class="num">19</span>LoRAと量子化</a></li><li><a href="20-evaluation.html" data-slug="20-evaluation"><span class="num">20</span>評価と統計</a></li></ol></details><details class="nav-part" ><summary>第6部 LLMをシステムにする</summary><ol><li><a href="21-rag.html" data-slug="21-rag"><span class="num">21</span>RAG</a></li><li><a href="22-alignment.html" data-slug="22-alignment"><span class="num">22</span>RLHFとDPO</a></li><li><a href="23-agents.html" data-slug="23-agents"><span class="num">23</span>エージェント</a></li><li><a href="24-deploy.html" data-slug="24-deploy"><span class="num">24</span>世界に公開する</a></li></ol></details><details class="nav-part" ><summary>第7部 研究の入口へ</summary><ol><li><a href="25-modern.html" data-slug="25-modern"><span class="num">25</span>最新の部品を移植</a></li><li><a href="26-capstone.html" data-slug="26-capstone"><span class="num">26</span>卒業制作と2030年への地図</a></li></ol></details><details class="nav-part" open><summary>付録</summary><ol><li><a href="a-setup.html"><span class="num">A</span>環境構築大全</a></li><li><a href="b-python.html"><span class="num">B</span>Python最短ルート</a></li><li><a href="c-terminal.html"><span class="num">C</span>ターミナル・Linux・Git</a></li><li><a href="d-math.html"><span class="num">D</span>数学の地図</a></li><li><a href="e-errors.html"><span class="num">E</span>エラー辞典</a></li><li><a href="f-glossary.html"><span class="num">F</span>用語集</a></li><li><a href="g-coverage.html"><span class="num">G</span>カバレッジ表</a></li><li><a href="h-plan.html"><span class="num">H</span>挫折しない作戦帳</a></li><li><a href="i-simulation.html"><span class="num">I</span>シミュレーション報告</a></li><li><a href="j-references.html"><span class="num">J</span>参考文献</a></li></ol></details></nav></aside>
+<div class="progress-box" data-progress hidden><span class="bar"><span></span></span><small></small></div><nav class="chapters" aria-label="全章の目次"><details class="nav-part" open><summary>ようこそ</summary><ol><li><a href="00-welcome.html" aria-current="page" data-slug="00-welcome"><span class="num">0</span>この教室の歩き方</a></li></ol></details><details class="nav-part" ><summary>第1部 まず動かす</summary><ol><li><a href="01-first-llm.html" data-slug="01-first-llm"><span class="num">1</span>5分でLLMと話す</a></li><li><a href="02-tokens.html" data-slug="02-tokens"><span class="num">2</span>トークン</a></li><li><a href="03-next-token.html" data-slug="03-next-token"><span class="num">3</span>確率と温度</a></li></ol></details><details class="nav-part" ><summary>第2部 ゼロから作る</summary><ol><li><a href="04-bigram.html" data-slug="04-bigram"><span class="num">4</span>bigramモデル</a></li><li><a href="05-loss.html" data-slug="05-loss"><span class="num">5</span>損失とパープレキシティ</a></li><li><a href="06-tensors.html" data-slug="06-tensors"><span class="num">6</span>テンソル</a></li><li><a href="07-gradient.html" data-slug="07-gradient"><span class="num">7</span>微分と勾配降下法</a></li><li><a href="08-neural-bigram.html" data-slug="08-neural-bigram"><span class="num">8</span>ニューラルbigram</a></li><li><a href="09-mlp.html" data-slug="09-mlp"><span class="num">9</span>埋め込みとMLP</a></li><li><a href="10-training-tips.html" data-slug="10-training-tips"><span class="num">10</span>学習のお医者さん</a></li></ol></details><details class="nav-part" ><summary>第3部 Transformerを組み立てる</summary><ol><li><a href="11-attention.html" data-slug="11-attention"><span class="num">11</span>Self-Attention</a></li><li><a href="12-transformer.html" data-slug="12-transformer"><span class="num">12</span>Transformer</a></li><li><a href="13-train-gpt.html" data-slug="13-train-gpt"><span class="num">13</span>ミニGPTを鍛える</a></li></ol></details><details class="nav-part" ><summary>第4部 本物に近づける</summary><ol><li><a href="14-bpe.html" data-slug="14-bpe"><span class="num">14</span>BPE</a></li><li><a href="15-gpt2.html" data-slug="15-gpt2"><span class="num">15</span>本物のGPT-2を入れる</a></li><li><a href="16-scale.html" data-slug="16-scale"><span class="num">16</span>推論と学習の工学</a></li></ol></details><details class="nav-part" ><summary>第5部 既製モデルを鍛える</summary><ol><li><a href="17-hf-models.html" data-slug="17-hf-models"><span class="num">17</span>事前学習済みモデル</a></li><li><a href="18-sft.html" data-slug="18-sft"><span class="num">18</span>SFT</a></li><li><a href="19-lora.html" data-slug="19-lora"><span class="num">19</span>LoRAと量子化</a></li><li><a href="20-evaluation.html" data-slug="20-evaluation"><span class="num">20</span>評価と統計</a></li></ol></details><details class="nav-part" ><summary>第6部 LLMをシステムにする</summary><ol><li><a href="21-rag.html" data-slug="21-rag"><span class="num">21</span>RAG</a></li><li><a href="22-alignment.html" data-slug="22-alignment"><span class="num">22</span>RLHFとDPO</a></li><li><a href="23-agents.html" data-slug="23-agents"><span class="num">23</span>エージェント</a></li><li><a href="24-deploy.html" data-slug="24-deploy"><span class="num">24</span>世界に公開する</a></li></ol></details><details class="nav-part" ><summary>第7部 研究の入口へ</summary><ol><li><a href="25-modern.html" data-slug="25-modern"><span class="num">25</span>最新の部品を移植</a></li><li><a href="26-capstone.html" data-slug="26-capstone"><span class="num">26</span>卒業制作と2030年への地図</a></li></ol></details><details class="nav-part" ><summary>第8部 原論文を自力で読む</summary><ol><li><a href="27-paper-reading.html" data-slug="27-paper-reading"><span class="num">27</span>原論文を丸ごと解剖する</a></li></ol></details><details class="nav-part" open><summary>付録</summary><ol><li><a href="a-setup.html"><span class="num">A</span>環境構築大全</a></li><li><a href="b-python.html"><span class="num">B</span>Python最短ルート</a></li><li><a href="c-terminal.html"><span class="num">C</span>ターミナル・Linux・Git</a></li><li><a href="d-math.html"><span class="num">D</span>数学の地図</a></li><li><a href="e-errors.html"><span class="num">E</span>エラー辞典</a></li><li><a href="f-glossary.html"><span class="num">F</span>用語集</a></li><li><a href="g-coverage.html"><span class="num">G</span>カバレッジ表</a></li><li><a href="h-plan.html"><span class="num">H</span>挫折しない作戦帳</a></li><li><a href="i-simulation.html"><span class="num">I</span>シミュレーション報告</a></li><li><a href="j-references.html"><span class="num">J</span>参考文献</a></li><li><a href="k-paper-guide.html"><span class="num">K</span>論文読解ハンドブック</a></li></ol></details></nav></aside>
 <main id="main" tabindex="-1"><article class="chapter"><header class="chapter-hero"><p class="kicker">ようこそ · 第0章</p><h1>はじめに：この教室の歩き方</h1><p class="sub">「読んで分かった気になる」を卒業し、理由・実装・復習で積み上げる</p><dl class="meta"><div><dt>目安</dt><dd>15分</dd></div><div><dt>環境</dt><dd>ブラウザで読むだけ</dd></div><div><dt>難しさ</dt><dd aria-label="5段階中1">★☆☆☆☆</dd></div><div><dt>確認問題</dt><dd>2問</dd></div></dl></header><section class="learn-grid" aria-label="この章の目標"><div><h2 class="learn-head">つくるもの</h2><p>この教科書を最後まで歩き切るための「地図」「コース選択」「復習の仕組み」</p></div><div><h2 class="learn-head">身につく数学・理論</h2><ul><li>LLMで何ができるようになるかの全体像</li><li>7段階の理解度管理と間隔復習の使い方</li></ul></div></section><section class="mastery-strip" data-mastery-chapter="00-welcome" data-exercise-count="2" aria-label="この章の学習状況"><div class="ms-row"><span class="ms-stage" data-ms-stage>未学習</span><span class="ms-detail" data-ms-detail>演習 2 問 · 途中の確認問題と復習で定着を確かめられます</span><a class="ms-link" href="review.html">学習状況・復習へ →</a></div></section><div class="talk talk-minato"><img class="avatar" src="img/minato.svg" alt="" width="56" height="56"><div class="bubble"><p class="who">ミナト</p><p>LLMを自分で作って、ゆくゆくは研究もできるようになりたいんです。でも、コードも数学もいきなり難しくて「読んだのに何も分からない……」とならないか不安で。</p>
 </div></div>
 
@@ -32,26 +32,11 @@
 <p>人によって、Pythonや数学の得意・不得意はまったく違います。たとえば「Pythonの基本文法や簡単なアルゴリズムは書けるけれど、数学記号やPyTorchの書き方にはまだ慣れていない」という人も多いはずです。そこで、この教科書では2つのコースを用意しました。</p>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>コース</th>
-<th>向いている人</th>
-<th>画面での違い</th>
-<th>最終到達目標</th>
-</tr>
+<tr><th>コース</th><th>向いている人</th><th>画面での違い</th><th>最終到達目標</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>じっくり理解コース</strong>（初期設定）</td>
-<td>数学記号やPyTorch特有の書き方を基礎から丁寧に学びたい人</td>
-<td>「基礎の補足」箱が最初から開いて表示され、基礎確認問題も含めて階段を細かく進む</td>
-<td>GPT自作・LoRA・RAG・DPO・評価・研究</td>
-</tr>
-<tr>
-<td><strong>標準コース</strong></td>
-<td>すでに知っている基礎は読み飛ばし、要点と演習に集中したい人</td>
-<td>「基礎の補足」箱が折りたたみ表示になり、必要なものだけ開ける</td>
-<td><strong>同じ</strong>（GPT自作・LoRA・RAG・DPO・評価・研究）</td>
-</tr>
+<tr><td><strong>じっくり理解コース</strong>（初期設定）</td><td>数学記号やPyTorch特有の書き方を基礎から丁寧に学びたい人</td><td>「基礎の補足」箱が最初から開いて表示され、基礎確認問題も含めて階段を細かく進む</td><td>GPT自作・LoRA・RAG・DPO・評価・研究</td></tr>
+<tr><td><strong>標準コース</strong></td><td>すでに知っている基礎は読み飛ばし、要点と演習に集中したい人</td><td>「基礎の補足」箱が折りたたみ表示になり、必要なものだけ開ける</td><td><strong>同じ</strong>（GPT自作・LoRA・RAG・DPO・評価・研究）</td></tr>
 </tbody>
 </table></div>
 <p>どちらのコースも、左のサイドバー（または<a href="review.html">学習状況・復習ページ</a>）から<strong>いつでも切り替えられます</strong>。</p>
@@ -67,61 +52,22 @@
 <li>LLMの内部構造を数式とコードの両面から説明できる</li>
 <li>TransformerとGPTを自作し、夏目漱石の文章で学習できる（第11〜13章）</li>
 <li>LoRA、RAG、DPO、モデル評価、Web公開を実践できる（第17〜24章）</li>
-<li>論文を読み、仮説を立て、実験し、結果を評価できる（第25〜26章）</li>
+<li>arXivの英語論文を読み（数式・図表・Algorithm 1・公式コードまで）、仮説を立て、実験し、結果を評価できる（第25〜27章・<a href="k-paper-guide.html">付録K</a>）</li>
 </ol>
 <h2 id="s4">地図：全体の流れ</h2>
 <div class="table-wrap"><table>
 <thead>
-<tr>
-<th>部</th>
-<th>章</th>
-<th>ざっくり言うと</th>
-<th>目安</th>
-</tr>
+<tr><th>部</th><th>章</th><th>ざっくり言うと</th><th>目安</th></tr>
 </thead>
 <tbody>
-<tr>
-<td>第1部 まず動かす</td>
-<td>1〜3</td>
-<td>本物のLLMを動かし、コード・トークン・確率・softmaxの理由をつかむ</td>
-<td>1〜2週</td>
-</tr>
-<tr>
-<td>第2部 ゼロから作る</td>
-<td>4〜10</td>
-<td>条件付き確率・対数・テンソル・微分・勾配降下法からニューラル言語モデルへ</td>
-<td>6〜8週</td>
-</tr>
-<tr>
-<td>第3部 Transformerを組み立てる</td>
-<td>11〜13</td>
-<td>Self-AttentionとGPTを一行ずつ自作して学習する</td>
-<td>4〜6週</td>
-</tr>
-<tr>
-<td>第4部 本物に近づける</td>
-<td>14〜16</td>
-<td>BPEトークナイザー、GPT-2重み読込、大規模化の工学</td>
-<td>3〜5週</td>
-</tr>
-<tr>
-<td>第5部 既製モデルを鍛える</td>
-<td>17〜20</td>
-<td>ファインチューニング（SFT）、LoRA、統計的な評価</td>
-<td>4〜6週</td>
-</tr>
-<tr>
-<td>第6部 LLMをシステムにする</td>
-<td>21〜24</td>
-<td>RAG、DPO、エージェント、ブラウザ公開</td>
-<td>4〜6週</td>
-</tr>
-<tr>
-<td>第7部 研究の入口へ</td>
-<td>25〜26</td>
-<td>最新の部品（RoPE・GQA・MoE）と自分の研究テーマ</td>
-<td>4週〜</td>
-</tr>
+<tr><td>第1部 まず動かす</td><td>1〜3</td><td>本物のLLMを動かし、コード・トークン・確率・softmaxの理由をつかむ</td><td>1〜2週</td></tr>
+<tr><td>第2部 ゼロから作る</td><td>4〜10</td><td>条件付き確率・対数・テンソル・微分・勾配降下法からニューラル言語モデルへ</td><td>6〜8週</td></tr>
+<tr><td>第3部 Transformerを組み立てる</td><td>11〜13</td><td>Self-AttentionとGPTを一行ずつ自作して学習する</td><td>4〜6週</td></tr>
+<tr><td>第4部 本物に近づける</td><td>14〜16</td><td>BPEトークナイザー、GPT-2重み読込、大規模化の工学</td><td>3〜5週</td></tr>
+<tr><td>第5部 既製モデルを鍛える</td><td>17〜20</td><td>ファインチューニング（SFT）、LoRA、統計的な評価</td><td>4〜6週</td></tr>
+<tr><td>第6部 LLMをシステムにする</td><td>21〜24</td><td>RAG、DPO、エージェント、ブラウザ公開</td><td>4〜6週</td></tr>
+<tr><td>第7部 研究の入口へ</td><td>25〜26</td><td>最新の部品（RoPE・GQA・MoE）と自分の研究テーマ</td><td>3〜4週</td></tr>
+<tr><td>第8部 原論文を自力で読む</td><td>27</td><td>数式・図表・Algorithm 1・実験表・公式コードまでarXiv論文を丸ごと解剖</td><td>1〜2週</td></tr>
 </tbody>
 </table></div>
 <h2 id="s5">箱の見方と学習コース</h2>
@@ -130,6 +76,9 @@
 </div></details>
 
 <div class="box box-review-bridge" role="note" aria-label="これまでの復習とつながり：「これまでの復習とつながり」箱"><p class="box-title">これまでの復習とつながり：「これまでの復習とつながり」箱</p><p>前の章で学んだ内容が、今の章のどこで使われているかを結ぶ箱です。「確率 → softmax → Attention → Transformer」のように知識をつなげて定着させます。</p>
+</div>
+
+<div class="box box-paper" role="note" aria-label="論文ではこう書く：「論文ではこう書く」箱（第1章〜全章に登場）"><p class="box-title">論文ではこう書く：「論文ではこう書く」箱（第1章〜全章に登場）</p><p>その章で学んだ中身が、本物のarXiv論文や公式PyTorchコード（nanoGPT・Hugging Face）でどんな数式記号・英語用語・表の表記として現れるかを1対1で翻訳する箱です。数学が苦手でも、各章のコードと照らし合わせながら少しずつ論文の言葉に慣れていけます。</p>
 </div>
 
 <div class="box box-theory" role="note" aria-label="理論の小部屋：理論の小部屋"><p class="box-title">理論の小部屋：理論の小部屋</p><p>黒板の色をした箱です。数式やアルゴリズムの「なぜそうするのか」を、小さな具体例・手計算・コード検証とセットで解説します。</p>
@@ -141,6 +90,7 @@
 <div class="box box-warn" role="note" aria-label="つまずき注意：つまずき注意"><p class="box-title">つまずき注意：つまずき注意</p><p>エラーが出やすい場所や、誤解しやすい落とし穴を先回りして解説する箱です。</p>
 </div>
 
+<p>このほか、数式を1ステップずつ分解する <strong>「数学の道具箱」</strong>、PythonやPyTorchの文法を補う <strong>「Pythonの道具箱」</strong>、基本情報技術者試験と結びつける <strong>「基本情報とつながる」</strong>、短いアドバイス <strong>「コツ」</strong>、読み飛ばしてよい発展話題 <strong>「もっと深く」</strong> も随時登場します。</p>
 <p>重要な概念を1つ学んだら、章の途中でもすぐに<strong>確認問題</strong>が出てきます。まず自分で考えて答えを選んでみてください。</p>
 <section class="exercise" id="ex-ch00-q01" data-exercise-id="ch00-q01" data-chapter="00-welcome" data-concept="textbook-navigation" data-level="1" data-type="choice" data-course="all"><script type="application/json" class="ex-data">{"id": "ch00-q01", "chapter": "00-welcome", "section": "箱の見方と学習コース", "sectionAnchor": "#s5", "concept": "textbook-navigation", "conceptLabel": "教材の使い方と2コースの違い", "level": 1, "type": "choice", "course": "all", "reviewOf": [], "variants": [{"prompt": "「じっくり理解コース」と「標準コース」の違いとして、正しい説明はどれでしょう？", "hint": "トップページや第0章の「2つの学習コース」で、何が共通で何が違うかを思い出してみましょう。", "hints": ["トップページや第0章の「2つの学習コース」で、何が共通で何が違うかを思い出してみましょう。", "2コースの差は「到達するゴール」ではなく「基礎補足ボックスを最初から開いて表示するかどうか」にあります。"], "reasoning": "最終目標は下げず、そこに登る階段の細かさを選べるようにするのが2コース設計の目的です。", "steps": ["じっくり理解コース：「基礎の補足」箱が開いた状態で表示され、数学記号やPython文法の階段を細かく踏めます。", "標準コース：すでに知っている基礎補足は折りたたまれ、必要なときだけ開いて進めます。", "どちらを選んでも、第13章のGPT自作や第22章のDPOなどの到達目標は同一です。"], "altExample": "たとえば「Pythonのfor文や辞書は分かるが、数学のΣや指数関数は不安」という場合は、じっくり理解コースで進み、分かっているPython補足だけ読み飛ばす使い方もできます。", "options": [{"id": "a", "text": "どちらのコースも最終的な技術的到達目標は同じで、基礎の補足（数学記号・Python文法）を最初から開いて学ぶかどうかを選べる", "wrongReason": ""}, {"id": "b", "text": "標準コースは経験者向けなので、各章の途中の確認問題や間隔復習をスキップして本文だけ読めばよい設計である", "wrongReason": "標準コースでも、各概念の確認問題・応用・自力実装・復習によって定着を確かめる方針は同じです。"}, {"id": "c", "text": "一度選んだ学習コースはブラウザに固定されてしまい、章の途中から別のコースへ切り替えることはできない", "wrongReason": "左のサイドバーや「学習・復習」ページから、章の途中でもいつでも切り替えられます。"}, {"id": "d", "text": "じっくり理解コースは基礎の解説だけで終わり、標準コースに進んだ人だけがGPT自作やDPOまで学ぶ構成になっている", "wrongReason": "どちらのコースも最終到達目標（GPT自作・LoRA・RAG・DPO・評価・研究）は同じです。違うのは「基礎の補足」や導入演習の表示の厚さです。"}], "answer": "a"}, {"prompt": "この教材で「1回正解した問題」や「説明を読み終えた章」は、どのように扱われますか？", "hint": "「1回読んで分かった気になる」のを防ぐために、学習状態をどう記録しているか振り返りましょう。", "hints": ["「1回読んで分かった気になる」のを防ぐために、学習状態をどう記録しているか振り返りましょう。", "解説を読む・解く・日を空けて別の類題で確認する、という複数の段階を区別する仕組みです。"], "reasoning": "理解の度合いは「読んだ」→「基礎を解いた」→「応用を解いた」→「自力で実装できた」→「時間を空けて類題を解けた」で大きく異なります。", "steps": ["解説を読むだけでは「説明を読んだ」段階です。", "確認問題で正解すると次回の復習予定日（初期目安：1日後→3日後→7日後…）が設定されます。", "間違えた場合は理由と途中計算を確認し、類題で再挑戦できます。"], "altExample": "「学習・復習」ページを開くと、今日復習すべき問題や誤答が多かった概念を一覧で確認できます。", "options": [{"id": "a", "text": "章の途中では確認問題を出さず、最終章を読み終えたあとにまとめて1回だけ理解度テストを受ける構成になっている", "wrongReason": "重要な概念を1つ学ぶたびに途中で確認問題を解き、つまずきをすぐに見つける構成になっています。"}, {"id": "b", "text": "1回でも正解した瞬間に「完全理解」と認定され、それ以降はその問題の復習予定には二度と登場しなくなる", "wrongReason": "1回の正解はたまたま当たった・直前に読んだ記憶で解けた可能性もあるため、「完全理解」とは表示しません。"}, {"id": "c", "text": "「説明を読んだ」「基礎・応用問題を解いた」「自力実装」「間隔を空けた類題での再確認」の段階を分けて記録する", "wrongReason": ""}, {"id": "d", "text": "すべての解答履歴とメモは外部サーバーへ自動送信され、運営側の採点システムによって合否が判定される仕組みになっている", "wrongReason": "このサイトは静的サイトであり、学習履歴はこのブラウザの localStorage のみに保存されます。"}], "answer": "c"}], "num": 1}</script><noscript><div class="ex-noscript"><p><b>確認問題 1</b>：「じっくり理解コース」と「標準コース」の違いとして、正しい説明はどれでしょう？</p><p>自動採点・ヒント・解説の表示にはJavaScriptを有効にしてください。</p></div></noscript></section>
 
@@ -159,10 +109,10 @@
 <ul>
 <li><strong>間違えたとき</strong>：単なる「不正解」ではなく、どこが間違っているか・正しい考え方・途中計算・該当する節へのリンク・別の具体例を表示し、復習間隔を1日に短くします。</li>
 <li><strong>正解が続いたとき</strong>：初期設定では <strong>1日後 → 3日後 → 7日後 → 14日後 → 30日後</strong> と復習間隔を少しずつ延ばします（これは一般的な初期目安であり、唯一最適な間隔ではありません）。</li>
-<li><strong>自由記述・実装課題</strong>：自動採点できない課題では「検証できる範囲」を明示し、確認観点やColab用の <code>assert</code> 検算テストを添えています。</li>
+<li><strong>自由記述・実装課題</strong>：自動採点できない課題では「検証できる範囲」を明示し、確認観点やColab用の <strong><code>assert</code> 検算テスト</strong>（<code>assert 条件</code> は「条件が真なら通過、偽ならエラーで止まって教えてくれる」Pythonの自動チェック命令です。第1章でも実例を確認します）を添えています。</li>
 </ul>
 <h2 id="s7">学習履歴の保存と注意点</h2>
-<p>学習履歴（問題ごとの解答履歴・正誤・最終学習日・苦手な概念・復習予定・コース設定）は、<strong>このブラウザの中（<code>localStorage</code>）だけ</strong>に保存されます。サーバーへの送信や有料アカウントは一切不要です。</p>
+<p>学習履歴（問題ごとの解答履歴・正誤・最終学習日・苦手な概念・復習予定・コース設定）は、<strong>このブラウザの中（<code>localStorage</code>＝ブラウザがWebサイトごとに用意する手元の保存領域）だけ</strong>に保存されます。バックアップに使う <strong>JSON</strong> は、<code>{&quot;キー&quot;: 値}</code> のように名前と値の組でデータを書き出す軽量なテキスト形式です（Pythonの辞書とそっくりです）。サーバーへの送信や有料アカウントは一切不要です。</p>
 <ul>
 <li><strong>保存容量</strong>：ブラウザごとに通常5MB程度の上限がありますが、学習履歴は数十KB以内で収まります。</li>
 <li><strong>端末・ブラウザ変更時の制約</strong>：別のPCや別ブラウザには自動同期されません。またブラウザのサイトデータを消去すると履歴も消えます。引き継ぎやバックアップには<a href="review.html">学習状況・復習ページ</a>のJSON保存／復元を使ってください。</li>

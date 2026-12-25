@@ -1048,5 +1048,187 @@
   "en": "reproducibility",
   "chapter": "26-capstone",
   "def": "同じ実験をくり返したときに、同じ結果が得られること。"
+ },
+ {
+  "term": "OOV",
+  "reading": "おーおーぶい",
+  "en": "out-of-vocabulary",
+  "chapter": "04-bigram",
+  "def": "語彙（学習時のトークン一覧）に載っていない未知の単語や文字。"
+ },
+ {
+  "term": "Cross-Attention",
+  "reading": "くろすあてんしょん",
+  "en": "cross-attention",
+  "chapter": "11-attention",
+  "def": "Queryを出力側、Key・Valueを入力側から取って計算するAttention。翻訳などのEncoder-Decoder型で使う。"
+ },
+ {
+  "term": "Encoder-Decoder",
+  "reading": "えんこーだーでこーだー",
+  "en": "encoder-decoder architecture",
+  "chapter": "12-transformer",
+  "def": "入力文全体を読むEncoderと、1トークンずつ出力文を生成するDecoderを組み合わせたTransformer構造。"
+ },
+ {
+  "term": "BPB",
+  "reading": "びーぴーびー",
+  "en": "bits per byte",
+  "chapter": "14-bpe",
+  "def": "1バイトあたりの予測情報量（負の対数尤度の合計 ÷ (バイト数 × ln 2)）。語彙やトークナイザーが違うモデル同士を公平に比べられる。"
+ },
+ {
+  "term": "Chinchilla",
+  "reading": "ちんちら",
+  "en": "Chinchilla scaling law",
+  "chapter": "15-gpt2",
+  "def": "計算予算 C ≈ 6ND を固定したとき、モデルサイズ N とデータ量 D を同じ割合（目安 D ≈ 20N）で増やすのが最適とするスケーリング則。"
+ },
+ {
+  "term": "Prefill",
+  "reading": "ぷりふぃる",
+  "en": "prefill phase (TTFT)",
+  "chapter": "16-scale",
+  "def": "推論でプロンプト全体を並列に処理してKVキャッシュを作る最初の段階（計算律速）。続く1語ずつの生成段階をDecode（メモリ帯域律速）と呼び、指標はTTFTとTPOT。"
+ },
+ {
+  "term": "ZeRO",
+  "reading": "ぜろ",
+  "en": "Zero Redundancy Optimizer",
+  "chapter": "16-scale",
+  "def": "オプティマイザ状態・勾配・パラメータ重みをGPU間で分割して持ち合う省メモリ分散学習法。分割範囲によりStage 1〜3に分かれる。"
+ },
+ {
+  "term": "Open-Weights",
+  "reading": "おーぷんうえいつ",
+  "en": "open-weights model",
+  "chapter": "17-hf-models",
+  "def": "学習済みの重みは公開されているが、学習データや学習レシピは非公開のモデル。完全公開のOpen-Sourceとは区別して使う。"
+ },
+ {
+  "term": "Sequence Packing",
+  "reading": "しーくえんすぱっきんぐ",
+  "en": "sequence packing",
+  "chapter": "18-sft",
+  "def": "短い複数の学習データを区切りトークンつきで1本の長さに詰め込み、パディングの無駄を減らして学習効率を上げる手法。"
+ },
+ {
+  "term": "NF4",
+  "reading": "えぬえふふぉー",
+  "en": "NormalFloat 4-bit",
+  "chapter": "19-lora",
+  "def": "正規分布に従う重みに対して情報損失が小さくなるよう設計された、QLoRAで使われる4ビット量子化データ型。"
+ },
+ {
+  "term": "Double Quantization",
+  "reading": "だぶるくおんたいぜーしょん",
+  "en": "double quantization",
+  "chapter": "19-lora",
+  "def": "量子化に使うスケール係数そのものをさらに量子化してメモリを削る、QLoRAの省メモリ技法。"
+ },
+ {
+  "term": "pass@k",
+  "reading": "ぱすあっとけー",
+  "en": "pass@k",
+  "chapter": "20-evaluation",
+  "def": "n回の生成のうちc回正解したとき、k回生成して少なくとも1回テストを通過する確率の推定値：1 − C(n−c, k) / C(n, k)。"
+ },
+ {
+  "term": "Elo",
+  "reading": "いーろ",
+  "en": "Elo rating",
+  "chapter": "20-evaluation",
+  "def": "対戦の勝敗からモデルの相対的な強さを数値化する指標。レート差+400で約90.9%の予想勝率になる（Chatbot Arena等で使用）。"
+ },
+ {
+  "term": "InfoNCE",
+  "reading": "いんふぉえぬしーいー",
+  "en": "InfoNCE loss",
+  "chapter": "21-rag",
+  "def": "対照学習の損失関数。正例との類似度を高め、多数の負例との類似度を下げる式で、中身は温度つきsoftmaxと交差エントロピー。"
+ },
+ {
+  "term": "BM25",
+  "reading": "びーえむにじゅうご",
+  "en": "BM25",
+  "chapter": "21-rag",
+  "def": "単語の出現回数に上限（飽和）をかけ、文書長で補正する定番のキーワード検索スコア。"
+ },
+ {
+  "term": "RRF",
+  "reading": "あーるあーるえふ",
+  "en": "Reciprocal Rank Fusion",
+  "chapter": "21-rag",
+  "def": "尺度の違う複数の検索結果（キーワード検索と埋め込み検索など）を順位の逆数 1 / (k + r) の和で合体させる手法。"
+ },
+ {
+  "term": "MRR",
+  "reading": "えむあーるあーる",
+  "en": "Mean Reciprocal Rank",
+  "chapter": "21-rag",
+  "def": "最初に正解が出た順位 r の逆数（1/r）を全質問で平均した検索評価指標。1位なら1.0、2位なら0.5。"
+ },
+ {
+  "term": "nDCG",
+  "reading": "えぬでぃーしーじー",
+  "en": "normalized Discounted Cumulative Gain",
+  "chapter": "21-rag",
+  "def": "関連度の高い資料が上位にあるほど高得点になる、0〜1に正規化された検索ランキング評価指標。"
+ },
+ {
+  "term": "PPO",
+  "reading": "ぴーぴーおー",
+  "en": "Proximal Policy Optimization",
+  "chapter": "22-alignment",
+  "def": "新旧方策の確率比を [1−ε, 1+ε] に制限（clip）して安定した更新を行う強化学習手法。RLHFでは通常4モデルを同時保持する。"
+ },
+ {
+  "term": "GRPO",
+  "reading": "じーあーるぴーおー",
+  "en": "Group Relative Policy Optimization",
+  "chapter": "22-alignment",
+  "def": "同じ問題に複数回生成してグループ内の平均・標準偏差からアドバンテージを作る強化学習手法。PPOのCriticモデルを省ける。"
+ },
+ {
+  "term": "on-policy",
+  "reading": "おんぽりしー",
+  "en": "on-policy learning",
+  "chapter": "22-alignment",
+  "def": "学習中のモデル自身が今まさに生成した回答を採点して更新に使う方式（PPOやGRPOなど）。"
+ },
+ {
+  "term": "off-policy",
+  "reading": "おふぽりしー",
+  "en": "off-policy learning",
+  "chapter": "22-alignment",
+  "def": "事前に集めて固定したデータや他モデルの生成結果を使って更新する方式（標準的なDPOなど）。"
+ },
+ {
+  "term": "rotate_half",
+  "reading": "ろてーとはーふ",
+  "en": "rotate_half (RoPE)",
+  "chapter": "25-modern",
+  "def": "Hugging FaceのLlama/Qwen実装でRoPEを計算する関数。ベクトルの前半・後半を入れ替え符号反転して2次元回転を行う。"
+ },
+ {
+  "term": "L_aux",
+  "reading": "えるおーぐず",
+  "en": "auxiliary load-balancing loss (MoE)",
+  "chapter": "25-modern",
+  "def": "MoEでトークンが一部の専門家に偏るのを防ぐため、各専門家への割当率と確率の積に課す負荷分散の補助損失。"
+ },
+ {
+  "term": "SOTA",
+  "reading": "そーた",
+  "en": "State-Of-The-Art",
+  "chapter": "27-paper-reading",
+  "def": "その時点での世界最高性能。論文の主張では、比較対象やパラメータ数・データ条件が公平かを必ず確認する。"
+ },
+ {
+  "term": "IMRaD",
+  "reading": "いむらっど",
+  "en": "Introduction, Methods, Results, and Discussion",
+  "chapter": "27-paper-reading",
+  "def": "研究論文の標準構成（導入・手法・結果・考察）。読むときは要旨・手法・実験表・限界の順に骨格から追う。"
  }
 ]

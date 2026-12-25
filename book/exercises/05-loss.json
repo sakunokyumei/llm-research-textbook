@@ -631,8 +631,8 @@
     {
       "id": "ch05-q09",
       "chapter": "05-loss",
-      "section": "損失：驚きの平均",
-      "sectionAnchor": "#s5",
+      "section": "パープレキシティ：何択で迷っているか",
+      "sectionAnchor": "#s7",
       "concept": "impl-nll-and-ppl",
       "conceptLabel": "【自力実装】ゼロ確率ガードつきの交差エントロピー損失とパープレキシティ計算",
       "level": 4,
