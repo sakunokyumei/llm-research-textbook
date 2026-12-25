@@ -55,13 +55,27 @@
     },
   };
 
-  // ---- Theme toggle
+  // ---- Theme toggle (syncs dataset.theme, meta color-scheme/theme-color & cross-tab storage)
+  function applyTheme(mode) {
+    if (mode === "light" || mode === "dark") {
+      document.documentElement.dataset.theme = mode;
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    const schemeMeta = $('meta[name="color-scheme"]');
+    if (schemeMeta) schemeMeta.content = mode === "light" || mode === "dark" ? mode : "light dark";
+    const themeColorMeta = $('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      const resolved = mode === "light" || mode === "dark" ? mode : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      themeColorMeta.content = resolved === "dark" ? "#13171a" : "#f7f4ec";
+    }
+  }
   const themeBtn = $("#theme");
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const now = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       const next = now === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
+      applyTheme(next);
       try {
         localStorage.setItem("tsukuru-llm-theme", next);
       } catch (e) {
@@ -69,6 +83,11 @@
       }
     });
   }
+  window.addEventListener("storage", (e) => {
+    if (e.key === "tsukuru-llm-theme") {
+      applyTheme(e.newValue === "light" || e.newValue === "dark" ? e.newValue : null);
+    }
+  });
 
   // ---- Accessible mobile menu (focus management, inert, Escape, outside click)
   const menu = $("#menu");
@@ -416,5 +435,30 @@
         results.appendChild(a);
       }
     });
+  }
+
+  // ---- Scroll reading progress fallback (when CSS scroll-driven animations are unavailable)
+  const readProg = $(".read-progress");
+  if (
+    readProg &&
+    !(window.CSS && CSS.supports("animation-timeline", "scroll()")) &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    let ticking = false;
+    const updateProg = () => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      readProg.style.transform = `scaleX(${ratio})`;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateProg);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateProg();
   }
 })();

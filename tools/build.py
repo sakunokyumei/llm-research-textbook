@@ -652,20 +652,25 @@ def page(title, body, active="index", toc="", description=None):
     desc = description or f"{SITE_TITLE}：{CUR['subtitle']}。初日からLLMを動かし、理論は必要になった瞬間に学ぶ、無料で始められる日本語の教科書。"
     full_title = SITE_TITLE if title == SITE_TITLE else f"{title} | {SITE_TITLE}"
     widgets = '<script src="widgets.js" defer></script>' if active in widget_pages or active == "index" else ""
+    cur_review = ' aria-current="page"' if active == "review" else ""
+    cur_setup = ' aria-current="page"' if active == "a-setup" else ""
+    cur_errors = ' aria-current="page"' if active == "e-errors" else ""
+    cur_glossary = ' aria-current="page"' if active == "f-glossary" else ""
+    read_progress = '<div class="read-progress" aria-hidden="true"></div>' if active != "index" else ""
     return f'''<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(full_title)}</title><meta name="description" content="{escape(desc)}">
-<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#23443b">
-<script>try{{const t=localStorage.getItem("tsukuru-llm-theme");if(t)document.documentElement.dataset.theme=t;const c=localStorage.getItem("tsukuru-llm-course")||"thorough";document.documentElement.dataset.course=c;}}catch(e){{}}</script>
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1c3832">
+<script>try{{const t=localStorage.getItem("tsukuru-llm-theme");if(t==="dark"||t==="light"){{document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t;const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=t==="dark"?"#13171a":"#f7f4ec";}}const c=localStorage.getItem("tsukuru-llm-course")||"thorough";document.documentElement.dataset.course=c;}}catch(e){{}}</script>
 <link rel="icon" href="img/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script><script src="study.js" defer></script>{widgets}</head>
 <body data-page="{escape(active)}"><a class="skip" href="#main">本文へ移動</a>
 <header class="topbar"><button type="button" class="menu-btn" id="menu" aria-expanded="false" aria-controls="sidebar" aria-label="目次を開く"><span></span><span></span><span></span></button>
 <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="36" height="36"><span><b>{escape(SITE_TITLE)}</b><small>ボンゴ先生のLLM教室</small></span></a>
-<nav class="topnav" aria-label="主なページ"><a href="index.html#map">目次</a><a href="review.html" class="nav-review">学習・復習<span class="due-badge" data-due-badge hidden>0</span></a><a href="a-setup.html">環境構築</a><a href="e-errors.html">エラー辞典</a><a href="f-glossary.html">用語集</a></nav>
-<button id="theme" class="icon-btn" type="button" aria-label="明るさを切り替える" title="明るさを切り替える">◐</button></header>
-<div class="layout"><aside id="sidebar" class="sidebar" aria-label="目次"><div class="search"><label for="search">教科書の中を探す</label><input id="search" type="search" placeholder="例：softmax、LoRA、GPU" autocomplete="off"><div id="results" aria-live="polite"></div></div>
-<div class="course-switch" role="group" aria-label="学習コースの切り替え"><span class="cs-label">学習コース</span><div class="cs-btns"><button type="button" data-set-course="thorough" aria-pressed="true">じっくり理解</button><button type="button" data-set-course="standard" aria-pressed="false">標準</button></div><a class="sidebar-review-link" href="review.html">📊 学習状況・今日の復習 <span class="due-badge" data-due-badge hidden>0</span></a></div>
+<nav class="topnav" aria-label="主なページ"><a href="index.html#map">目次</a><a href="review.html" class="nav-review"{cur_review}>学習・復習<span class="due-badge" data-due-badge hidden>0</span></a><a href="a-setup.html"{cur_setup}>環境構築</a><a href="e-errors.html"{cur_errors}>エラー辞典</a><a href="f-glossary.html"{cur_glossary}>用語集</a></nav>
+<button id="theme" class="icon-btn" type="button" aria-label="明るさを切り替える" title="明るさを切り替える"><svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></button>{read_progress}</header>
+<div class="layout"><aside id="sidebar" class="sidebar" aria-label="目次"><div class="search"><label for="search">教科書の中を探す</label><div class="search-field"><svg class="search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="例：softmax、LoRA、GPU" autocomplete="off"></div><div id="results" aria-live="polite"></div></div>
+<div class="course-switch" role="group" aria-label="学習コースの切り替え"><span class="cs-label">学習コース</span><div class="cs-btns"><button type="button" data-set-course="thorough" aria-pressed="true">じっくり理解</button><button type="button" data-set-course="standard" aria-pressed="false">標準</button></div><a class="sidebar-review-link" href="review.html"><span class="srl-label"><svg class="nav-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4m5 4V8m5 8v-6"/></svg>学習状況・今日の復習</span><span class="due-badge" data-due-badge hidden>0</span></a></div>
 <div class="progress-box" data-progress hidden><span class="bar"><span></span></span><small></small></div>{nav_html(active)}</aside>
 <main id="main" tabindex="-1">{body}
 <footer class="site-footer"><p><b>{escape(SITE_TITLE)}</b> ── “What I cannot create, I do not understand.”（作れないものは、理解していない）── R. P. Feynman</p>

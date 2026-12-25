@@ -734,13 +734,15 @@
 
       el.innerHTML = `
         <div class="ex-head">
-          <div class="ex-meta">
-            <span class="ex-num">確認問題 ${escHtml(String(payload.num || ""))}</span>
-            <span class="ex-badge ex-lvl-${escHtml(String(payload.level || 1))}">${escHtml(lvlLabel)}</span>
-            <span class="ex-concept">${escHtml(payload.conceptLabel || payload.concept)}</span>
-            ${courseBadge}${reviewBadges}${variantInfo}
+          <div class="ex-head-top">
+            <div class="ex-meta">
+              <span class="ex-num">確認問題 ${escHtml(String(payload.num || ""))}</span>
+              <span class="ex-badge ex-lvl-${escHtml(String(payload.level || 1))}">${escHtml(lvlLabel)}</span>
+              ${variantInfo}${courseBadge}${reviewBadges}
+            </div>
+            ${statusBadge}
           </div>
-          ${statusBadge}
+          <p class="ex-concept">${escHtml(payload.conceptLabel || payload.concept)}</p>
         </div>
         ${bodyHtml}
         ${actionsHtml}
